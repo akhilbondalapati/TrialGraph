@@ -35,7 +35,7 @@ jobs:
       - run: uv python install 3.12
       - run: uv sync --frozen
       - name: Lint
-        run: uv run ruff check . && uv run ruff format --check .
+        run: uv run ruff check . ../benchmarks && uv run ruff format --check . ../benchmarks
       - name: Type check
         run: uv run mypy app
       - name: Tests (unit + database integration; no external network)

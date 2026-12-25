@@ -118,6 +118,7 @@ def search(
     page_size: int = 20,
     parse: bool = True,
     with_facets: bool = True,
+    model: str | None = None,
 ) -> SearchResponse:
     timings: dict[str, float] = {}
     t0 = time.perf_counter()
@@ -135,7 +136,7 @@ def search(
     else:
         from app.search.hybrid import run_mode  # imported lazily: needs embeddings
 
-        ranked, total, terms = run_mode(session, mode, text_q, merged, depth)
+        ranked, total, terms = run_mode(session, mode, text_q, merged, depth, model=model)
         estimate = True
     timings["retrieve"] = (time.perf_counter() - t1) * 1000
 

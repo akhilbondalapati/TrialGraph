@@ -1,0 +1,9 @@
+# Benchmark scripts reuse the backend lint rules. They print fixed-width report lines and
+# read the CPU name via `sysctl`, so line length and the partial-path rule are relaxed here.
+extend = "../backend/pyproject.toml"
+
+[lint]
+extend-ignore = ["E501", "S607"]
+
+[lint.isort]
+known-first-party = ["app"]
