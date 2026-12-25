@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "date": "2026-12-25T11:46:17+00:00",
+    "machine": "arm64",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "cpu": "Apple M3 Pro",
+    "queries": 35,
+    "repeats": 5,
+    "concurrency": 1,
+    "page_size": 20,
+    "db_restarted_before_run": false,
+    "corpus": {
+      "counts": {
+        "trials": 4653,
+        "organizations": 3214,
+        "locations": 80787,
+        "trial_references": 7640,
+        "distinct_condition_mesh_terms": 1691,
+        "trial_embeddings": 29607
+      },
+      "phase_distribution": [
+        {
+          "key": "PHASE2",
+          "count": 1069
+        },
+        {
+          "key": "N/A",
+          "count": 974
+        },
+        {
+          "key": "NA",
+          "count": 915
+        },
+        {
+          "key": "PHASE1",
+          "count": 597
+        },
+        {
+          "key": "PHASE3",
+          "count": 496
+        },
+        {
+          "key": "PHASE1/PHASE2",
+          "count": 294
+        },
+        {
+          "key": "PHASE4",
+          "count": 191
+        },
+        {
+          "key": "PHASE2/PHASE3",
+          "count": 59
+        },
+        {
+          "key": "EARLY_PHASE1",
+          "count": 58
+        }
+      ],
+      "status_distribution": [
+        {
+          "key": "COMPLETED",
+          "count": 2139
+        },
+        {
+          "key": "RECRUITING",
+          "count": 727
+        },
+        {
+          "key": "UNKNOWN",
+          "count": 613
+        },
+        {
+          "key": "TERMINATED",
+          "count": 420
+        },
+        {
+          "key": "ACTIVE_NOT_RECRUITING",
+          "count": 325
+        },
+        {
+          "key": "NOT_YET_RECRUITING",
+          "count": 232
+        },
+        {
+          "key": "WITHDRAWN",
+          "count": 139
+        },
+        {
+          "key": "ENROLLING_BY_INVITATION",
+          "count": 29
+        },
+        {
+          "key": "SUSPENDED",
+          "count": 14
+        },
+        {
+          "key": "NO_LONGER_AVAILABLE",
+          "count": 10
+        },
+        {
+          "key": "TEMPORARILY_NOT_AVAILABLE",
+          "count": 2
+        },
+        {
+          "key": "APPROVED_FOR_MARKETING",
+          "count": 2
+        },
+        {
+          "key": "AVAILABLE",
+          "count": 1
+        }
+      ],
+      "study_type_distribution": [
+        {
+          "key": "INTERVENTIONAL",
+          "count": 3679
+        },
+        {
+          "key": "OBSERVATIONAL",
+          "count": 959
+        },
+        {
+          "key": "EXPANDED_ACCESS",
+          "count": 15
+        }
+      ],
+      "top_conditions": [
+        {
+          "key": "Breast Neoplasms",
+          "count": 598
+        },
+        {
+          "key": "Carcinoma, Non-Small-Cell Lung",
+          "count": 557
+        },
+        {
+          "key": "Alzheimer Disease",
+          "count": 442
+        },
+        {
+          "key": "Non-alcoholic Fatty Liver Disease",
+          "count": 350
+        },
+        {
+          "key": "Diabetes Mellitus, Type 2",
+          "count": 349
+        },
+        {
+          "key": "Pancreatic Neoplasms",
+          "count": 324
+        },
+        {
+          "key": "Melanoma",
+          "count": 277
+        },
+        {
+          "key": "Lung Neoplasms",
+          "count": 189
+        },
+        {
+          "key": "Multiple Myeloma",
+          "count": 186
+        },
+        {
+          "key": "Obesity",
+          "count": 179
+        },
+        {
+          "key": "Heart Failure",
+          "count": 158
+        },
+        {
+          "key": "Ovarian Neoplasms",
+          "count": 147
+        },
+        {
+          "key": "Diabetes Mellitus",
+          "count": 143
+        },
+        {
+          "key": "Neoplasms",
+          "count": 140
+        },
+        {
+          "key": "Arthritis, Rheumatoid",
+          "count": 132
+        }
+      ],
+      "start_year_distribution": [
+        {
+          "key": "1981",
+          "count": 1
+        },
+        {
+          "key": "1984",
+          "count": 1
+        },
+        {
+          "key": "1985",
+          "count": 1
+        },
+        {
+          "key": "1989",
+          "count": 1
+        },
+        {
+          "key": "1991",
+          "count": 1
+        },
+        {
+          "key": "1992",
+          "count": 1
+        },
+        {
+          "key": "1993",
+          "count": 2
+        },
+        {
+          "key": "1994",
+          "count": 3
+        },
+        {
+          "key": "1995",
+          "count": 2
+        },
+        {
+          "key": "1996",
+          "count": 5
+        },
+        {
+          "key": "1997",
+          "count": 11
+        },
+        {
+          "key": "1998",
+          "count": 11
+        },
+        {
+          "key": "1999",
+          "count": 14
+        },
+        {
+          "key": "2000",
+          "count": 17
+        },
+        {
+          "key": "2001",
+          "count": 22
+        },
+        {
+          "key": "2002",
+          "count": 34
+        },
+        {
+          "key": "2003",
+          "count": 44
+        },
+        {
+          "key": "2004",
+          "count": 66
+        },
+        {
+          "key": "2005",
+          "count": 60
+        },
+        {
+          "key": "2006",
+          "count": 85
+        },
+        {
+          "key": "2007",
+          "count": 113
+        },
+        {
+          "key": "2008",
+          "count": 140
+        },
+        {
+          "key": "2009",
+          "count": 111
+        },
+        {
+          "key": "2010",
+          "count": 120
+        },
+        {
+          "key": "2011",
+          "count": 131
+        },
+        {
+          "key": "2012",
+          "count": 156
+        },
+        {
+          "key": "2013",
+          "count": 132
+        },
+        {
+          "key": "2014",
+          "count": 175
+        },
+        {
+          "key": "2015",
+          "count": 176
+        },
+        {
+          "key": "2016",
+          "count": 225
+        },
+        {
+          "key": "2017",
+          "count": 196
+        },
+        {
+          "key": "2018",
+          "count": 234
+        },
+        {
+          "key": "2019",
+          "count": 279
+        },
+        {
+          "key": "2020",
+          "count": 233
+        },
+        {
+          "key": "2021",
+          "count": 272
+        },
+        {
+          "key": "2022",
+          "count": 281
+        },
+        {
+          "key": "2023",
+          "count": 279
+        },
+        {
+          "key": "2024",
+          "count": 292
+        },
+        {
+          "key": "2025",
+          "count": 331
+        },
+        {
+          "key": "2026",
+          "count": 335
+        },
+        {
+          "key": "2027",
+          "count": 32
+        }
+      ],
+      "sources": [
+        {
+          "key": "ctgov",
+          "name": "ClinicalTrials.gov",
+          "license": "U.S. National Library of Medicine; public domain registry data. See https://clinicaltrials.gov/about-site/terms-conditions",
+          "last_success": "2026-12-25T03:22:29.793078-08:00",
+          "runs": 2
+        },
+        {
+          "key": "pubmed",
+          "name": "PubMed (NCBI E-utilities)",
+          "license": "NLM citation data; abstracts may be copyrighted by publishers. See https://www.ncbi.nlm.nih.gov/home/about/policies/",
+          "last_success": null,
+          "runs": 0
+        },
+        {
+          "key": "opentargets",
+          "name": "Open Targets Platform",
+          "license": "CC0 1.0 (Open Targets Platform data). See https://platform-docs.opentargets.org/licence",
+          "last_success": null,
+          "runs": 0
+        },
+        {
+          "key": "mesh",
+          "name": "Medical Subject Headings (MeSH)",
+          "license": "NLM MeSH; free to use. See https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html",
+          "last_success": null,
+          "runs": 0
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "mode": "lexical",
+      "cold": {
+        "n": 35,
+        "p50_ms": 13.0,
+        "p95_ms": 37.9,
+        "p99_ms": 39.6,
+        "mean_ms": 18.3,
+        "max_ms": 40.2
+      },
+      "warm": {
+        "n": 140,
+        "p50_ms": 13.0,
+        "p95_ms": 37.6,
+        "p99_ms": 39.7,
+        "mean_ms": 18.6,
+        "max_ms": 117.4
+      },
+      "warm_server_side": {
+        "n": 140,
+        "p50_ms": 11.4,
+        "p95_ms": 35.6,
+        "p99_ms": 37.7,
+        "mean_ms": 17.0,
+        "max_ms": 115.6
+      },
+      "errors": 0
+    },
+    {
+      "mode": "semantic",
+      "cold": {
+        "n": 35,
+        "p50_ms": 18.9,
+        "p95_ms": 21.7,
+        "p99_ms": 29.7,
+        "mean_ms": 19.2,
+        "max_ms": 32.2
+      },
+      "warm": {
+        "n": 140,
+        "p50_ms": 12.1,
+        "p95_ms": 14.7,
+        "p99_ms": 16.1,
+        "mean_ms": 12.9,
+        "max_ms": 94.6
+      },
+      "warm_server_side": {
+        "n": 140,
+        "p50_ms": 10.6,
+        "p95_ms": 13.0,
+        "p99_ms": 14.4,
+        "mean_ms": 11.3,
+        "max_ms": 93.0
+      },
+      "errors": 0
+    },
+    {
+      "mode": "hybrid",
+      "cold": {
+        "n": 35,
+        "p50_ms": 18.6,
+        "p95_ms": 39.8,
+        "p99_ms": 44.4,
+        "mean_ms": 24.4,
+        "max_ms": 45.2
+      },
+      "warm": {
+        "n": 140,
+        "p50_ms": 18.4,
+        "p95_ms": 43.1,
+        "p99_ms": 46.0,
+        "mean_ms": 24.9,
+        "max_ms": 118.4
+      },
+      "warm_server_side": {
+        "n": 140,
+        "p50_ms": 16.8,
+        "p95_ms": 41.2,
+        "p99_ms": 44.1,
+        "mean_ms": 23.2,
+        "max_ms": 116.6
+      },
+      "errors": 0
+    }
+  ]
+}
