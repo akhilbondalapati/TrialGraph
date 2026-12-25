@@ -27,6 +27,8 @@ from app.models import (
     EntityRelation,
     EntityXref,
     GraphBuild,
+    GraphEdge,
+    GraphNode,
     Publication,
     PublicationEntityLink,
     TrialEntityLink,
@@ -463,3 +465,27 @@ def test_statistics_cover_entities_links_and_graph(client: TestClient, graph: Se
     assert s["counts"]["graph_edges"] == sum(edges.values())
     assert sum(b["count"] for b in s["enrollment_distribution"]) == 4
     assert {b["key"] for b in s["link_methods"]} >= {"intervention · name_split_unique"}
+
+
+def test_fan_out_interleaves_relationship_types(client: TestClient, graph: Session) -> None:
+    """A hub whose strongest edges are all one kind still shows its other kinds."""
+    build_id = graph.execute(text("SELECT max(id) FROM graph_builds")).scalar_one()
+    for i in (3, 4, 5):
+        graph.add(
+            GraphNode(key=f"disease:EFO_{i}", node_type="disease", label=f"d{i}", build_id=build_id)
+        )
+    graph.flush()
+    for i in (3, 4, 5):
+        graph.add(
+            GraphEdge(
+                src=G1, src_type="target", predicate="associated_with", dst=f"disease:EFO_{i}",
+                dst_type="disease", confidence=1.0, weight=0.9, source_key="opentargets",
+                build_id=build_id,
+            )
+        )  # fmt: skip
+    graph.flush()
+    j = client.get("/api/v1/graph/subgraph", params={"node": G1, "depth": 1, "per_node": 3}).json()
+    kinds = {e["predicate"] for e in j["edges"] if G1 in (e["source"], e["target"])}
+    # by strength alone the three 0.9 associations would fill all three slots
+    assert kinds == {"associated_with", "targets", "mentions"}
+    assert j["limits"]["capped"] == {G1: 6}
