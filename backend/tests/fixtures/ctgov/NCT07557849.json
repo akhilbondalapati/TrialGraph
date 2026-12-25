@@ -1,0 +1,209 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT07557849",
+   "orgStudyIdInfo": {
+    "id": "PTCA199-17"
+   },
+   "organization": {
+    "fullName": "Fudan University",
+    "class": "OTHER"
+   },
+   "briefTitle": "Multicentric Database for KRAS Mutant Pancreatic Cancer",
+   "officialTitle": "Construction and Maintenance of a Precision Subtyping-Based Clinical Cohort for Targeted Therapy in KRAS-Mutant Pancreatic Cancer"
+  },
+  "statusModule": {
+   "statusVerifiedDate": "2026-04",
+   "overallStatus": "RECRUITING",
+   "expandedAccessInfo": {
+    "hasExpandedAccess": false
+   },
+   "startDateStruct": {
+    "date": "2026-05-22",
+    "type": "ACTUAL"
+   },
+   "primaryCompletionDateStruct": {
+    "date": "2028-04-30",
+    "type": "ESTIMATED"
+   },
+   "completionDateStruct": {
+    "date": "2029-04-30",
+    "type": "ESTIMATED"
+   },
+   "studyFirstSubmitDate": "2026-04-22",
+   "studyFirstSubmitQcDate": "2026-04-22",
+   "studyFirstPostDateStruct": {
+    "date": "2026-04-30",
+    "type": "ACTUAL"
+   },
+   "lastUpdateSubmitDate": "2026-05-22",
+   "lastUpdatePostDateStruct": {
+    "date": "2026-05-26",
+    "type": "ACTUAL"
+   }
+  },
+  "sponsorCollaboratorsModule": {
+   "responsibleParty": {
+    "type": "PRINCIPAL_INVESTIGATOR",
+    "investigatorFullName": "Guopei Luo",
+    "investigatorTitle": "Prof.",
+    "investigatorAffiliation": "Fudan University"
+   },
+   "leadSponsor": {
+    "name": "Fudan University",
+    "class": "OTHER"
+   }
+  },
+  "oversightModule": {
+   "oversightHasDmc": true,
+   "isFdaRegulatedDrug": false,
+   "isFdaRegulatedDevice": false
+  },
+  "descriptionModule": {
+   "briefSummary": "Construction and Maintenance of a Precision Subtyping-Based Clinical Cohort for Targeted Therapy in KRAS-Mutant Pancreatic Cancer",
+   "detailedDescription": "Pancreatic cancer is one of the most aggressive tumors in the digestive system, often referred to as the \"king of cancers\". Globally, its incidence and mortality rank 12th and 7th among all malignant tumors. According to the American Cancer Society, pancreatic cancer is projected to become the second leading cause of cancer-related death in the US by 2030.\n\nKRAS gene mutations are the most common genetic alterations in pancreatic cancer, occurring in approximately 90% of patients, with subtypes such as G12D, G12V, and G12R being particularly prevalent. Conventional chemotherapy and radiotherapy offer limited efficacy and are associated with significant side effects.\n\nWith advances in precision medicine, targeted therapy has emerged as a promising treatment strategy. Substantial progress has been made in developing KRAS-targeted drugs, some of which have entered clinical trials and shown encouraging results. However, due to the complexity and heterogeneity of KRAS mutations, patient responses to targeted therapy vary significantly. Therefore, it is essential to establish a prospective cohort study to comprehensively evaluate the efficacy and safety of KRAS-targeted therapies and inform clinical decision-making.\n\nWe aim to construct a clinical cohort for KRAS-mutant pancreatic cancer patients undergoing targeted therapy, with the goal of building a database system aligned with both clinical practice and research needs. This study consists of two components:\n\n1. Designing and implementing a database tailored to real-world clinical scenarios, retrospectively collecting clinical data from pancreatic tumor patients treated at the Shanghai Pancreatic Cancer Institute and multiple domestic and international centers, thereby establishing a real-world evidence (RWE) database;\n2. Prospectively collecting clinical information from pancreatic cancer patients treated at the same institutions, with regular updates and maintenance of the pancreatic tumor RWE database."
+  },
+  "conditionsModule": {
+   "conditions": [
+    "Pancreatic Cancer"
+   ],
+   "keywords": [
+    "pancreatic cancer",
+    "KRAS",
+    "targeted therapy",
+    "real-world evidence",
+    "cohort"
+   ]
+  },
+  "designModule": {
+   "studyType": "OBSERVATIONAL",
+   "patientRegistry": false,
+   "designInfo": {
+    "observationalModel": "COHORT",
+    "timePerspective": "PROSPECTIVE"
+   },
+   "enrollmentInfo": {
+    "count": 1000,
+    "type": "ESTIMATED"
+   }
+  },
+  "armsInterventionsModule": {
+   "armGroups": [
+    {
+     "label": "Pancreatic cancer with KRAS mutation",
+     "description": "Patients with pancreatic cancer with KRAS mutation who received KRAS targeted therapy"
+    }
+   ]
+  },
+  "outcomesModule": {
+   "primaryOutcomes": [
+    {
+     "measure": "Overall survival",
+     "description": "OS: OS of subjects from recruiting to the time of death from any cause",
+     "timeFrame": "12 months"
+    }
+   ],
+   "secondaryOutcomes": [
+    {
+     "measure": "Progression free survival (PFS)",
+     "description": "Progression free survival (PFS) is calculated from the date of starting KRAS targted therapy and ends when the first event (progression/death) occurs.",
+     "timeFrame": "up to 10 years"
+    }
+   ]
+  },
+  "eligibilityModule": {
+   "eligibilityCriteria": "Inclusion Criteria:\n\n* No restrictions on age, gender, or performance status score;\n\n  * Pathologically or cytologically confirmed pancreatic adenocarcinoma; \u2462 Known KRAS mutation subtype and has received treatment with KRAS-targeted agents;\n\n    \u2463 Able to comply with the study visit schedule requirements;\n\n    \u2464 Voluntarily participate and sign the informed consent form.\n\nExclusion Criteria:\n\n* Non-neoplastic pancreatic lesions;\n\n  * Non-primary pancreatic neoplastic lesions; \u2462 Unable to comply with the study visit schedule requirements; \u2463 Refuse to participate and sign the informed consent form.",
+   "healthyVolunteers": false,
+   "sex": "ALL",
+   "stdAges": [
+    "CHILD",
+    "ADULT",
+    "OLDER_ADULT"
+   ],
+   "studyPopulation": "This study is a multicenter real-world data collection research . It aims to establish a multicenter real-world evidence (RWE) database for KRAS-targeted therapy in pancreatic cancer. The study will retrospectively collect clinical data of pancreatic cancer patients with KRAS mutations previously diagnosed and treated at the Shanghai Pancreatic Cancer Institute , and prospectively collect clinical information from similar patients treated at the same institute. The database will be regularly updated and maintained.\n\nClinical data of KRAS-mutant pancreatic cancer patients from domestic and international pancreatic tumor centers will be collected and periodically updated. Identifiable personal information such as ID numbers and names will be removed to enable multicenter collaboration and ensure patient privacy, with the goal of generating reliable evidence-based medical data .",
+   "samplingMethod": "NON_PROBABILITY_SAMPLE"
+  },
+  "contactsLocationsModule": {
+   "overallOfficials": [
+    {
+     "name": "Guopei Luo",
+     "affiliation": "Fudan University",
+     "role": "PRINCIPAL_INVESTIGATOR"
+    }
+   ],
+   "locations": [
+    {
+     "facility": "Department of Pancreatic Surgery",
+     "status": "RECRUITING",
+     "city": "Shanghai",
+     "zip": "200032",
+     "country": "China",
+     "geoPoint": {
+      "lat": 31.22222,
+      "lon": 121.45806
+     }
+    }
+   ]
+  },
+  "referencesModule": {
+   "references": [
+    {
+     "pmid": "41879829",
+     "type": "BACKGROUND",
+     "citation": "Park W, Kasi A, Spira AI, Paz-Ares Rodriguez L, Herzberg BO, Pelster MS, Tolcher AW, Kuboki Y, Kitano S, Shoji H, Wang JS, Berlin JD, Hollebecque A, LoRusso P, Fountzilas C, Cassier PA, Nishina T, Sakai D, Inagaki C, Morgensztern D, Ueno M, Jung M, Kim SW, Janne PA, Italiano A, You B, Macarulla T, Fujii H, Shetty A, Lu Y, Cui D, Kadam S, Gill SC, Toyoshima J, Saito T, Goldman JW. Setidegrasib in Advanced Non-Small-Cell Lung Cancer and Pancreatic Cancer. N Engl J Med. 2026 Apr 9;394(14):1409-1420. doi: 10.1056/NEJMoa2600752. Epub 2026 Mar 25."
+    }
+   ]
+  },
+  "ipdSharingStatementModule": {
+   "ipdSharing": "YES",
+   "infoTypes": [
+    "SAP",
+    "ANALYTIC_CODE"
+   ]
+  }
+ },
+ "derivedSection": {
+  "miscInfoModule": {
+   "versionHolder": "2026-12-22"
+  },
+  "conditionBrowseModule": {
+   "meshes": [
+    {
+     "id": "D010190",
+     "term": "Pancreatic Neoplasms"
+    }
+   ],
+   "ancestors": [
+    {
+     "id": "D004067",
+     "term": "Digestive System Neoplasms"
+    },
+    {
+     "id": "D009371",
+     "term": "Neoplasms by Site"
+    },
+    {
+     "id": "D009369",
+     "term": "Neoplasms"
+    },
+    {
+     "id": "D004701",
+     "term": "Endocrine Gland Neoplasms"
+    },
+    {
+     "id": "D004066",
+     "term": "Digestive System Diseases"
+    },
+    {
+     "id": "D010182",
+     "term": "Pancreatic Diseases"
+    },
+    {
+     "id": "D004700",
+     "term": "Endocrine System Diseases"
+    }
+   ]
+  }
+ },
+ "hasResults": false
+}

@@ -1,0 +1,129 @@
+"""TrialGraph command line: ingestion, embeddings, graph builds and reports.
+
+trialgraph ingest dev [--limit N]      small development dataset
+trialgraph ingest full                 scaled corpus profile
+trialgraph ingest incremental          records updated since the last successful run
+trialgraph ingest resume [--run-id N]  continue a failed/interrupted run
+trialgraph quality-report [--out F]    data-quality report (markdown + JSON)
+"""
+
+import json
+import logging
+from datetime import date
+from pathlib import Path
+from typing import TYPE_CHECKING, Annotated
+
+import typer
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.core.config import get_settings
+from app.core.db import make_engine
+from app.core.logging import configure_logging
+
+if TYPE_CHECKING:
+    from app.ingestion.ctgov.pipeline import CTGovPipeline
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+ingest_app = typer.Typer(no_args_is_help=True, help="Ingest ClinicalTrials.gov studies.")
+app.add_typer(ingest_app, name="ingest")
+log = logging.getLogger("trialgraph.cli")
+
+
+@app.callback()
+def _main(json_logs: Annotated[bool, typer.Option(help="JSON log lines")] = False) -> None:
+    configure_logging(get_settings().log_level, json_logs)
+
+
+def _session_factory() -> sessionmaker[Session]:
+    return sessionmaker(bind=make_engine(), expire_on_commit=False)
+
+
+def _ctgov_pipeline() -> "CTGovPipeline":
+    from app.ingestion.ctgov.client import CTGovClient
+    from app.ingestion.ctgov.pipeline import CTGovPipeline
+    from app.ingestion.http import RetryingClient
+
+    s = get_settings()
+    http = RetryingClient(
+        s.ctgov_base_url,
+        requests_per_second=s.ctgov_requests_per_second,
+        max_retries=s.http_max_retries,
+        timeout_s=s.http_timeout_s,
+    )
+    return CTGovPipeline(_session_factory(), CTGovClient(http))
+
+
+def _print_run(run_id: int) -> None:
+    from app.models import IngestionRun
+
+    with _session_factory()() as s:
+        run = s.get(IngestionRun, run_id)
+        assert run is not None
+        stats = {k: v for k, v in run.stats.items() if k != "errors"}
+        typer.echo(
+            json.dumps(
+                {
+                    "run_id": run.id,
+                    "status": run.status,
+                    "watermark": run.watermark,
+                    "stats": stats,
+                    "sample_errors": run.stats.get("errors", [])[:5],
+                },
+                indent=2,
+                default=str,
+            )
+        )
+
+
+@ingest_app.command("dev")
+def ingest_dev(
+    limit: Annotated[int | None, typer.Option(help="cap per topic query")] = None,
+) -> None:
+    """Topic-focused development dataset (see app/ingestion/ctgov/profiles.py)."""
+    _print_run(_ctgov_pipeline().start("dev", limit=limit))
+
+
+@ingest_app.command("full")
+def ingest_full(
+    limit: Annotated[int | None, typer.Option(help="stop after N studies")] = None,
+) -> None:
+    """Scaled corpus profile."""
+    _print_run(_ctgov_pipeline().start("full", limit=limit))
+
+
+@ingest_app.command("incremental")
+def ingest_incremental(
+    since: Annotated[str | None, typer.Option(help="YYYY-MM-DD; default: last watermark")] = None,
+) -> None:
+    """Fetch only studies updated since the last successful run's watermark."""
+    _print_run(
+        _ctgov_pipeline().start("incremental", since=date.fromisoformat(since) if since else None)
+    )
+
+
+@ingest_app.command("resume")
+def ingest_resume(run_id: Annotated[int | None, typer.Option()] = None) -> None:
+    """Resume the latest failed/interrupted run (or a specific one) from its checkpoint."""
+    _print_run(_ctgov_pipeline().resume(run_id))
+
+
+@app.command("quality-report")
+def quality_report_cmd(
+    out: Annotated[Path | None, typer.Option(help="write markdown here (JSON alongside)")] = None,
+) -> None:
+    """Data-quality checks over the normalized tables."""
+    from app.ingestion.quality import quality_report, render_markdown
+
+    with _session_factory()() as s:
+        report = quality_report(s)
+    md = render_markdown(report)
+    if out:
+        out.write_text(md)
+        out.with_suffix(".json").write_text(json.dumps(report, indent=2, default=str))
+        typer.echo(f"wrote {out} and {out.with_suffix('.json')}")
+    else:
+        typer.echo(md)
+
+
+if __name__ == "__main__":
+    app()
