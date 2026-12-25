@@ -1,0 +1,194 @@
+# Entity link audit sample: seed 0.42, enrichment run 7
+
+Drawn with `benchmarks/audit_links.py --per-method 25 --seed 0.42`; every line reviewed by
+hand. See `docs/ENTITY_LINK_AUDIT.md`.
+
+
+### condition / mesh_entity
+- ok    NCT00001614 | value: D007249 Inflammation -> MESH:D007249 Inflammation | title: The Safety and Efficacy of Chicken Type II Collagen on Uveitis Associated With Juvenile Rh
+- ok    NCT00005095 | value: D014625 Vaginal Neoplasms -> MESH:D014625 Vaginal Neoplasms | title: Specimen and Data Study for Ovarian Cancer Early Detection and Prevention
+- ok    NCT00255710 | value: D020522 Lymphoma, Mantle-Cell -> MESH:D020522 Lymphoma, Mantle-Cell | title: Cyclophosphamide and/or Mycophenolate Mofetil With or Without Tacrolimus in Treating Patie
+- ok    NCT00551681 | value: D018487 Ventricular Dysfunction, Left -> MESH:D018487 Ventricular Dysfunction, Left | title: Effects of Left Ventricular Pacing Optimilization on Cardiac Perfusion, Contractile Force,
+- ok    NCT00581815 | value: D008113 Liver Neoplasms -> MESH:D008113 Liver Neoplasms | title: Spectroscopy With Surface Coils and Decoupling
+- ok    NCT00588263 | value: D001650 Bile Duct Neoplasms -> MESH:D001650 Bile Duct Neoplasms | title: Anonymous Testing of Pathology Specimens for BRCA Mutations in Ashkenazi Jewish Individual
+- ok    NCT00986206 | value: D000077216 Carcinoma, Ovarian Epithelial -> MESH:D000077216 Carcinoma, Ovarian Epithelial | title: Lysophosphatidic Acid Assay in Patients With Ovarian Cancer or Who Are at Risk for Ovarian
+- ok    NCT02302482 | value: D008569 Memory Disorders -> MESH:D008569 Memory Disorders | title: Predictive Factors and Autonomy Level Change
+- ok    NCT02318901 | value: D004938 Esophageal Neoplasms -> MESH:D004938 Esophageal Neoplasms | title: Pembrolizumab and Monoclonal Antibody Therapy in Advanced Cancer
+- ok    NCT03006315 | value: D054219 Neoplasms, Plasma Cell -> MESH:D054219 Neoplasms, Plasma Cell | title: Mobile Health Device Study for Myeloma Patients
+- ok    NCT03047369 | value: C567314 Leukodystrophy, Hypomyelinating, 6 -> MESH:C567314 Leukodystrophy, Hypomyelinating, 6 | title: The Myelin Disorders Biorepository Project
+- ok    NCT03330405 | value: D000077216 Carcinoma, Ovarian Epithelial -> MESH:D000077216 Carcinoma, Ovarian Epithelial | title: Javelin Parp Medley: Avelumab Plus Talazoparib In Locally Advanced Or Metastatic Solid Tum
+- ok    NCT03578445 | value: D009078 Mucocele -> MESH:D009078 Mucocele | title: Utility of EUS-guided Microbiopsies in Pancreatic Cystic Lesions
+- ok    NCT03603184 | value: D009369 Neoplasms -> MESH:D009369 Neoplasms | title: Atezolizumab Trial in Endometrial Cancer - AtTEnd
+- ok    NCT03732950 | value: D005185 Fallopian Tube Neoplasms -> MESH:D005185 Fallopian Tube Neoplasms | title: Pembrolizumab in Treating Participants With Recurrent Ovarian Cancer
+- ok    NCT04066335 | value: D011471 Prostatic Neoplasms -> MESH:D011471 Prostatic Neoplasms | title: Study to Evaluate the Safety of Nanoxel M Inj.
+- ok    NCT04794322 | value: D010049 Ovarian Diseases -> MESH:D010049 Ovarian Diseases | title: Developing a Test of Uterine Lavage for the Detection of Ovarian Cancer
+- ok    NCT04924374 | value: D009369 Neoplasms -> MESH:D009369 Neoplasms | title: Microbiota Transplant in Advanced Lung Cancer Treated With Immunotherapy
+- ok    NCT05041491 | value: D057185 Sedentary Behavior -> MESH:D057185 Sedentary Behavior | title: Breaking up Sedentary Time to Improve Glucose Control in a Population at Risk for Developi
+- ok    NCT05432362 | value: D003141 Communicable Diseases -> MESH:D003141 Communicable Diseases | title: ESAN II - Energy Sensing in Depression
+- ok    NCT05795101 | value: D058922 Inflammatory Breast Neoplasms -> MESH:D058922 Inflammatory Breast Neoplasms | title: TRUDI: TDXD+Durva in HER2+/Low IBC
+- ok    NCT06539169 | value: D035583 Rare Diseases -> MESH:D035583 Rare Diseases | title: FLOWER: Following Longitudinal Outcomes With Epidemiology for Rare Diseases
+- ok    NCT06605404 | value: D004938 Esophageal Neoplasms -> MESH:D004938 Esophageal Neoplasms | title: Pan-tumor MRD Study
+- ok    NCT07365124 | value: D004938 Esophageal Neoplasms -> MESH:D004938 Esophageal Neoplasms | title: MRinRT: Swansea University and SWWCC Collaboration Study.
+- ok    NCT07579884 | value: D060825 Cognitive Dysfunction -> MESH:D060825 Cognitive Dysfunction | title: To Evaluate the Safety and Efficacy of RP902 Tablets
+
+### condition / mesh_name_unique
+- ok    NCT00715624 | value: D006943 Hyperglycemia -> HP_0003074 Hyperglycemia | title: GLP-1 Receptor Agonist Lixisenatide in Patients With Type 2 Diabetes for Glycemic Control 
+- ok    NCT00892736 | value: D010051 Ovarian Neoplasms -> MONDO_0021068 ovarian neoplasm | title: Veliparib in Treating Patients With Malignant Solid Tumors That Do Not Respond to Previous
+- ok    NCT00928473 | value: D009765 Obesity -> MONDO_0011122 obesity disorder | title: The Danish Childhood Obesity Biobank
+- ok    NCT01362790 | value: D000077192 Adenocarcinoma of Lung -> MONDO_0005061 lung adenocarcinoma | title: SS1P and Pentostatin Plus Cyclophosphamide for Mesothelioma
+- ok    NCT01585194 | value: D000098943 Uveal Melanoma -> MONDO_0006486 uveal melanoma | title: Nivolumab and Ipilimumab in Treating Patients With Metastatic Uveal Melanoma
+- ok    NCT01831492 | value: D000138 Acidosis -> MONDO_0006022 acidosis disorder | title: Effects of Zeolite + Dolomite on Performance and Acidosis
+- ok    NCT02014337 | value: D010051 Ovarian Neoplasms -> MONDO_0021068 ovarian neoplasm | title: Mifepristone and Eribulin in Patients With Metastatic Triple Negative Breast Cancer or Oth
+- ok    NCT02315066 | value: D007680 Kidney Neoplasms -> MONDO_0021163 kidney neoplasm | title: Study Of OX40 Agonist PF-04518600 Alone And In Combination With 4-1BB Agonist PF-05082566
+- ok    NCT02586207 | value: D009062 Mouth Neoplasms -> MONDO_0021245 oral cavity neoplasm | title: Pembrolizumab in Combination With CRT for LA-SCCHN
+- ok    NCT02951546 | value: D065626 Non-alcoholic Fatty Liver Disease -> EFO_1001248 non-alcoholic fatty liver | title: Metabolic Flexibility, Gut Microbiota, Healthy Diet and Exercise in NAFLD on Genetics Base
+- ok    NCT03254004 | value: D000077192 Adenocarcinoma of Lung -> MONDO_0005061 lung adenocarcinoma | title: Postoperative Pembrolizumab for the Patients Who Have Solid Predominant or Micropapillary 
+- ok    NCT03405324 | value: D009325 Nausea -> HP_0002018 Nausea | title: Effect of tDCS of the Motor Cortex on Chemotherapy Induced Nausia and Vomiting
+- ok    NCT03602560 | value: D008105 Liver Cirrhosis, Biliary -> EFO_0004267 biliary liver cirrhosis | title: ENHANCE: Seladelpar in Subjects With Primary Biliary Cholangitis (PBC) and an Inadequate R
+- ok    NCT03997422 | value: D015431 Weight Loss -> HP_0001824 Weight loss | title: Hepatic Energy Fluxes in NASH and NAS Patients
+- ok    NCT04152018 | value: D000077195 Squamous Cell Carcinoma of Head and Neck -> MONDO_0010150 head and neck squamous cell carcinoma | title: Study of PF-06940434 in Patients With Advanced or Metastatic Solid Tumors.
+- WRONG NCT04306939 | value: D009103 Multiple Sclerosis -> EFO_0803536 multiple sclerosis symptom measurement | title: Genomic Resources for Enhancing Available Therapies (GREAT1.0) Study
+- ok    NCT04454463 | value: D065626 Non-alcoholic Fatty Liver Disease -> EFO_1001248 non-alcoholic fatty liver | title: Nonalcoholic Fatty Liver Disease (NAFLD) Database 3
+- ok    NCT05187208 | value: D010051 Ovarian Neoplasms -> MONDO_0021068 ovarian neoplasm | title: PARP Inhibitor Oral Maintenance in Low-Risk Ovarian Cancer
+- ok    NCT05537233 | value: D015431 Weight Loss -> HP_0001824 Weight loss | title: ADJUnct Semaglutide Treatment in Type 1 Diabetes
+- ok    NCT05638269 | value: D051436 Renal Insufficiency, Chronic -> MONDO_0005300 chronic kidney disease | title: A Multicentre Study on Features of the Gut Microbiota of Patients With Critical Chronic Di
+- ok    NCT06024681 | value: D065626 Non-alcoholic Fatty Liver Disease -> EFO_1001248 non-alcoholic fatty liver | title: Impact of FMT on the Phenome in Patients With NAFLD and Fibrosis
+- ok    NCT06060886 | value: D065626 Non-alcoholic Fatty Liver Disease -> EFO_1001248 non-alcoholic fatty liver | title: Multidisciplinary Design to Optimize Schizophrenia Treatment Based on Multi-omics Data and
+- ok    NCT07093346 | value: D065626 Non-alcoholic Fatty Liver Disease -> EFO_1001248 non-alcoholic fatty liver | title: The Impact of Pectin Supplementation on Systematic Inflammation Pathway, Gut Microbiome, a
+- ok    NCT07292168 | value: D000168 Acrocephalosyndactylia -> MONDO_0019796 acrocephalosyndactyly | title: A Phase 1b/2 Study of the Safety and Efficacy of the Monoclonal Antibody OM-RCA-01 in Pati
+- ok    NCT07901777 | value: D015431 Weight Loss -> HP_0001824 Weight loss | title: Two-Year Weight Loss With GLP-1 Medications Compared With Sleeve Gastrectomy in Adults Wit
+
+### condition / mesh_xref
+- ok    NCT00410982 | value: D006689 Hodgkin Disease -> MONDO_0004952 Hodgkins lymphoma | title: Gemcitabine Plus Busulfan, Melphalan and Hematopoietic Cell Transplant for Advanced Lympho
+- ok    NCT00660166 | value: D007938 Leukemia -> MONDO_0005059 leukemia | title: Human Leukocyte Antigen (HLA) Class I Haplotype Mismatched Natural Killer Cell Infusions
+- ok    NCT00982202 | value: D000544 Alzheimer Disease -> MONDO_0004975 Alzheimer disease | title: Pioglitazone in Alzheimer Disease
+- ok    NCT01134250 | value: D008545 Melanoma -> MONDO_0005105 melanoma | title: Combination Therapy of F16IL2 and Paclitaxel in Solid Tumour Patients
+- ok    NCT01328535 | value: D008545 Melanoma -> MONDO_0005105 melanoma | title: Individualized Temozolomide in Treating Patients With Stage IV Melanoma That Cannot Be Rem
+- ok    NCT01345851 | value: D002289 Carcinoma, Non-Small-Cell Lung -> MONDO_0005233 non-small cell lung carcinoma | title: Image-Guided Hypofractionated Radiation Therapy With Stereotactic Body Radiation Therapy B
+- ok    NCT02545738 | value: D003928 Diabetic Nephropathies -> MONDO_0005016 diabetic kidney disease | title: Antiproteinuric Effects of Liraglutide Treatment
+- ok    NCT03101865 | value: D003922 Diabetes Mellitus, Type 1 -> MONDO_0005147 type 1 diabetes mellitus | title: The Artificial Pancreas in Very Young Children With T1D - Pilot (KidsAP01)
+- ok    NCT03241810 | value: D001943 Breast Neoplasms -> MONDO_0021100 breast neoplasm | title: Phase 2 Trial of Seribantumab Plus Fulvestrant in Postmenopausal Women With Metastatic Bre
+- ok    NCT03297606 | value: D008228 Lymphoma, Non-Hodgkin -> MONDO_0018908 non-Hodgkin lymphoma | title: Canadian Profiling and Targeted Agent Utilization Trial
+- ok    NCT03387111 | value: D002294 Carcinoma, Squamous Cell -> MONDO_0005096 squamous cell carcinoma | title: QUILT-3.090: NANT Squamous Cell Carcinoma (SCC) Vaccine: Subjects With SCC Who Have Progre
+- ok    NCT03394027 | value: D009362 Neoplasm Metastasis -> EFO_0009708 metastasis | title: ONC201 in Recurrent/Refractory Metastatic Breast Cancer and Advanced Endometrial Carcinoma
+- ok    NCT03556280 | value: D008224 Lymphoma, Follicular -> MONDO_0018906 follicular lymphoma | title: Multi-Center Study of Sensory Stimulation to Improve Brain Function
+- ok    NCT03712033 | value: D002546 Ischemic Attack, Transient -> MONDO_0005264 transient ischemic attack | title: TEC4Home Stroke - Feasibility of Home Telemonitoring Technology in Managing Hypertension A
+- ok    NCT04107168 | value: D008175 Lung Neoplasms -> MONDO_0021117 lung neoplasm | title: Microbiome Immunotherapy Toxicity and Response Evaluation
+- ok    NCT04117178 | value: D000544 Alzheimer Disease -> MONDO_0004975 Alzheimer disease | title: Monitoring Anti-Dementia Drugs by Serum Levels
+- ok    NCT04136951 | value: D051437 Renal Insufficiency -> MONDO_0001106 kidney failure | title: Improving Patient Prioritization During Hospital-homecare Transition
+- ok    NCT04364776 | value: D008175 Lung Neoplasms -> MONDO_0021117 lung neoplasm | title: Radiomic Signature as Predictive Marker of Response to Chemoradiation and Durvalumab in St
+- ok    NCT04556071 | value: D014565 Urogenital Neoplasms -> EFO_0003863 urogenital neoplasm | title: Efficacy and Safety of Niraparib Combined With Bevacizumab in Platinum Refractory/Resistan
+- ok    NCT04583605 | value: D012878 Skin Neoplasms -> MONDO_0002531 skin neoplasm | title: The Aim of This Study is to Demonstrat That Vacuum-assisted Closure Versus Conventional Wo
+- ok    NCT04675008 | value: D002289 Carcinoma, Non-Small-Cell Lung -> MONDO_0005233 non-small cell lung carcinoma | title: Central Nervous System(CNS) Efficacy of Dacomitinib
+- ok    NCT05478473 | value: D008545 Melanoma -> MONDO_0005105 melanoma | title: Clinical Study of Chidamide Combined With Toripalimab in the Treatment of Advanced Melanom
+- ok    NCT06724653 | value: D006333 Heart Failure -> MONDO_0005252 heart failure | title: Tapering Heart Failure Medication in Patients With Heart Failure With Recovered Ejection F
+- ok    NCT07109323 | value: D007952 Leukemia, Plasma Cell -> MONDO_0018689 plasma cell leukemia | title: Autologous Transplantation Combined With BCMA CAR-T in the Treatment of UHR-MM
+- ok    NCT07436390 | value: D012878 Skin Neoplasms -> MONDO_0002531 skin neoplasm | title: IFN-Gamma Expression as a Predictor of Response to Immune Checkpoint Inhibitors in First-L
+
+### condition / name_unique
+- ok    NCT00669734 | value: Pancreatic Ductal Adenocarcinoma -> MONDO_0005184 pancreatic ductal adenocarcinoma | title: Vaccine Therapy and Sargramostim in Treating Patients With Pancreas Cancer That Cannot Be 
+- ok    NCT01230346 | value: Hereditary Ovarian Carcinoma -> MONDO_0100514 familial ovarian carcinoma | title: Culturally-Informed Counseling in Latinas at High Risk for Hereditary Breast or Ovarian Ca
+- ok    NCT01389440 | value: Pancreatic Adenocarcinoma -> MONDO_0006047 pancreatic adenocarcinoma | title: Efficacy and Safety of a Neoadjuvant Treatment in Pancreatic Cancer
+- ok    NCT01562210 | value: NSCLC -> MONDO_0005233 non-small cell lung carcinoma | title: Olaparib Dose Escalating Trial + Concurrent RT With or Without Cisplatin in Locally Advanc
+- ok    NCT01579890 | value: Osteoarthritis of the Hand -> MONDO_0006632 osteoarthritis, hand | title: Compassionate Use of Pennsaid Topical Lotion (Diclofenac) in Osteo or Rheumatoid Arthritis
+- ok    NCT02282345 | value: Invasive Breast Carcinoma -> MONDO_0006256 invasive breast carcinoma | title: Talazoparib Before Standard Therapy in Treating Patients With Invasive, BRCA-Mutated Breas
+- ok    NCT02763436 | value: Umbilical Cord Issue -> HP_0010881 Abnormality of the umbilical cord | title: "Improves Physiological Based Cord Clamping (PBCC) the Systemic and Cerebral Oxygenation i
+- ok    NCT02923154 | value: NASH -> MONDO_0007027 metabolic dysfunction-associated steatohepatitis | title: Efficacy and Safety of MT-3995 in Patients With Non-Alcoholic Steatohepatitis(NASH)
+- ok    NCT02976116 | value: NSCLC -> MONDO_0005233 non-small cell lung carcinoma | title: A Phase II Study of Fruquintinib in Combination With Gefitinib in Patients With Advanced N
+- ok    NCT03167268 | value: Skin Toxicity -> EFO_0011048 dermatological toxicity | title: Panitumumab Skin Toxicity Prevention Trial
+- ok    NCT03518242 | value: Invasive Breast Carcinoma -> MONDO_0006256 invasive breast carcinoma | title: Molecular Profile of Breast Cancer in Ugandan Patients With Stage IIB-III Breast Cancer
+- ok    NCT03771820 | value: SCCHN -> MONDO_0010150 head and neck squamous cell carcinoma | title: Combination Therapy With NC-6004 and Pembrolizumab in Head and Neck Cancer Subjects Who Ha
+- ok    NCT03949309 | value: Chronic Heart Failure -> MONDO_0005009 congestive heart failure | title: Pilot Study of ILIADE : Exploring Health Literacy Within Patients Hospitalized for Acute C
+- ok    NCT04396093 | value: Pancreas Adenocarcinoma -> MONDO_0006047 pancreatic adenocarcinoma | title: Analysis Of The Anxiety-Depressive Pattern, Quality Of Life And Assessment Of Personality 
+- ok    NCT05268692 | value: Pancreatic Adenocarcinoma -> MONDO_0006047 pancreatic adenocarcinoma | title: Neoadjuvant Chemotherapy for Pancreatic Cancer Followed by GS and GnP
+- ok    NCT05632861 | value: NASH -> MONDO_0007027 metabolic dysfunction-associated steatohepatitis | title: HuHuangLianzonggan Capsule in Subjects With Nonalcoholic Steatohepatitis: a Phase 2 tRial(
+- ok    NCT05831644 | value: Endothelial Dysfunction -> EFO_1001461 endothelial dysfunction | title: A Trial to Evaluate the Effect of C21 on Endothelial Dysfunction in Subjects With Type 2 D
+- ok    NCT06055647 | value: Pancreatic Adenocarcinoma -> MONDO_0006047 pancreatic adenocarcinoma | title: HER-2 Expression in Pancreatic Duct Adenocarcinoma
+- ok    NCT06736561 | value: NSCLC -> MONDO_0005233 non-small cell lung carcinoma | title: A Multicenter Real-world Clinical Study on the Efficacy and Safety of Ensartinib As Neoadj
+- ok    NCT07083479 | value: Pancreatic Ductal Adenocarcinoma -> MONDO_0005184 pancreatic ductal adenocarcinoma | title: Expanded Access Protocol of ELI-002-102 in Subjects With KRAS/NRAS Mutated Pancreatic Duct
+- ok    NCT07139548 | value: T2DM -> MONDO_0005148 type 2 diabetes mellitus | title: A Study of RAY1225 Versus Semaglutide as Add-on Therapy to Oral Antidiabetic Drugs in Part
+- ok    NCT07191717 | value: Invasive Breast Carcinoma -> MONDO_0006256 invasive breast carcinoma | title: Imlunestrant and Abemaciclib for the Treatment of Estrogen Receptor Positive Breast Cancer
+- ok    NCT07483554 | value: Pancreatic Ductal Adenocarcinoma -> MONDO_0005184 pancreatic ductal adenocarcinoma | title: IBI343 in Combination Therapy for Advanced Malignant Solid Tumors
+- ok    NCT07506447 | value: Mucosal Melanoma -> MONDO_0000544 mucosal melanoma | title: The Value of [18F]FDG PET/CT Imaging in Prognostic Evaluation of Mucosal Melanoma
+- ok    NCT07993986 | value: CRC -> MONDO_0024331 colorectal carcinoma | title: A Phase II Study of HLX22 Plus Trastuzumab With or Without Chemotherapy in Advanced/Metast
+
+### intervention / name_split_unique
+- ok    NCT00639925 | value: VEGFR2-169 -> CHEMBL2108295 ELPAMOTIDE | title: Antiangiogenic Peptide Vaccine Therapy With Gemcitabine in Treating Patient With Pancreati
+- ok    NCT00954135 | value: cyclophosphamide -> CHEMBL88 CYCLOPHOSPHAMIDE ANHYDROUS | title: Letrozole Plus Oral Cyclophosphamide Plus/Minus Sorafenib as Primary Systemic Treatment in
+- ok    NCT00958386 | value: irinotecan -> CHEMBL481 IRINOTECAN | title: Safety and Efficacy Study of Panitumumab+Irinotecan in Patients Wild-Type (WT) KRAS Metast
+- ok    NCT00958386 | value: Panitumumab -> CHEMBL1201827 PANITUMUMAB | title: Safety and Efficacy Study of Panitumumab+Irinotecan in Patients Wild-Type (WT) KRAS Metast
+- ok    NCT01487785 | value: gemcitabine -> CHEMBL888 GEMCITABINE | title: Dose-escalation, and Safety Study of LDE225 and Gemcitabine in Locally Advanced or Metasta
+- ok    NCT01618162 | value: liraglutide -> CHEMBL4084119 LIRAGLUTIDE | title: The Efficacy of Insulin Degludec/Liraglutide as add-on Therapy in Controlling Glycaemia in
+- ok    NCT02243007 | value: Gemcitabine -> CHEMBL888 GEMCITABINE | title: Phase II Study of Preoperative FOLFIRINOX Versus Gemcitabine/Nab-Paclitaxel in Patients Wi
+- ok    NCT02517021 | value: Netupitant -> CHEMBL206253 NETUPITANT | title: A Safety Study of Intravenous Pro-Netupitant and Palonosetron Combination for the Preventi
+- ok    NCT03151161 | value: Pemetrexed -> CHEMBL225072 PEMETREXED | title: Intermittent and Maintenance of Icotinib in Combination With Pemetrexed/Carboplatin Compar
+- ok    NCT03151161 | value: Carboplatin -> CHEMBL1351 CARBOPLATIN | title: Intermittent and Maintenance of Icotinib in Combination With Pemetrexed/Carboplatin Compar
+- ok    NCT03520686 | value: Nogapendekin alfa inbakicept -> CHEMBL6068330 NOGAPENDEKIN ALFA INBAKICEPT | title: Nogapendekin Alfa Inbakicept for Advanced Non-Small Cell Lung Cancer
+- ok    NCT03609047 | value: Docetaxel -> CHEMBL92 DOCETAXEL ANHYDROUS | title: Adjuvant Palbociclib in Elderly Patients With Breast Cancer
+- WRONG NCT04324307 | value: PD-L1 -> CHEMBL4298070 PROGRAMMED CELL DEATH 1 LIGAND 1 | title: Study of Immunotherapy Combined With Chemotherapy in Locally Advanced and Metastatic Pancr
+- ok    NCT04731467 | value: 5-FU -> CHEMBL185 FLUOROURACIL | title: A Study of CM24 in Combination with Nivolumab in Adults with Advanced Solid Tumors
+- ok    NCT04758416 | value: 18F-FDG -> CHEMBL2068864 FLUDEOXYGLUCOSE | title: Study on the Value of Non-invasive Dual-Pet Information in Subtype of Metastatic Breast Ca
+- ok    NCT04895722 | value: Favezelimab -> CHEMBL4297784 FAVEZELIMAB | title: Evaluation of Co-formulated Pembrolizumab/Quavonlimab (MK-1308A) Versus Other Treatments i
+- ok    NCT04895722 | value: Vibostolimab -> CHEMBL4297785 VIBOSTOLIMAB | title: Evaluation of Co-formulated Pembrolizumab/Quavonlimab (MK-1308A) Versus Other Treatments i
+- ok    NCT05120596 | value: Pembrolizumab -> CHEMBL3137343 PEMBROLIZUMAB | title: First in Human Study of T3P-Y058-739 (T3P)
+- ok    NCT05847764 | value: carboplatin -> CHEMBL1351 CARBOPLATIN | title: Disitamab Vedotin Combined Therapy for Locally Advanced or Metastatic NSCLC Patients With 
+- ok    NCT05978401 | value: GLS-012 -> CHEMBL6068215 BRIVESTOBART | title: Safety, Tolerability, and Efficacy of GLS-012 and GLS-010 in Patients With Advanced Non-Sm
+- ok    NCT06041724 | value: Envafolimab -> CHEMBL4298006 ENVAFOLIMAB | title: Envafolimab Combined With Recombinant Human Endostatin and First-line Chemotherapy Treat o
+- ok    NCT06101134 | value: relatlimab -> CHEMBL3990044 RELATLIMAB | title: A Study to Evaluate Whether Participants With Melanoma Prefer Subcutaneous vs Intravenous 
+- ok    NCT06449703 | value: insulin degludec -> CHEMBL2107869 INSULIN DEGLUDEC | title: A Trial to Investigate the Single Dose Pharmacokinetics of Insulin Degludec/Liraglutide in
+- ok    NCT07054242 | value: Sacituzumab Tirumotecan -> CHEMBL5314875 SACITUZUMAB TIRUMOTECAN | title: A Prospective, Single-center, Phase II Study of Sacituzumab Tirumotecan in Combination Wit
+- ok    NCT07824960 | value: Avutometinib -> CHEMBL3264002 AVUTOMETINIB | title: Neoadjuvant Avutometinib/Defactinib and mFOLFIRINOX Combination Therapy in Pancreatic Aden
+
+### intervention / name_unique
+- ok    NCT00517361 | value: carboplatin -> CHEMBL1351 CARBOPLATIN | title: Phase II Study of Carboplatin and Bevacizumab (Avastin) for ER Neg, PR Neg, and HER2/Neu N
+- ok    NCT00777608 | value: Donepezil 10 mg -> CHEMBL502 DONEPEZIL | title: A Study to Test the Performance of the CogState Computerized Neuropsychological Battery in
+- ok    NCT00792506 | value: ITF2357 | Histone-Deacetylase Inhibitor -> CHEMBL1213492 GIVINOSTAT | title: Phase II Clinical Trial of ITF2357 In Patients With Relapsed/Refractory Multiple Myeloma
+- ok    NCT01049880 | value: Gemcitabine with escalating ascorbic acid | Gemzar | Ascor L 500 -> CHEMBL888 GEMCITABINE | title: A Research Trial of High Dose Vitamin C and Chemotherapy for Metastatic Pancreatic Cancer
+- ok    NCT01104584 | value: Gadobutrol (Gadavist, Gadovist, BAY86-4875) -> CHEMBL2218860 GADOBUTROL | title: Efficacy and Safety of Gadobutrol 1.0 Molar (Gadovist) for Breast Magnetic Resonance Imagi
+- ok    NCT01307267 | value: PF-05082566 -> CHEMBL3707324 UTOMILUMAB | title: A Study Of PF-05082566 As A Single Agent And In Combination With Rituximab
+- ok    NCT01493414 | value: INC424 | Ruxolitinib -> CHEMBL1789941 RUXOLITINIB | title: INC424 for Patients With Primary Myelofibrosis, Post Polycythemia Myelofibrosis or Post-es
+- ok    NCT01830322 | value: Gemcitabine | 2´-deoxy-2´,2´-difluorocytidine monohydrochloride (beta-isomer) |  -> CHEMBL888 GEMCITABINE | title: Safety and Effectiveness Study of CPI-613 and/or Gemcitabine to Treat Metastatic Pancreati
+- ok    NCT02475499 | value: D000077715 Nateglinide -> CHEMBL783 NATEGLINIDE | title: Incretin-based Drugs and Pancreatic Cancer
+- ok    NCT02740985 | value: Durvalumab | MEDI4736 -> CHEMBL3301587 DURVALUMAB | title: A Phase 1 Clinical Study of AZD4635 in Patients With Advanced Solid Malignancies
+- ok    NCT02965599 | value: GSK3117391 -> CHEMBL4297494 GSK-3117391 | title: Efficacy, Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of GSK3117391 in Sub
+- ok    NCT03220477 | value: Pembrolizumab -> CHEMBL3137343 PEMBROLIZUMAB | title: Pembrolizumab (Immunotherapy Drug) in Combination With Guadecitabine and Mocetinostat (Epi
+- ok    NCT03518242 | value: Cyclophosphamide | Cycloblastin | Cycloblastine | Cyclophospham | Cyclophosphami -> CHEMBL88 CYCLOPHOSPHAMIDE ANHYDROUS | title: Molecular Profile of Breast Cancer in Ugandan Patients With Stage IIB-III Breast Cancer
+- ok    NCT03879174 | value: C582435 pembrolizumab -> CHEMBL3137343 PEMBROLIZUMAB | title: Pembrolizumab And Tamoxifen Among Women With Advanced Hormone Receptor Positive Breast Can
+- ok    NCT04147195 | value: LYS006 -> CHEMBL4852381 CPD (S)-22 | title: Study of Various Treatments in Non-alcoholic Fatty Liver Disease (NAFLD) Patients Who Have
+- ok    NCT04339413 | value: Gantenerumab -> CHEMBL1743025 GANTENERUMAB | title: A Study to Evaluate the Safety and Tolerability of Long-term Administration of Ganteneruma
+- ok    NCT04746924 | value: Pembrolizumab | KEYTRUDA -> CHEMBL3137343 PEMBROLIZUMAB | title: A Study of Ociperlimab With Tislelizumab Compared to Pembrolizumab in Participants With Un
+- ok    NCT05282550 | value: Trazodone | Desyrel -> CHEMBL621 TRAZODONE | title: Targeting Cognition in Early Alzheimer's Disease by Improving Sleep With Trazodone
+- ok    NCT05478473 | value: C000656314 toripalimab -> CHEMBL4297843 TORIPALIMAB | title: Clinical Study of Chidamide Combined With Toripalimab in the Treatment of Advanced Melanom
+- ok    NCT05967182 | value: Pembrolizumab -> CHEMBL3137343 PEMBROLIZUMAB | title: A Single-Arm Study of Pembrolizumab With Gemcitabine and Cisplatin as Perioperative Therap
+- ok    NCT05983159 | value: Mirdametinib -> CHEMBL507361 MIRDAMETINIB | title: A Trial of Targeted Therapies for Patients With Slow-Flow or Fast-Flow Vascular Malformati
+- ok    NCT06050954 | value: Pembrolizumab (200mg) -> CHEMBL3137343 PEMBROLIZUMAB | title: A Pilot Study of Circulating Tumor DNA Adaptive Risk Maintenance Approach for Bladder Canc
+- ok    NCT06541704 | value: Pozelimab | REGN3918 -> CHEMBL4298086 POZELIMAB | title: A Study Investigating Subcutaneously Administered Pozelimab in Combination With Cemdisiran
+- ok    NCT07554482 | value: C042705 pegaspargase -> CHEMBL2108546 PEGASPARGASE | title: Selinexor Combined With Reduced-Dose Radiotherapy For Early-Stage Extranodal NK/T-Cell Lym
+- ok    NCT07684599 | value: Dostarlimab -> CHEMBL4298124 DOSTARLIMAB | title: A Study to Investigate Mocertatug Rezetecan as Maintenance Treatment for Participants With
+
+### mentioned_target / symbol_exact
+- ok    NCT00005095 | value: BRCA1 -> ENSG00000012048 BRCA1 | title: Specimen and Data Study for Ovarian Cancer Early Detection and Prevention
+- ok    NCT00039234 | value: IL-2 -> ENSG00000109471 IL2 | title: Interleukin-2 With or Without Histamine Dihydrochloride in Treating Patients With Stage IV
+- ok    NCT00567359 | value: EGFR -> ENSG00000146648 EGFR | title: Erlotinib in Patients With Resected, Early Stage NSCLC With Confirmed Mutations in the EGF
+- ok    NCT00647478 | value: IGF-1 -> ENSG00000017427 IGF1 | title: System-IGF-1 Pathway and Alzheimer's Disease
+- WRONG NCT00690430 | value: LAR -> ENSG00000142949 PTPRF | title: Efficacy and Safety of Pasireotide Long Acting Release vs. Octreotide Long Acting Release 
+- ok    NCT00855998 | value: BRCA2 -> ENSG00000139618 BRCA2 | title: Thymidine Kinase 1 in Risk Assessment for Hereditary Breast /Ovarian Cancer
+- ok    NCT01346761 | value: BRCA1 -> ENSG00000012048 BRCA1 | title: Risk Education and Assessment for Cancer Heredity
+- ok    NCT02154672 | value: BRCA2 -> ENSG00000139618 BRCA2 | title: Prostate Cancer Screening in Men With Germline BRCA2 Mutations
+- WRONG NCT02414126 | value: CPAP -> ENSG00000151849 CPAP | title: Evaluation of Breathing, Sleep and the Effects of Continuous Positive Airway Pressure Duri
+- ok    NCT02849496 | value: HER2 -> ENSG00000141736 ERBB2 | title: Testing Olaparib Either Alone or in Combination With Atezolizumab in BRCA Mutant Non-HER2-
+- WRONG NCT02941900 | value: FOR -> ENSG00000186153 WWOX | title: Interest and Impact of Skin Cancer Genetic Testing
+- ok    NCT03131206 | value: RET -> ENSG00000165731 RET | title: A Study of Alectinib in RET-rearranged Non-small Cell Lung Cancer or RET-mutated Thyroid C
+- WRONG NCT03740893 | value: DDR -> ENSG00000204580 DDR1 | title: PHOENIX DDR/Anti-PD-L1 Trial: A Pre-surgical Window of Opportunity and Post-surgical Adjuv
+- ok    NCT03928275 | value: IL-2 -> ENSG00000109471 IL2 | title: The Response to Intralesional IL-2 and/or BCG Treatment for Cutaneous Metastatic Melanoma
+- ok    NCT04122625 | value: SMAC -> ENSG00000184047 DIABLO | title: Study to Assess Safety and Efficacy of the Second Mitochondrial-derived Activator of Caspa
+- ok    NCT04756921 | value: HER2 -> ENSG00000141736 ERBB2 | title: 18F-FDG Uptake Heterogeneity Predicts Pyrotinib Response
+- ok    NCT05319730 | value: PD-L2 -> ENSG00000197646 PDCD1LG2 | title: A Study to Evaluate Investigational Agents With or Without Pembrolizumab (MK-3475) in Part
+- WRONG NCT05327010 | value: BET -> ENSG00000187957 DNER | title: Testing the Combination of the Anti-cancer Drugs ZEN003694 (ZEN-3694) and Talazoparib in P
+- ok    NCT05631899 | value: CTLA4 -> ENSG00000163599 CTLA4 | title: CAR-DC Vaccine and ICIs in Local Advanced/Metastatic Solid Tumors
+- ok    NCT06682572 | value: FAK -> ENSG00000169398 PTK2 | title: A Study of Avutometinib + Defactinib in Recurrent Low-Grade Serous Ovarian Cancer in Japan
+- WRONG NCT06741111 | value: IMPACT -> ENSG00000154059 IMPACT | title: A Real-world Assessment in Implementation of the MASH Patient Care Pathway in Chinese Popu
+- ok    NCT06860529 | value: HER2 -> ENSG00000141736 ERBB2 | title: Serplulimab Combined With Chemotherapy for Early-stage HR+/HER2- Breast Cancer
+- ok    NCT06928818 | value: HER2 -> ENSG00000141736 ERBB2 | title: Trastuzumab Emtansine(T-DM1) After Trastuzumab Deruxtecan(T-DXd) in HER2-Positive Breast C
+- WRONG NCT07093762 | value: ABCP -> ENSG00000118777 ABCG2 | title: Efficacy and Safety Analysis of First-Line ABCP Therapy in Advanced SMARCA4-Mutated NSCLC
+- ok    NCT07353554 | value: BCMA -> ENSG00000048462 TNFRSF17 | title: Application Study of 68Ga-NOTA-BCMA Nanoantibody Imaging in Multiple Myeloma

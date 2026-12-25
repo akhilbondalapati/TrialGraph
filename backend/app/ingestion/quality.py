@@ -58,6 +58,36 @@ DISTRIBUTIONS: dict[str, str] = {
 }
 
 
+ENRICHMENT: dict[str, str] = {
+    "entities_by_type_and_source": (
+        "SELECT e.entity_type || ' / ' || s.key, count(*) FROM entities e "
+        "JOIN data_sources s ON s.id = e.source_id GROUP BY 1 ORDER BY 1"
+    ),
+    "trial_links_by_role_and_method": (
+        "SELECT role || ' / ' || method, count(*) FROM trial_entity_links GROUP BY 1 ORDER BY 1"
+    ),
+    "relations_by_predicate": (
+        "SELECT predicate, count(*) FROM entity_relations GROUP BY 1 ORDER BY 1"
+    ),
+    "coverage": (
+        "SELECT 'trials with a condition entity', count(DISTINCT nct_id) FROM trial_entity_links "
+        "WHERE role = 'condition' UNION ALL "
+        "SELECT 'trials with a drug entity', count(DISTINCT nct_id) FROM trial_entity_links "
+        "WHERE role = 'intervention' UNION ALL "
+        "SELECT 'trials with a drug/biological intervention', count(DISTINCT nct_id) "
+        "FROM trial_interventions WHERE intervention_type IN ('DRUG','BIOLOGICAL','COMBINATION_PRODUCT') "
+        "UNION ALL SELECT 'trials naming a target', count(DISTINCT nct_id) FROM trial_entity_links "
+        "WHERE role = 'mentioned_target' UNION ALL "
+        "SELECT 'cited PMIDs', count(DISTINCT pmid) FROM trial_references UNION ALL "
+        "SELECT 'publications stored', count(*) FROM publications UNION ALL "
+        "SELECT 'publications with abstract', count(*) FROM publications WHERE abstract IS NOT NULL "
+        "UNION ALL SELECT 'publication-entity links (MeSH)', count(*) FROM publication_entity_links "
+        "UNION ALL SELECT 'entity aliases', count(*) FROM entity_aliases UNION ALL "
+        "SELECT 'entity xrefs', count(*) FROM entity_xrefs"
+    ),
+}
+
+
 def quality_report(session: Session) -> dict[str, Any]:
     checks = {name: session.execute(text(sql)).scalar_one() for name, sql in CHECKS.items()}
     # Percentages are relative to trials, except location-level checks (relative to locations).
@@ -83,6 +113,20 @@ def quality_report(session: Session) -> dict[str, Any]:
                 )
             )
         ],
+    }
+    report["enrichment"] = {
+        name: {str(k): v for k, v in session.execute(text(sql))} for name, sql in ENRICHMENT.items()
+    }
+    last_ot = session.execute(
+        text(
+            "SELECT r.stats FROM ingestion_runs r JOIN data_sources s ON s.id = r.source_id "
+            "WHERE s.key = 'opentargets' AND r.status = 'succeeded' ORDER BY r.id DESC LIMIT 1"
+        )
+    ).scalar()
+    report["resolution"] = {
+        "release": (last_ot or {}).get("release"),
+        "decisions": (last_ot or {}).get("decisions", {}),
+        "unresolved_top": (last_ot or {}).get("unresolved_top", {}),
     }
     return report
 
@@ -113,4 +157,28 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"| {r['id']} | {r['source']} | {r['mode']} | {r['status']} | {r['received']} "
             f"| {r['inserted']} | {r['updated']} | {r['unchanged']} | {r['rejected']} |"
         )
+    for name, dist in report.get("enrichment", {}).items():
+        lines += ["", f"## {name.replace('_', ' ')}", "", "| value | count |", "|---|---:|"]
+        lines += [f"| {k} | {v} |" for k, v in dist.items()]
+    res = report.get("resolution") or {}
+    if res.get("decisions"):
+        lines += [
+            "",
+            f"## Entity resolution decisions (Open Targets {res.get('release')})",
+            "",
+            "| input | outcome | inputs |",
+            "|---|---|---:|",
+        ]
+        for field, outcomes in res["decisions"].items():
+            lines += [f"| {field} | {k} | {v} |" for k, v in sorted(outcomes.items())]
+        lines += [
+            "",
+            "## Most frequent unresolved inputs (top 10 per input)",
+            "",
+            "| input | value | trials | reason |",
+            "|---|---|---:|---|",
+        ]
+        for field, rows in res.get("unresolved_top", {}).items():
+            for value, n, why in rows[:10]:
+                lines.append(f"| {field} | {str(value).replace('|', '/')} | {n} | {why} |")
     return "\n".join(lines) + "\n"

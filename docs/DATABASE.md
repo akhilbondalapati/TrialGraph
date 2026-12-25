@@ -17,7 +17,20 @@ erDiagram
   trials ||--o{ trial_locations : ""
   trials ||--o{ trial_outcomes : ""
   trials ||--o{ trial_references : "PMIDs"
+  trials ||--o{ trial_embeddings : "chunks per model"
+  publications ||--o{ publication_entity_links : "own MeSH"
+  entities ||--o{ publication_entity_links : ""
+  trials ||--o{ trial_entity_links : "role, method, confidence"
+  entities ||--o{ trial_entity_links : ""
+  entities ||--o{ entity_aliases : "names, synonyms"
+  entities ||--o{ entity_xrefs : "MESH:, DrugBank, HGNC"
+  entities ||--o{ entity_relations : "subject"
+  entities ||--o{ entity_relations : "object"
+  data_sources ||--o{ entities : "source"
 ```
+
+`resolution_cache` (term, kind, Open Targets release → raw candidates) stands alone. It
+makes re-runs free of resolver calls.
 
 ## Decisions
 - **Natural key for trials.** `nct_id` is stable and public; using it as the PK makes upserts
@@ -38,3 +51,9 @@ erDiagram
   ("no prior KRAS inhibitor") that would create false lexical matches.
 - **No guessed lengths on registry free text.** Migration 0003 widened columns after a real
   record exceeded a guessed limit; enum-like codes keep short `varchar`.
+- **Entities keyed by (type, canonical id)**: MONDO/EFO, ChEMBL and Ensembl ids from Open
+  Targets, or `MESH:D…` when no Open Targets disease lists the MeSH id. Each trial link
+  stores `method`, `confidence`, the source field and the exact resolved string (ADR 0005).
+- **Relations are source-asserted** (`targets` from ChEMBL mechanisms, `associated_with`
+  from Open Targets direct scores), with per-datasource scores and evidence references in
+  JSONB. Each run rebuilds links and relations and prunes entities nothing needs.
