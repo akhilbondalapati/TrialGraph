@@ -435,3 +435,31 @@ def test_trial_entities_and_publication_detail(client: TestClient, graph: Sessio
     assert p["cited_by_trials"] == [T1]
     assert [e["key"] for e in p["entities"]] == [D1]
     assert client.get("/api/v1/publications/1").status_code == 404
+
+
+def test_statistics_cover_entities_links_and_graph(client: TestClient, graph: Session) -> None:
+    r = client.get("/api/v1/statistics")
+    assert r.status_code == 200, r.text
+    s = r.json()
+    assert s["coverage"] == {
+        "trials": 4,
+        "with_condition_entity": 3,
+        "with_intervention_entity": 2,
+        "with_any_entity": 3,
+        "with_pubmed_reference": 1,
+        "with_stored_publication": 1,
+        "with_results": 0,
+    }
+    assert s["counts"]["drugs"] == 2
+    assert s["counts"]["entity_relations"] == 4
+    drugs = {b["key"]: (b["count"], b["ref"]) for b in s["top_drugs"]}
+    assert drugs == {"DRUGAMAB": (2, A), "BETATINIB": (1, B)}
+    # GENE1: T3 mentions it, T1 and T2 test DRUGAMAB, which targets it
+    targets = {b["key"]: (b["count"], b["ref"]) for b in s["top_targets"]}
+    assert targets == {"GENE1": (3, G1), "GENE2": (1, G2)}
+    edges = {b["key"]: b["count"] for b in s["graph_edges"]}
+    assert edges["investigated_for*"] == 2
+    assert "investigated_for" not in edges
+    assert s["counts"]["graph_edges"] == sum(edges.values())
+    assert sum(b["count"] for b in s["enrollment_distribution"]) == 4
+    assert {b["key"] for b in s["link_methods"]} >= {"intervention · name_split_unique"}
