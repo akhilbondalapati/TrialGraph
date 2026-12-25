@@ -96,9 +96,28 @@ def test_symbol_candidates_apply_stoplist_and_shape() -> None:
 def test_symbol_must_be_an_approved_or_synonym_symbol() -> None:
     hits = [hit("ENSG_PDCD1", "target"), hit("ENSG_OTHER", "target"), hit("CHEMBL9", "drug")]
     symbols = {"ENSG_PDCD1": {"PDCD1", "PD-1", "PD1"}, "ENSG_OTHER": {"OTHER1"}}
-    d = decide_symbol("PD-1", hits, symbols)
-    assert (d.entity_id, d.method) == ("ENSG_PDCD1", "symbol_exact")
+    approved = {"ENSG_PDCD1": "PDCD1", "ENSG_OTHER": "OTHER1"}
+    d = decide_symbol("PD-1", hits, symbols, approved)
+    assert (d.entity_id, d.method) == ("ENSG_PDCD1", "symbol_synonym")
+    d = decide_symbol("OTHER1", hits, symbols, approved)
+    assert (d.entity_id, d.method) == ("ENSG_OTHER", "symbol_exact")
     assert decide_symbol("G12C", [hit("ENSG_X", "target")], {"ENSG_X": {"X"}}).entity_id is None
+
+
+def test_letters_only_and_letter_digit_codes_are_not_trusted_alone() -> None:
+    t = [hit("ENSG_T", "target")]
+    symbols, approved = {"ENSG_T": {"CPAP", "MCI", "A14"}}, {"ENSG_T": "CPAP"}
+    assert decide_symbol("CPAP", t, symbols, approved).method == "symbol_letters_approved"
+    assert decide_symbol("MCI", t, symbols, approved).method == "symbol_letters_synonym"
+    assert decide_symbol("A14", t, symbols, approved).entity_id is None
+    for m in ("symbol_letters_approved", "symbol_letters_synonym"):
+        assert Decision("x", m, "").confidence == 0.0  # provisional, never stored as is
+
+
+def test_bispecifics_and_conjugates_are_not_split() -> None:
+    assert split_combination("PD-L1/CTLA4 BsAb") == []
+    assert split_combination("anti-HER2/CD3 bispecific antibody") == []
+    assert split_combination("Gemcitabine/Nab-paclitaxel") == ["Gemcitabine", "Nab-paclitaxel"]
 
 
 def test_uninvert_mesh() -> None:

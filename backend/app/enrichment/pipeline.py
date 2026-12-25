@@ -33,6 +33,8 @@ from sqlalchemy.orm import Session
 
 from app.enrichment.opentargets import OpenTargetsClient, chunks
 from app.enrichment.resolution import (
+    CONFIDENCE,
+    PROVISIONAL_SYMBOL_METHODS,
     Decision,
     collapse_to_parent,
     decide_disease,
@@ -95,6 +97,7 @@ class EnrichStats:
     decisions: dict[str, dict[str, int]] = field(default_factory=dict)
     unresolved_top: dict[str, list[tuple[str, int, str]]] = field(default_factory=dict)
     entities: dict[str, int] = field(default_factory=dict)
+    entities_pruned: dict[str, int] = field(default_factory=dict)
     links: dict[str, int] = field(default_factory=dict)
     relations: dict[str, int] = field(default_factory=dict)
     publication_links: int = 0
@@ -220,6 +223,8 @@ def _disease_names(d: dict[str, Any]) -> set[str]:
 # for a graph built from the same registry, so they are neither matched nor stored.
 EXCLUDED_SYNONYM_SOURCES = frozenset({"AACT"})
 
+MEASUREMENT_AREA = "EFO_0001444"  # Open Targets therapeutic area "measurement"
+
 
 def _curated(labels: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
     return [x for x in labels or [] if x.get("source") not in EXCLUDED_SYNONYM_SOURCES]
@@ -311,7 +316,17 @@ def _run(
     def cand_ids(cache: dict[str, list[dict[str, Any]]], kind: str) -> list[str]:
         return sorted({h["id"] for hits in cache.values() for h in hits if h["entity"] == kind})
 
-    diseases = {d["id"]: d for d in client.diseases(cand_ids(dcache, "disease"))}
+    # Measurements and traits ("multiple sclerosis symptom measurement", "body weight") are
+    # not conditions: they are never candidates for a trial's condition.
+    diseases = {
+        d["id"]: d
+        for d in client.diseases(cand_ids(dcache, "disease"))
+        if not any(t.get("id") == MEASUREMENT_AREA for t in d.get("therapeuticAreas") or [])
+    }
+
+    def disease_hits(term: str) -> list[dict[str, Any]]:
+        return [h for h in resolver.hits(dcache, term) if h["id"] in diseases]
+
     xrefs = {i: d.get("dbXRefs") or [] for i, d in diseases.items()}
     disease_names = {i: _disease_names(d) for i, d in diseases.items()}
     # Drug candidates: fetch all, verify names against each record, collapse to parents.
@@ -332,12 +347,14 @@ def _run(
 
     sym_targets = {t["id"]: t for t in client.targets(cand_ids(tcache, "target"))}
     symbols = {i: _symbols(t) for i, t in sym_targets.items()}
+    approved = {i: t.get("approvedSymbol") or "" for i, t in sym_targets.items()}
+    target_symbols: set[str] = set().union(*symbols.values()) if symbols else set()
 
     cands: list[LinkCandidate] = []
     for r in inp["condition_mesh"]:
-        hits = resolver.hits(dcache, r.term)
+        hits = disease_hits(r.term)
         if u := uninvert_mesh(r.term):
-            hits = hits + [h for h in resolver.hits(dcache, u) if h not in hits]
+            hits = hits + [h for h in disease_hits(u) if h not in hits]
         verified = verify_hits(r.term, hits, disease_names)
         if u:
             verified += [h for h in verify_hits(u, hits, disease_names) if h not in verified]
@@ -357,7 +374,7 @@ def _run(
             )
         )
     for r in inp["condition_names"]:
-        d = decide_disease(resolver.hits(dcache, r.name), None, xrefs, disease_names, r.name)
+        d = decide_disease(disease_hits(r.name), None, xrefs, disease_names, r.name)
         cands.append(LinkCandidate(r.nct_id, "condition", "conditions", r.name, d, "disease"))
     for r in inp["interventions"]:
         names = [n for n in [r.name, *(r.other_names or [])] if not is_non_drug(n)]
@@ -376,7 +393,9 @@ def _run(
                 )
             )
             continue
-        parts = split_combination(r.name)
+        # A part that is a gene/protein name ("PD-L1", "GM-CSF") names a target, not one
+        # molecule: several products match it, so it is not resolved as a drug.
+        parts = [p for p in split_combination(r.name) if p.upper() not in target_symbols]
         part_decisions = [decide_unique(drug_hits(p), "drug") for p in parts]
         resolved = [(p, pd) for p, pd in zip(parts, part_decisions, strict=True) if pd.entity_id]
         for p, pd in resolved:
@@ -415,7 +434,7 @@ def _run(
         )
     for nct_id, toks in symbol_by_trial.items():
         for tok in sorted(toks):
-            d = decide_symbol(tok, resolver.hits(tcache, tok), symbols)
+            d = decide_symbol(tok, resolver.hits(tcache, tok), symbols, approved)
             if d.entity_id is not None:  # unresolved tokens are not worth reporting per trial
                 cands.append(
                     LinkCandidate(nct_id, "mentioned_target", "title/keywords", tok, d, "target")
@@ -654,6 +673,8 @@ def _run(
         session.execute(insert(EntityRelation).values(batch))
     stats.relations = dict(Counter(r["predicate"] for r in rel_rows))
     stats.relations["associations_dropped_text_mining_or_trial_only"] = dropped_assoc
+    _corroborate_symbol_mentions(session, stats)
+    _prune_unlinked_entities(session, stats)
 
     # --- 5. publications -> entities through their own MeSH descriptors ---------------------
     res = session.execute(
@@ -668,6 +689,66 @@ def _run(
     )
     stats.publication_links = res.rowcount  # type: ignore[attr-defined]
     session.commit()
+
+
+def _corroborate_symbol_mentions(session: Session, stats: EnrichStats) -> None:
+    """Confirm or drop gene-symbol mentions using evidence from the same trial.
+
+    A mention is corroborated if the target is a mechanism-of-action target of a drug linked
+    to the same trial, or if the token is the target's approved symbol and the target has a
+    stored association with a condition of the same trial. Letters-only mentions without
+    corroboration are deleted.
+    """
+    upgraded = session.execute(
+        text("""
+        UPDATE trial_entity_links l SET method = 'symbol_corroborated', confidence = :c
+        WHERE l.role = 'mentioned_target' AND (
+          EXISTS (SELECT 1 FROM trial_entity_links d
+                  JOIN entity_relations r ON r.subject_id = d.entity_id
+                   AND r.predicate = 'targets' AND r.object_id = l.entity_id
+                  WHERE d.nct_id = l.nct_id AND d.role = 'intervention')
+          OR (l.method IN ('symbol_exact', 'symbol_letters_approved') AND EXISTS (
+                  SELECT 1 FROM trial_entity_links d
+                  JOIN entity_relations r ON r.object_id = d.entity_id
+                   AND r.predicate = 'associated_with' AND r.subject_id = l.entity_id
+                  WHERE d.nct_id = l.nct_id AND d.role = 'condition')))"""),
+        {"c": CONFIDENCE["symbol_corroborated"]},
+    ).rowcount  # type: ignore[attr-defined]
+    dropped = session.execute(
+        text("""DELETE FROM trial_entity_links
+                WHERE role = 'mentioned_target' AND method = ANY(:m)"""),
+        {"m": list(PROVISIONAL_SYMBOL_METHODS)},
+    ).rowcount  # type: ignore[attr-defined]
+    key = "mentioned_target:title/keywords"
+    stats.decisions.setdefault(key, {})
+    stats.decisions[key]["corroborated_after_relations"] = upgraded
+    stats.decisions[key]["dropped_letters_only_uncorroborated"] = dropped
+
+
+def _prune_unlinked_entities(session: Session, stats: EnrichStats) -> None:
+    """Delete entities that no trial links to and that are no linked drug's mechanism target.
+
+    Covers entities left by earlier runs and targets whose only mention was dropped.
+    Aliases, xrefs and relations cascade.
+    """
+    rows = session.execute(
+        text("""
+        DELETE FROM entities e
+        WHERE NOT EXISTS (SELECT 1 FROM trial_entity_links l WHERE l.entity_id = e.id)
+          AND NOT EXISTS (SELECT 1 FROM entity_relations r JOIN trial_entity_links d
+                            ON d.entity_id = r.subject_id
+                          WHERE r.predicate = 'targets' AND r.object_id = e.id)
+        RETURNING e.entity_type""")
+    ).all()
+    stats.entities_pruned = dict(Counter(r.entity_type for r in rows))
+    counts = session.execute(text("SELECT entity_type, count(*) FROM entities GROUP BY 1")).all()
+    stats.entities = {r[0]: r[1] for r in counts}
+    stats.links = dict(
+        session.execute(text("SELECT role, count(*) FROM trial_entity_links GROUP BY 1")).all()
+    )
+    stats.relations.update(
+        session.execute(text("SELECT predicate, count(*) FROM entity_relations GROUP BY 1")).all()
+    )
 
 
 def _upsert_entities(session: Session, rows: list[dict[str, Any]]) -> dict[tuple[str, str], int]:

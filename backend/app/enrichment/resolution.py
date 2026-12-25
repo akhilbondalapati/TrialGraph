@@ -37,8 +37,16 @@ CONFIDENCE = {
     "mesh_name_unique": 0.85,
     "name_unique": 0.8,
     "name_split_unique": 0.7,
+    # gene-symbol mentions in titles and keywords (see decide_symbol and the pipeline's
+    # corroboration step); letters-only tokens never survive without corroboration
+    "symbol_corroborated": 0.75,
     "symbol_exact": 0.6,
+    "symbol_synonym": 0.5,
 }
+
+# Provisional symbol methods: resolved to symbol_corroborated or deleted after relations are
+# known. They are never left in the links table.
+PROVISIONAL_SYMBOL_METHODS = ("symbol_letters_approved", "symbol_letters_synonym")
 
 # Interventions that are never a drug entity, whatever a resolver says.
 NON_DRUG_TERMS = frozenset(
@@ -97,8 +105,17 @@ def drug_name_variants(name: str) -> list[str]:
     return out
 
 
+# A bispecific or a conjugate is one molecule: "PD-L1/CTLA4 BsAb" must not split into
+# "PD-L1" and "CTLA4".
+_SINGLE_MOLECULE = re.compile(
+    r"\b(bsab|bispecific|bi-specific|conjugate|adc|car-?t)\b", re.IGNORECASE
+)
+
+
 def split_combination(name: str) -> list[str]:
     """Parts of a combination name; [] if it is not a combination of >= 2 parts."""
+    if _SINGLE_MOLECULE.search(name):
+        return []
     parts = [p.strip(" -") for p in _SPLIT.split(_PAREN.sub(" ", name)) if p and p.strip(" -")]
     parts = [p for p in parts if len(p) >= 3]
     return parts if len(parts) >= 2 else []
@@ -340,11 +357,33 @@ def symbol_candidates(text: str) -> set[str]:
     return out
 
 
-def decide_symbol(token: str, hits: list[dict[str, Any]], symbols: dict[str, set[str]]) -> Decision:
-    """``symbols`` maps target id -> {approvedSymbol, symbol synonyms} (upper-case)."""
+def decide_symbol(
+    token: str,
+    hits: list[dict[str, Any]],
+    symbols: dict[str, set[str]],
+    approved: dict[str, str] | None = None,
+) -> Decision:
+    """Resolve a symbol-shaped token from a title or keyword.
+
+    ``symbols`` maps target id -> {approved symbol, symbol synonyms} (upper-case) and
+    ``approved`` maps target id -> approved symbol. Letters-only tokens (MCI, FDG, CPAP, BET)
+    collide with clinical abbreviations far more often than tokens with a digit (HER2,
+    PD-L1, IL-6), so they only get a provisional method that the pipeline confirms or drops
+    once mechanism and association evidence for the same trial is known.
+    """
+    approved = approved or {}
     ids = [i for i in _ids(hits, "target") if token in symbols.get(i, set())]
-    if len(ids) == 1:
-        return Decision(ids[0], "symbol_exact", "token equals an approved/synonym symbol")
     if not ids:
         return Decision(None, None, "no symbol match")
-    return Decision(None, None, f"ambiguous: symbol of {len(ids)} targets")
+    if len(ids) > 1:
+        return Decision(None, None, f"ambiguous: symbol of {len(ids)} targets")
+    tid = ids[0]
+    is_approved = token == approved.get(tid, "").upper()
+    if not any(ch.isdigit() for ch in token):
+        method = "symbol_letters_approved" if is_approved else "symbol_letters_synonym"
+        return Decision(tid, method, "letters-only token: needs corroboration")
+    if is_approved:
+        return Decision(tid, "symbol_exact", "token equals the approved symbol")
+    if sum(ch.isalpha() for ch in token) < 2:
+        return Decision(None, None, "synonym too short to be specific")  # A14, Q10, U100
+    return Decision(tid, "symbol_synonym", "token equals a symbol synonym")

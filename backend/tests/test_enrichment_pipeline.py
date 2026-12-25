@@ -39,6 +39,23 @@ EXTRA = [
         conditions=["Pancreatic Cancer"],
         interventions=[("DRUG", "Gemzar 1000 mg/m2")],
     ),
+    # letters-only token without corroboration (CPAP) vs a digit-bearing synonym (HER2)
+    study("NCT00000011", "CPAP or HER2 study", conditions=["Sleep"]),
+    # the only candidate for the MeSH term is a measurement, not a condition
+    study(
+        "NCT00000012",
+        "MS study",
+        conditions=["Multiple Sclerosis"],
+        condition_mesh=[("D009103", "Multiple Sclerosis")],
+    ),
+    # one bispecific molecule: never split into its two target names
+    study("NCT00000013", "Bispecific study", interventions=[("BIOLOGICAL", "PD-L1/CTLA4 BsAb")]),
+    # a combination part that is a gene name is not a drug, even outside a bispecific
+    study(
+        "NCT00000014",
+        "HER2 combination study",
+        interventions=[("DRUG", "HER2 + sotorasib")],
+    ),
     study(
         "NCT00000009",
         "Unmapped name study",
@@ -58,6 +75,7 @@ class FakeOT:
             "pancreatic neoplasms": [h("MONDO_A", "disease"), h("MONDO_B", "disease")],
             "non-small cell lung cancer": [h("EFO_NSCLC", "disease")],
             "alzheimer disease": [h("MONDO_AD1", "disease"), h("MONDO_AD2", "disease")],
+            "multiple sclerosis": [h("EFO_MS_MEASURE", "disease")],
             "odd thing": [h("MONDO_ODD", "disease")],
         },
         "drug": {
@@ -66,8 +84,14 @@ class FakeOT:
             # search-backed resolver: a related drug is returned as a candidate too
             "pembrolizumab": [h("CHEMBL_NIVO", "drug"), h("CHEMBL_PEMBRO", "drug")],
             "gemzar": [h("CHEMBL_GEM_HCL", "drug")],
+            "pd-l1": [h("CHEMBL_PDL1", "drug")],
+            "her2": [h("CHEMBL_PDL1", "drug")],  # stand-in for a protein-named ChEMBL entry
         },
-        "target": {"kras": [h("ENSG_KRAS", "target"), h("ENSG_DECOY", "target")]},
+        "target": {
+            "kras": [h("ENSG_KRAS", "target"), h("ENSG_DECOY", "target")],
+            "cpap": [h("ENSG_CPAP", "target")],
+            "her2": [h("ENSG_ERBB2", "target")],
+        },
     }
     DISEASES = {
         "MONDO_A": {
@@ -93,6 +117,13 @@ class FakeOT:
             "synonyms": [{"relation": "hasExactSynonym", "terms": ["Alzheimer Disease"]}],
         },
         "MONDO_ODD": {"id": "MONDO_ODD", "name": "odd thing", "dbXRefs": ["MESH:D000111"]},
+        "EFO_MS_MEASURE": {
+            "id": "EFO_MS_MEASURE",
+            "name": "multiple sclerosis symptom measurement",
+            "dbXRefs": [],
+            "synonyms": [{"relation": "hasExactSynonym", "terms": ["multiple sclerosis"]}],
+            "therapeuticAreas": [{"id": "EFO_0001444", "name": "measurement"}],
+        },
     }
     DRUGS = {
         "CHEMBL_SOTO": {
@@ -118,6 +149,15 @@ class FakeOT:
             "name": "NIVOLUMAB",
             # observed in Open Targets 26.09: a wrong, trial-derived synonym
             "synonyms": [{"label": "pembrolizumab", "source": "AACT"}],
+            "mechanismsOfAction": {"rows": []},
+        },
+        "CHEMBL_PDL1": {
+            "id": "CHEMBL_PDL1",
+            "name": "PROGRAMMED CELL DEATH 1 LIGAND 1",
+            "synonyms": [
+                {"label": "PD-L1", "source": "ChEMBL"},
+                {"label": "HER2", "source": "ChEMBL"},
+            ],
             "mechanismsOfAction": {"rows": []},
         },
         "CHEMBL_GEM_HCL": {
@@ -160,6 +200,13 @@ class FakeOT:
             "id": "ENSG_PDCD1",
             "approvedSymbol": "PDCD1",
             "symbolSynonyms": [],
+            "dbXrefs": [],
+        },
+        "ENSG_CPAP": {"id": "ENSG_CPAP", "approvedSymbol": "CPAP", "dbXrefs": []},
+        "ENSG_ERBB2": {
+            "id": "ENSG_ERBB2",
+            "approvedSymbol": "ERBB2",
+            "symbolSynonyms": [{"label": "HER2", "source": "HGNC"}],
             "dbXrefs": [],
         },
         "ENSG_DECOY": {
@@ -222,6 +269,9 @@ def enriched(db: Session) -> tuple[Session, FakeOT]:
             mesh_headings=[{"ui": "D010190", "name": "Pancreatic Neoplasms", "major": True}],
         )
     )
+    db.add(
+        Entity(entity_type="drug", canonical_id="CHEMBL_STALE", name="from an old run", source_id=1)
+    )
     db.flush()
     fake = FakeOT()
     run = run_enrichment(db, fake)  # type: ignore[arg-type]
@@ -245,10 +295,18 @@ def links(db: Session, nct: str) -> dict[tuple[str, str], str]:
 @pytest.mark.db
 def test_entities_are_only_what_trials_link_to(enriched: tuple[Session, FakeOT]) -> None:
     db, _ = enriched
-    assert ent(db, "disease") == {"MONDO_A", "EFO_NSCLC", "MONDO_ODD", "MESH:D999999"}
+    assert ent(db, "disease") == {
+        "MONDO_A",
+        "EFO_NSCLC",
+        "MONDO_ODD",
+        "MESH:D999999",
+        "MESH:D009103",
+    }
+    # the stale entity from an earlier run is pruned
     assert ent(db, "drug") == {"CHEMBL_SOTO", "CHEMBL_GEM", "CHEMBL_PEMBRO"}
-    # mechanism targets plus symbol mentions; the decoy resolver candidate is not stored
-    assert ent(db, "target") == {"ENSG_KRAS", "ENSG_PDCD1"}
+    # mechanism targets plus surviving symbol mentions; the decoy resolver candidate and
+    # the target whose only mention (CPAP) was dropped are not stored
+    assert ent(db, "target") == {"ENSG_KRAS", "ENSG_PDCD1", "ENSG_ERBB2"}
 
 
 @pytest.mark.db
@@ -257,7 +315,15 @@ def test_link_methods(enriched: tuple[Session, FakeOT]) -> None:
     assert links(db, "NCT00000001") == {
         ("MONDO_A", "condition"): "mesh_xref",
         ("CHEMBL_SOTO", "intervention"): "name_unique",
-        ("ENSG_KRAS", "mentioned_target"): "symbol_exact",
+        # sotorasib, linked to the same trial, has KRAS as its mechanism target
+        ("ENSG_KRAS", "mentioned_target"): "symbol_corroborated",
+    }
+    assert links(db, "NCT00000011") == {("ENSG_ERBB2", "mentioned_target"): "symbol_synonym"}
+    assert links(db, "NCT00000012") == {("MESH:D009103", "condition"): "mesh_entity"}
+    assert links(db, "NCT00000013") == {}
+    assert links(db, "NCT00000014") == {
+        ("CHEMBL_SOTO", "intervention"): "name_split_unique",
+        ("ENSG_ERBB2", "mentioned_target"): "symbol_synonym",
     }
     assert links(db, "NCT00000003") == {
         ("EFO_NSCLC", "condition"): "name_unique",
@@ -335,3 +401,5 @@ def test_rerun_is_idempotent_and_uses_cache(enriched: tuple[Session, FakeOT]) ->
     assert db.scalar(select(func.count()).select_from(ResolutionCache)) == cached
     assert run.stats["decisions"]["condition:conditions"]["ambiguous"] >= 1
     assert run.stats["relations"]["associations_dropped_text_mining_or_trial_only"] == 1
+    sym = run.stats["decisions"]["mentioned_target:title/keywords"]
+    assert sym["dropped_letters_only_uncorroborated"] == 1  # CPAP
