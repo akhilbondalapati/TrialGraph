@@ -34,14 +34,19 @@ def pct(values: list[float], p: float) -> float:
 
 
 def summarize(samples: list[float]) -> dict[str, float]:
-    return {"n": len(samples), "p50_ms": round(pct(samples, 0.50), 1),
-            "p95_ms": round(pct(samples, 0.95), 1), "p99_ms": round(pct(samples, 0.99), 1),
-            "mean_ms": round(statistics.fmean(samples), 1) if samples else float("nan"),
-            "max_ms": round(max(samples), 1) if samples else float("nan")}
+    return {
+        "n": len(samples),
+        "p50_ms": round(pct(samples, 0.50), 1),
+        "p95_ms": round(pct(samples, 0.95), 1),
+        "p99_ms": round(pct(samples, 0.99), 1),
+        "mean_ms": round(statistics.fmean(samples), 1) if samples else float("nan"),
+        "max_ms": round(max(samples), 1) if samples else float("nan"),
+    }
 
 
-def run(base: str, mode: str, queries: list[str], repeats: int, concurrency: int,
-        page_size: int) -> dict:
+def run(
+    base: str, mode: str, queries: list[str], repeats: int, concurrency: int, page_size: int
+) -> dict:
     client = httpx.Client(base_url=base, timeout=30)
     cold: list[float] = []
     warm: list[float] = []
@@ -64,8 +69,13 @@ def run(base: str, mode: str, queries: list[str], repeats: int, concurrency: int
                 (cold if rep == 0 else warm).append(dt)
                 if srv is not None and rep > 0:
                     server.append(srv)
-    return {"mode": mode, "cold": summarize(cold), "warm": summarize(warm),
-            "warm_server_side": summarize(server), "errors": errors}
+    return {
+        "mode": mode,
+        "cold": summarize(cold),
+        "warm": summarize(warm),
+        "warm_server_side": summarize(server),
+        "errors": errors,
+    }
 
 
 def main() -> None:
@@ -80,20 +90,31 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    queries = [line.strip() for line in Path(args.queries).read_text().splitlines()
-               if line.strip() and not line.startswith("#")]
+    queries = [
+        line.strip()
+        for line in Path(args.queries).read_text().splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
     stats = httpx.get(f"{args.base_url}/api/v1/statistics", timeout=30)
     meta = {
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
-        "machine": platform.machine(), "platform": platform.platform(),
-        "cpu": subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True,
-                              text=True).stdout.strip() or platform.processor(),
-        "queries": len(queries), "repeats": args.repeats, "concurrency": args.concurrency,
-        "page_size": args.page_size, "db_restarted_before_run": args.db_restarted,
+        "machine": platform.machine(),
+        "platform": platform.platform(),
+        "cpu": subprocess.run(
+            ["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True
+        ).stdout.strip()
+        or platform.processor(),
+        "queries": len(queries),
+        "repeats": args.repeats,
+        "concurrency": args.concurrency,
+        "page_size": args.page_size,
+        "db_restarted_before_run": args.db_restarted,
         "corpus": stats.json() if stats.status_code == 200 else None,
     }
-    results = [run(args.base_url, m, queries, args.repeats, args.concurrency, args.page_size)
-               for m in args.modes.split(",")]
+    results = [
+        run(args.base_url, m, queries, args.repeats, args.concurrency, args.page_size)
+        for m in args.modes.split(",")
+    ]
     out = {"meta": meta, "results": results}
     text = json.dumps(out, indent=2)
     print(text)

@@ -34,7 +34,7 @@ test-frontend:
 	$(FRONTEND) npm test
 
 lint:  ## ruff + eslint
-	$(BACKEND) uv run ruff check . && uv run ruff format --check .
+	$(BACKEND) uv run ruff check . ../benchmarks && uv run ruff format --check . ../benchmarks
 	$(FRONTEND) npm run lint
 
 typecheck:  ## mypy + tsc
