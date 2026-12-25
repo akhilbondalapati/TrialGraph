@@ -79,3 +79,17 @@ Option 4.
   acceptable at this scale; the source tables stay the system of record.
 - Moving to a graph database later would only replace `app/graph/traverse.py`: node keys
   and response shapes do not depend on the storage.
+
+## Measured (2026-12-25, dev corpus, build 1)
+
+- `graph build`: 1.3 s. 15,164 nodes and 75,806 edges, of which 68,582 are direct (source
+  asserted) and 7,224 inferred (`investigated_for`). 118 trials have no entity links and so
+  are isolated nodes.
+- Warm p95 latency, HTTP, concurrency 1, 30 random nodes or pairs per kind, hubs included
+  (docs/BENCHMARKS.md, section 2b):
+  - neighbours 4.1 ms;
+  - subgraph 34.4 ms (max 118 ms);
+  - paths 11–28 ms (max 111 ms).
+  Every path search finished within the default exploration budget.
+- **Gap**: publication `about` edges reach only diseases. Open Targets drugs and targets
+  carry no MeSH xrefs, so a paper's MeSH chemical and gene headings are not linked yet.

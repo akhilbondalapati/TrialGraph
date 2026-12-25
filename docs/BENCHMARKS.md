@@ -112,6 +112,110 @@ Latency columns here are in-process (no HTTP), from the evaluation run itself.
 | rare_term (2) | 1.000 | 0.889 | 0.927 | 0.954 |
 | synonym (2) | 1.000 | 0.945 | 0.932 | 0.972 |
 
+## 1b. Entity-aware ranking (M7) — 2026-12-25
+
+Design and decision: docs/adr/0007-entity-aware-ranking.md.
+
+### Method
+
+- **New query set** `benchmarks/eval/v2/queries.json`, 30 queries (8 dev, 22 test), in five
+  categories:
+  - brand or code names;
+  - drug classes and targets;
+  - lay terms;
+  - non-drug controls, where an entity signal could pull in drug trials;
+  - one multi-entity query.
+  Criteria were committed before any system ran on these queries. Drug-class lists come
+  from public pharmacology knowledge, not from the Open Targets or ChEMBL data the system
+  links to.
+- **Labels and review**: same field semantics, grading and blind pool review as section 1.
+  27 overrides in `eval/v2/overrides.json`: 4 from the dev pool, reviewed before tuning,
+  and 23 from the 148 pooled test results, committed before scoring. The reviewer is again
+  Claude, not a domain expert.
+- **Tuning**: the entity signal was designed on the dev splits of both sets. The weight
+  sweep (0.5–3) moved nDCG@10 by at most 0.04, so weight 1 was kept. Test was scored once,
+  after the code and the labels were committed.
+- **Systems**: `+ent` = the mode plus the entity list (direct links and graph expansion);
+  `+ent_direct` = direct links only.
+
+### v2 held-out test (22 queries)
+
+| system | P@5 | P@10 | R@10 capped | MRR | nDCG@10 |
+|---|---|---|---|---|---|
+| lexical | 0.791 | 0.732 | 0.736 | 0.932 | 0.661 |
+| lexical+ent_direct | 0.827 | 0.764 | 0.823 | 0.947 | 0.755 |
+| lexical+ent | 0.855 | 0.791 | 0.850 | 0.955 | 0.791 |
+| hybrid_minilm | 0.818 | 0.718 | 0.741 | 0.966 | 0.668 |
+| **hybrid_minilm+ent (API default)** | 0.873 | 0.809 | 0.868 | 1.000 | 0.803 |
+| hybrid_bge_small | 0.809 | 0.741 | 0.746 | 0.932 | 0.677 |
+| hybrid_bge_small+ent | 0.873 | 0.800 | 0.859 | 0.977 | 0.805 |
+
+Significance (paired randomization, 20,000 rounds):
+
+| comparison | metric | mean diff | p | wins / losses / ties |
+|---|---|---|---|---|
+| lexical+ent − lexical | nDCG@10 | +0.130 | 0.007 | 11 / 2 / 9 |
+| lexical+ent − lexical | P@10 | +0.059 | 0.109 | 6 / 1 / 15 |
+| hybrid_minilm+ent − hybrid_minilm | nDCG@10 | +0.134 | < 0.001 | 13 / 3 / 6 |
+| hybrid_minilm+ent − hybrid_minilm | P@10 | +0.091 | 0.008 | 11 / 1 / 10 |
+| hybrid_bge_small+ent − hybrid_bge_small | nDCG@10 | +0.128 | 0.002 | 14 / 2 / 6 |
+| hybrid_bge_small+ent − hybrid_bge_small | P@10 | +0.059 | 0.052 | 8 / 1 / 13 |
+| lexical+ent − lexical+ent_direct (graph expansion) | nDCG@10 | +0.036 | 0.061 | 5 / 0 / 17 |
+
+Per category (nDCG@10, test):
+
+| category (n) | lexical | lexical+ent | hybrid_minilm | hybrid_minilm+ent | hybrid_bge_small | hybrid_bge_small+ent |
+|---|---|---|---|---|---|---|
+| brand_name (6) | 0.586 | 0.951 | 0.578 | 0.907 | 0.584 | 0.901 |
+| lay_term (4) | 0.783 | 0.826 | 0.814 | 0.859 | 0.897 | 0.921 |
+| multi_entity (1) | 0.817 | 0.862 | 0.800 | 0.798 | 0.700 | 0.744 |
+| non_drug_control (3) | 0.848 | 0.848 | 0.802 | 0.825 | 0.820 | 0.844 |
+| target_class (8) | 0.566 | 0.623 | 0.597 | 0.689 | 0.580 | 0.668 |
+
+### v2 dev (8 queries, used for design)
+
+| system | P@5 | P@10 | R@10 capped | MRR | nDCG@10 |
+|---|---|---|---|---|---|
+| lexical | 0.925 | 0.875 | 0.875 | 0.938 | 0.838 |
+| lexical+ent | 0.950 | 0.912 | 0.912 | 1.000 | 0.886 |
+| hybrid_minilm | 0.925 | 0.863 | 0.863 | 1.000 | 0.824 |
+| hybrid_minilm+ent | 0.975 | 0.925 | 0.925 | 1.000 | 0.884 |
+| hybrid_bge_small | 0.900 | 0.887 | 0.887 | 0.938 | 0.839 |
+| hybrid_bge_small+ent | 0.975 | 0.925 | 0.925 | 1.000 | 0.896 |
+
+### Original queries (section 1), as a no-regression check
+
+The v1 test split was already scored once in M5, so these are not held-out results. The
+entity systems added 2 new pooled test results, both reviewed and graded 0.
+
+| system | v1 dev nDCG@10 | v1 test P@10 | v1 test nDCG@10 |
+|---|---|---|---|
+| lexical | 0.904 | 0.914 | 0.925 |
+| lexical+ent | 0.911 | 0.919 | 0.918 |
+| hybrid_minilm | 0.938 | 0.924 | 0.897 |
+| hybrid_minilm+ent | 0.930 | 0.914 | 0.893 |
+| hybrid_bge_small | 0.911 | 0.929 | 0.904 |
+| hybrid_bge_small+ent | 0.917 | 0.919 | 0.896 |
+
+v1 test nDCG@10 differences: −0.008 (p = 0.50), −0.004 (p = 0.69), −0.008 (p = 0.44).
+
+### What this supports, and what it does not
+
+- **Supported**: on queries whose words the registry text often lacks (brand names, drug
+  classes, lay terms), the entity signal significantly improves nDCG@10 in every mode, by
+  about +0.13.
+- **Brand names gain the most.** For example, "Leqembi" goes from 0.000 to 1.000
+  (lexical): the registry says lecanemab, and the trade name is a ChEMBL alias.
+- **Drug classes gain less.** Classes without a recognizable gene alias ("anti-amyloid
+  monoclonal antibody") are not recognized at all.
+- **Losses**: "SGLT2 inhibitor heart failure" (lexical 0.489 → 0.366) and "EGFR tyrosine
+  kinase inhibitor lung cancer" (0.685 → 0.673).
+- **No measurable effect on the general M5 query set**, in either direction.
+- **v2 is not a random sample of user queries.** It over-represents the query types the
+  feature targets, so the +0.13 does not transfer to all traffic.
+- **Graph expansion** (drug targets a recognized gene) helped on 5 queries and hurt none,
+  but with p = 0.061 its contribution is not established.
+
 ## 2. API latency (end to end, HTTP)
 
 `benchmarks/run_latency.py`, 35 queries (`benchmarks/queries/latency.txt`) × 5 repeats,
@@ -136,6 +240,39 @@ Server-side time is from the `Server-Timing` header.
   mitigation is planned for M9, where it will matter at 10× the corpus size.
 - At concurrency 4 a single worker serialises the CPU-bound encoder and ranking. p95 rises
   to around 100 ms, still far below 500 ms, but at 4,653 trials.
+
+## 2b. Knowledge-graph and entity endpoints — 2026-12-25
+
+`benchmarks/run_graph_latency.py`:
+- workload: 30 seeded-random nodes of each type (disease, drug, target, trial) for
+  neighbours and subgraph, plus 30 random pairs each of drug → disease, target → disease
+  and trial → trial for paths, plus 30 random aliases for entity search;
+- hubs are included; 3 passes (1 cold + 2 warm), concurrency 1, default parameters;
+- graph build 1: 15,164 nodes, 75,806 edges.
+
+| endpoint | warm p50 ms | warm p95 ms | warm p99 ms | warm max ms | outcome (first pass) |
+|---|---|---|---|---|---|
+| `/graph/neighbors` (limit 50) | 2.3 | 4.1 | 6.6 | 7.1 | – |
+| `/graph/subgraph` (depth 2, 150 nodes, 25 per node) | 6.8 | 34.4 | 108.5 | 117.6 | node budget hit 38/120, fan-out cap hit 97/120 |
+| `/graph/path` drug → disease (depth ≤ 4) | 5.6 | 27.5 | 111.2 | 111.2 | found 22, none within depth 8; all exhaustive |
+| `/graph/path` target → disease | 4.6 | 24.7 | 98.5 | 98.5 | found 23, none within depth 7; all exhaustive |
+| `/graph/path` trial → trial | 6.9 | 11.0 | 11.7 | 11.7 | found 28, none within depth 2; all exhaustive |
+| `/entities?q=` | 9.0 | 12.8 | 14.5 | 14.5 | – |
+
+`graph build` itself takes 1.3 s (one transaction, INSERT … SELECT).
+
+Search with and without the entity signal (`run_latency.py --entities both`, 35 queries ×
+5 repeats, HTTP, concurrency 1):
+
+| mode | entities | warm p50 ms | warm p95 ms | warm p99 ms |
+|---|---|---|---|---|
+| lexical | off | 13.6 | 37.2 | 39.8 |
+| lexical | on | 14.8 | 38.9 | 40.2 |
+| hybrid | off | 19.2 | 42.2 | 44.5 |
+| hybrid | on | 20.9 | 44.3 | 45.3 |
+
+The "on" passes ran after the "off" passes, so their cold numbers (in the JSON) reuse cached
+query embeddings and are not comparable. Use the warm columns.
 
 ## 3. Indexes and storage (dev corpus)
 
@@ -169,4 +306,13 @@ uv run python ../benchmarks/tune_fusion.py --model minilm      # dev only
 python3 ../benchmarks/significance.py --split dev --a lexical --b hybrid_minilm
 uv run uvicorn app.main:app --port 8000 &
 uv run python ../benchmarks/run_latency.py --modes lexical,semantic,hybrid --concurrency 1
+# M7
+uv run trialgraph graph build
+uv run python ../benchmarks/build_qrels.py --set v2
+uv run python ../benchmarks/run_eval.py --set v2 --split test --warmup \
+  --systems lexical,lexical+ent,lexical+ent_direct,hybrid_minilm,hybrid_minilm+ent,hybrid_bge_small,hybrid_bge_small+ent
+uv run python ../benchmarks/significance.py --results ../benchmarks/results/eval-v2-test.json \
+  --a hybrid_minilm --b hybrid_minilm+ent
+uv run python ../benchmarks/run_latency.py --modes lexical,hybrid --entities both
+uv run python ../benchmarks/run_graph_latency.py --out ../benchmarks/results/latency-graph-c1.json
 ```
