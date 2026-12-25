@@ -154,9 +154,10 @@ def test_entity_signal_obeys_filters(ranked: Session) -> None:
 
 
 def test_api_flag_and_interpretation(client: TestClient, ranked: Session) -> None:
-    r = client.get("/api/v1/search", params={"q": "Brandix", "mode": "lexical"})
+    off = {"q": "Brandix", "mode": "lexical", "entities": "false"}
+    r = client.get("/api/v1/search", params=off)
     assert r.status_code == 200, r.text
     assert r.json()["results"] == []
     assert r.json()["query"]["entities"][0]["alias_kind"] == "trade_name"
-    r = client.get("/api/v1/search", params={"q": "Brandix", "mode": "lexical", "entities": "true"})
+    r = client.get("/api/v1/search", params={"q": "Brandix", "mode": "lexical"})  # default on
     assert len(r.json()["results"]) == 3

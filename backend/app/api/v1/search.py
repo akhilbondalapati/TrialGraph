@@ -71,9 +71,10 @@ def search_trials(
         bool,
         Query(
             description="Also rank trials linked to entities recognized in q (and, for genes, "
-            "trials of drugs that target them). Recognized entities are always reported."
+            "trials of drugs that target them). On by default since M7 (docs/BENCHMARKS.md, "
+            "section 1b). Recognized entities are reported either way."
         ),
-    ] = False,
+    ] = True,
     filters: SearchFilters = Depends(filters_dep),
     db: Session = Depends(get_db),
 ) -> SearchResponse:
