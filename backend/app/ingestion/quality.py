@@ -26,6 +26,7 @@ CHECKS: dict[str, str] = {
         "SELECT count(*) FROM trials t WHERE NOT EXISTS "
         "(SELECT 1 FROM trial_locations l WHERE l.nct_id = t.nct_id)"
     ),
+    "locations": "SELECT count(*) FROM trial_locations",
     "locations_without_geo": "SELECT count(*) FROM trial_locations WHERE lat IS NULL",
     "no_condition_mesh": (
         "SELECT count(*) FROM trials t WHERE NOT EXISTS (SELECT 1 FROM trial_mesh_terms m "
@@ -59,9 +60,13 @@ DISTRIBUTIONS: dict[str, str] = {
 
 def quality_report(session: Session) -> dict[str, Any]:
     checks = {name: session.execute(text(sql)).scalar_one() for name, sql in CHECKS.items()}
-    total = checks["trials"] or 1
+    # Percentages are relative to trials, except location-level checks (relative to locations).
+    denominators = {"locations": checks["locations"], "locations_without_geo": checks["locations"]}
     report: dict[str, Any] = {
-        "checks": {k: {"count": v, "pct": round(100 * v / total, 2)} for k, v in checks.items()},
+        "checks": {
+            k: {"count": v, "pct": round(100 * v / (denominators.get(k, checks["trials"]) or 1), 2)}
+            for k, v in checks.items()
+        },
         "distributions": {
             name: {str(k) or "(none)": v for k, v in session.execute(text(sql))}
             for name, sql in DISTRIBUTIONS.items()
@@ -83,7 +88,14 @@ def quality_report(session: Session) -> dict[str, Any]:
 
 
 def render_markdown(report: dict[str, Any]) -> str:
-    lines = ["# Data quality report", "", "| check | count | % of trials |", "|---|---:|---:|"]
+    lines = [
+        "# Data quality report",
+        "",
+        "Percentages are of trials, except location checks (of locations).",
+        "",
+        "| check | count | % |",
+        "|---|---:|---:|",
+    ]
     for k, v in report["checks"].items():
         lines.append(f"| {k} | {v['count']} | {v['pct']} |")
     for name, dist in report["distributions"].items():

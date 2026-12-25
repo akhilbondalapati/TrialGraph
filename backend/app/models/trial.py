@@ -42,6 +42,15 @@ class Organization(Base):
     name_norm: Mapped[str] = mapped_column(Text, unique=True)
     org_class: Mapped[str | None] = mapped_column(String(30))  # INDUSTRY, NIH, OTHER, ...
 
+    __table_args__ = (
+        Index(
+            "ix_organizations_name_trgm",
+            "name_norm",
+            postgresql_using="gin",
+            postgresql_ops={"name_norm": "gin_trgm_ops"},
+        ),
+    )
+
 
 class Trial(TimestampMixin, Base):
     __tablename__ = "trials"
@@ -49,7 +58,7 @@ class Trial(TimestampMixin, Base):
     nct_id: Mapped[str] = mapped_column(String(11), primary_key=True)
     brief_title: Mapped[str] = mapped_column(Text)
     official_title: Mapped[str | None] = mapped_column(Text)
-    acronym: Mapped[str | None] = mapped_column(String(100))
+    acronym: Mapped[str | None] = mapped_column(Text)
     brief_summary: Mapped[str | None] = mapped_column(Text)
     detailed_description: Mapped[str | None] = mapped_column(Text)
 
@@ -75,8 +84,8 @@ class Trial(TimestampMixin, Base):
 
     eligibility_criteria: Mapped[str | None] = mapped_column(Text)
     sex: Mapped[str | None] = mapped_column(String(10))
-    minimum_age: Mapped[str | None] = mapped_column(String(30))
-    maximum_age: Mapped[str | None] = mapped_column(String(30))
+    minimum_age: Mapped[str | None] = mapped_column(Text)
+    maximum_age: Mapped[str | None] = mapped_column(Text)
     healthy_volunteers: Mapped[bool | None] = mapped_column(Boolean)
     std_ages: Mapped[list[str]] = mapped_column(ARRAY(String(20)), default=list)
 
@@ -175,7 +184,7 @@ class TrialLocation(Base):
     status: Mapped[str | None] = mapped_column(String(40))
     city: Mapped[str | None] = mapped_column(Text)
     state: Mapped[str | None] = mapped_column(Text)
-    zip: Mapped[str | None] = mapped_column(String(20))
+    zip: Mapped[str | None] = mapped_column(Text)
     country: Mapped[str | None] = mapped_column(Text)
     lat: Mapped[float | None] = mapped_column(Float)
     lon: Mapped[float | None] = mapped_column(Float)

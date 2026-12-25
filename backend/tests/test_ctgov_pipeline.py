@@ -248,3 +248,14 @@ def test_incremental_uses_watermark_window(db: Session, factory, single_query) -
     adv = registry.requests[0]["filter.advanced"]
     assert "AREA[LastUpdatePostDate]RANGE[" in adv
     assert "AREA[StudyType]INTERVENTIONAL" in adv
+
+
+def test_quality_report_counts(db: Session) -> None:
+    from app.ingestion.quality import quality_report, render_markdown
+
+    load_page(db, make_corpus(3), run_id=None, source_version=None)
+    report = quality_report(db)
+    assert report["checks"]["trials"]["count"] == 3
+    assert report["checks"]["raw_records_missing"]["count"] == 0
+    assert report["checks"]["locations_without_geo"]["pct"] <= 100
+    assert "| trials | 3 |" in render_markdown(report)
