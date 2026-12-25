@@ -4,6 +4,7 @@ trialgraph ingest dev [--limit N]      small development dataset
 trialgraph ingest full                 scaled corpus profile
 trialgraph ingest incremental          records updated since the last successful run
 trialgraph ingest resume [--run-id N]  continue a failed/interrupted run
+trialgraph graph build                 rebuild the knowledge graph from the entity tables
 trialgraph quality-report [--out F]    data-quality report (markdown + JSON)
 """
 
@@ -193,6 +194,28 @@ def enrich_entities_cmd() -> None:
         run = run_enrichment(s, client)
         run_id = run.id
     _print_enrich_run(run_id)
+
+
+graph_app = typer.Typer(no_args_is_help=True, help="Knowledge graph (derived read model).")
+app.add_typer(graph_app, name="graph")
+
+
+@graph_app.command("build")
+def graph_build_cmd() -> None:
+    """Rebuild graph_nodes / graph_edges from trials, entities, links and relations."""
+    from app.graph.build import analyze_graph, build_graph, record_failed_build
+
+    factory = _session_factory()
+    try:
+        with factory() as s:
+            result = build_graph(s)
+    except Exception as exc:
+        with factory() as s:
+            record_failed_build(s, exc)
+        raise
+    with factory() as s:
+        analyze_graph(s)
+    typer.echo(json.dumps({"build_id": result.build_id, **result.as_dict()}, indent=2))
 
 
 index_app = typer.Typer(no_args_is_help=True, help="Search index maintenance.")

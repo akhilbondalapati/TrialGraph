@@ -10,6 +10,7 @@ from app.models.enrichment import (
     ResolutionCache,
     TrialEntityLink,
 )
+from app.models.graph import GraphBuild, GraphEdge, GraphNode
 from app.models.provenance import DataSource, IngestionRun
 from app.models.search_stats import CorpusStat, LexemeStat
 from app.models.trial import (
@@ -34,6 +35,9 @@ __all__ = [
     "EntityAlias",
     "EntityRelation",
     "EntityXref",
+    "GraphBuild",
+    "GraphEdge",
+    "GraphNode",
     "IngestionRun",
     "LexemeStat",
     "Organization",

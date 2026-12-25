@@ -99,7 +99,15 @@ class EntityAlias(Base):
     )  # name | synonym | trade_name | symbol | mesh_term
     source: Mapped[str | None] = mapped_column(String(40))  # e.g. ChEMBL, AACT, HGNC, MeSH
 
-    __table_args__ = (Index("ix_entity_aliases_alias_norm", "alias_norm"),)
+    __table_args__ = (
+        Index("ix_entity_aliases_alias_norm", "alias_norm"),
+        Index(
+            "ix_entity_aliases_alias_norm_trgm",
+            "alias_norm",
+            postgresql_using="gin",
+            postgresql_ops={"alias_norm": "gin_trgm_ops"},
+        ),
+    )
 
 
 class EntityXref(Base):
