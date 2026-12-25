@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --color-ink-950: #0b1220;
+  --color-ink-900: #111a2e;
+  --color-ink-700: #33415c;
+  --color-ink-500: #5c6b89;
+  --color-ink-300: #a3aec4;
+  --color-ink-100: #e7ebf3;
+  --color-ink-50: #f5f7fb;
+  --color-accent-700: #1d4ed8;
+  --color-accent-600: #2563eb;
+  --color-accent-50: #eff4ff;
+  /* entity type palette (shared by badges and the graph) */
+  --color-ent-trial: #2563eb;
+  --color-ent-disease: #c2410c;
+  --color-ent-drug: #047857;
+  --color-ent-gene: #7c3aed;
+  --color-ent-org: #475569;
+  --color-ent-pub: #b45309;
+}
+
+html { color-scheme: light; }
+body { @apply bg-ink-50 text-ink-900 antialiased; font-feature-settings: 'cv11', 'ss01'; }
+:focus-visible { @apply outline-2 outline-offset-2 outline-accent-600; }

@@ -1,0 +1,14 @@
+# Production-style overrides: no published DB port, required secrets, restart policies.
+services:
+  db:
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+    restart: unless-stopped
+  api:
+    ports: !reset []
+    environment:
+      TRIALGRAPH_ENV: production
+    restart: unless-stopped
+  web:
+    restart: unless-stopped
