@@ -5,12 +5,14 @@ Steps (one ingestion run, source ``opentargets``):
 1. Collect what trials say: condition MeSH descriptors, condition names of trials without
    MeSH, drug/biological intervention names and other names, intervention MeSH terms and
    gene-symbol-shaped tokens in titles and keywords.
-2. Resolve each distinct term with ``mapIds`` (exact matches only). Raw answers go to
+2. Get candidates for each distinct term with ``mapIds`` (search-backed, so candidates are
+   verified against each entity's own names in step 3). Raw answers go to
    ``resolution_cache`` per release, so re-runs only query new terms.
 3. Fetch candidate entities and apply the rules in ``resolution.py``.
 4. Rebuild entities, aliases, xrefs, trial-entity links and source-asserted relations
    (drug -targets-> target from ChEMBL mechanisms; target -associated_with-> disease from
-   Open Targets direct association scores, restricted to diseases linked to trials).
+   Open Targets direct association scores, restricted to diseases linked to trials and to
+   associations with at least one datasource beyond text mining / clinical precedence).
 5. Link publications to entities through their own MeSH descriptors.
 
 The rebuild of links and relations is wholesale and transactional, which keeps the
@@ -32,6 +34,7 @@ from sqlalchemy.orm import Session
 from app.enrichment.opentargets import OpenTargetsClient, chunks
 from app.enrichment.resolution import (
     Decision,
+    collapse_to_parent,
     decide_disease,
     decide_drug,
     decide_symbol,
@@ -41,6 +44,7 @@ from app.enrichment.resolution import (
     split_combination,
     symbol_candidates,
     term_norm,
+    verify_hits,
 )
 from app.models import (
     DataSource,
@@ -57,6 +61,10 @@ from app.models import (
 log = logging.getLogger(__name__)
 
 DRUG_INTERVENTION_TYPES = ("DRUG", "BIOLOGICAL", "COMBINATION_PRODUCT")
+# Association evidence that is not independent of a trial graph: literature co-mention text
+# mining, and clinical precedence (derived in part from trial records). An association backed
+# only by these is not stored (ADR 0005).
+NON_INDEPENDENT_DATASOURCES = frozenset({"europepmc", "clinical_precedence"})
 MAX_ALIASES = 60  # per entity; some drugs have hundreds of salt/code synonyms
 MAX_XREFS = 60
 
@@ -198,6 +206,21 @@ def collect_inputs(session: Session) -> dict[str, list[Any]]:
     }
 
 
+def _disease_names(d: dict[str, Any]) -> set[str]:
+    out = {term_norm(d.get("name") or "")}
+    for syn in d.get("synonyms") or []:
+        if syn.get("relation") == "hasExactSynonym":
+            out.update(term_norm(t) for t in syn.get("terms") or [])
+    return out - {""}
+
+
+def _drug_names(d: dict[str, Any]) -> set[str]:
+    out = {term_norm(d.get("name") or "")}
+    out.update(term_norm(x.get("label") or "") for x in d.get("synonyms") or [])
+    out.update(term_norm(x.get("label") or "") for x in d.get("tradeNames") or [])
+    return out - {""}
+
+
 def _symbols(target: dict[str, Any]) -> set[str]:
     out = {(target.get("approvedSymbol") or "").upper()}
     out.update((s.get("label") or "").upper().strip() for s in target.get("symbolSynonyms") or [])
@@ -279,6 +302,23 @@ def _run(
 
     diseases = {d["id"]: d for d in client.diseases(cand_ids(dcache, "disease"))}
     xrefs = {i: d.get("dbXRefs") or [] for i, d in diseases.items()}
+    disease_names = {i: _disease_names(d) for i, d in diseases.items()}
+    # Drug candidates: fetch all, verify names against each record, collapse to parents.
+    drugs = {d["id"]: d for d in client.drugs(cand_ids(rcache, "drug"))}
+    parent = {
+        i: d["parentMolecule"]["id"]
+        for i, d in drugs.items()
+        if (d.get("parentMolecule") or {}).get("id")
+    }
+    missing_parents = sorted(set(parent.values()) - set(drugs))
+    drugs.update({d["id"]: d for d in client.drugs(missing_parents)})
+    drug_names = {i: _drug_names(d) for i, d in drugs.items()}
+
+    def drug_hits(term: str) -> list[dict[str, Any]]:
+        return collapse_to_parent(
+            verify_hits(term, resolver.hits(rcache, term), drug_names), parent
+        )
+
     sym_targets = {t["id"]: t for t in client.targets(cand_ids(tcache, "target"))}
     symbols = {i: _symbols(t) for i, t in sym_targets.items()}
 
@@ -287,7 +327,12 @@ def _run(
         hits = resolver.hits(dcache, r.term)
         if u := uninvert_mesh(r.term):
             hits = hits + [h for h in resolver.hits(dcache, u) if h not in hits]
+        verified = verify_hits(r.term, hits, disease_names)
+        if u:
+            verified += [h for h in verify_hits(u, hits, disease_names) if h not in verified]
         d = decide_disease(hits, r.mesh_id, xrefs)
+        if d.method != "mesh_xref" and "share" not in d.reason:
+            d = decide_disease(verified, r.mesh_id, xrefs)
         if d.entity_id is None:
             d = Decision(f"MESH:{r.mesh_id}", "mesh_entity", f"fallback to MeSH id ({d.reason})")
         cands.append(
@@ -301,13 +346,13 @@ def _run(
             )
         )
     for r in inp["condition_names"]:
-        d = decide_disease(resolver.hits(dcache, r.name), None, xrefs)
+        d = decide_disease(resolver.hits(dcache, r.name), None, xrefs, disease_names, r.name)
         cands.append(LinkCandidate(r.nct_id, "condition", "conditions", r.name, d, "disease"))
     for r in inp["interventions"]:
         names = [n for n in [r.name, *(r.other_names or [])] if not is_non_drug(n)]
         if not names:
             continue
-        d = decide_drug([resolver.hits(rcache, v) for n in names for v in drug_name_variants(n)])
+        d = decide_drug([drug_hits(v) for n in names for v in drug_name_variants(n)])
         if d.entity_id is not None:
             cands.append(
                 LinkCandidate(
@@ -321,7 +366,7 @@ def _run(
             )
             continue
         parts = split_combination(r.name)
-        part_decisions = [decide_unique(resolver.hits(rcache, p), "drug") for p in parts]
+        part_decisions = [decide_unique(drug_hits(p), "drug") for p in parts]
         resolved = [(p, pd) for p, pd in zip(parts, part_decisions, strict=True) if pd.entity_id]
         for p, pd in resolved:
             cands.append(
@@ -346,7 +391,7 @@ def _run(
                 )
             )
     for r in inp["intervention_mesh"]:
-        d = decide_unique(resolver.hits(rcache, r.term), "drug")
+        d = decide_unique(drug_hits(r.term), "drug")
         cands.append(
             LinkCandidate(
                 r.nct_id,
@@ -389,7 +434,7 @@ def _run(
     drug_ids = sorted(
         {c.decision.entity_id for c in cands if c.entity_type == "drug" and c.decision.entity_id}
     )
-    drugs = {d["id"]: d for d in client.drugs(drug_ids)}
+    drugs = {i: drugs[i] for i in drug_ids if i in drugs}  # only linked drugs become entities
     moa_target_ids = sorted(
         {
             t["id"]
@@ -565,10 +610,15 @@ def _run(
         if et == "disease" and not cid.startswith("MESH:") and eid in linked_eids
     )
     session.commit()  # entities and links are durable before the slow association step
+    dropped_assoc = 0
     for tid in sorted(targets):
         for row in client.associations(tid, disease_ot_ids):
             dis_eid = ids.get(("disease", row["disease"]["id"]))
             if dis_eid is None:
+                continue
+            sources = {x["id"] for x in row.get("datasourceScores") or []}
+            if not sources - NON_INDEPENDENT_DATASOURCES:
+                dropped_assoc += 1
                 continue
             rel_rows.append(
                 {
@@ -591,6 +641,7 @@ def _run(
     for batch in chunks(rel_rows, 2000):
         session.execute(insert(EntityRelation).values(batch))
     stats.relations = dict(Counter(r["predicate"] for r in rel_rows))
+    stats.relations["associations_dropped_text_mining_or_trial_only"] = dropped_assoc
 
     # --- 5. publications -> entities through their own MeSH descriptors ---------------------
     res = session.execute(

@@ -1,9 +1,11 @@
 """Identifier-first entity resolution rules (pure functions, no I/O).
 
-The resolver (Open Targets ``mapIds``) only returns *exact* name/synonym matches. Every rule
-below decides whether such a match is safe to accept and records why. There is no
-similarity-threshold fuzzy matching: a string either matches a curated name or synonym
-exactly (after the light normalisation below), or it is left unresolved.
+The candidate generator is Open Targets ``mapIds``. Despite the name it is search-backed:
+"Pembrolizumab" also returns nivolumab and toripalimab, "Cisplatin" returns carboplatin
+(observed 2026-12-25). Its hits are therefore only *candidates*. A candidate counts as a
+match only if the query, after the light normalisation below, equals the entity's own name,
+synonym, trade name or symbol in the entity record, or (for diseases) the entity lists the
+trial's MeSH id among its cross-references. There is no similarity-threshold fuzzy matching.
 
 Methods and confidences (stored on every link):
 
@@ -11,7 +13,8 @@ Methods and confidences (stored on every link):
 method             conf  rule
 =================  ====  ===========================================================
 mesh_xref          1.00  disease hit whose dbXRefs contain the trial's own MeSH id
-mesh_name_unique   0.85  MeSH preferred term maps to exactly one disease, no xref
+mesh_name_unique   0.85  MeSH preferred term equals the name/exact synonym of exactly one
+                         disease; no xref
                          confirmation (the source simply lacks the MeSH xref)
 mesh_entity        0.90  no Open Targets match: entity keyed by the MeSH id itself
 name_unique        0.80  registered name or synonym maps to exactly one entity
@@ -124,18 +127,46 @@ def _ids(hits: list[dict[str, Any]], entity: str) -> list[str]:
     return seen
 
 
+def verify_hits(
+    term: str, hits: list[dict[str, Any]], names: dict[str, set[str]]
+) -> list[dict[str, Any]]:
+    """Keep candidates whose own names/synonyms contain the query exactly (normalised)."""
+    n = term_norm(term)
+    return [h for h in hits if n in names.get(h.get("id", ""), set())]
+
+
+def collapse_to_parent(hits: list[dict[str, Any]], parent: dict[str, str]) -> list[dict[str, Any]]:
+    """Salt forms and other child molecules count as their ChEMBL parent (one drug)."""
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for h in hits:
+        pid = parent.get(h["id"], h["id"])
+        if pid not in seen:
+            seen.add(pid)
+            out.append({**h, "id": pid})
+    return out
+
+
 def decide_disease(
-    hits: list[dict[str, Any]], mesh_id: str | None, xrefs: dict[str, list[str]]
+    hits: list[dict[str, Any]],
+    mesh_id: str | None,
+    xrefs: dict[str, list[str]],
+    names: dict[str, set[str]] | None = None,
+    term: str | None = None,
 ) -> Decision:
     """Disease from a condition. ``xrefs`` maps disease id -> its dbXRefs (e.g. MESH:D010190).
 
     With a MeSH id, an xref-confirmed hit always wins, even among several hits; this is what
     makes resolution identifier-first rather than name-first.
     """
+    all_ids = _ids(hits, "disease")
+    if names is not None and term is not None:
+        hits = verify_hits(term, hits, names)
     ids = _ids(hits, "disease")
     if mesh_id:
         want = f"MESH:{mesh_id}"
-        confirmed = [i for i in ids if want in xrefs.get(i, [])]
+        # identifier confirmation is checked over every candidate, verified by name or not
+        confirmed = [i for i in all_ids if want in xrefs.get(i, [])]
         if len(confirmed) == 1:
             return Decision(confirmed[0], "mesh_xref", "MeSH id confirmed by dbXRefs")
         if len(confirmed) > 1:

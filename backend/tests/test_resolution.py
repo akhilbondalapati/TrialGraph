@@ -1,6 +1,7 @@
 from app.enrichment.pipeline import uninvert_mesh
 from app.enrichment.resolution import (
     Decision,
+    collapse_to_parent,
     decide_disease,
     decide_drug,
     decide_symbol,
@@ -9,6 +10,7 @@ from app.enrichment.resolution import (
     is_non_drug,
     split_combination,
     symbol_candidates,
+    verify_hits,
 )
 
 
@@ -107,3 +109,16 @@ def test_uninvert_mesh() -> None:
 
 def test_decision_confidence_for_unresolved_is_zero() -> None:
     assert Decision(None, None, "x").confidence == 0.0
+
+
+def test_candidates_are_verified_against_entity_names() -> None:
+    hits = [hit("CHEMBL_NIVO", "drug"), hit("CHEMBL_PEMBRO", "drug")]
+    names = {"CHEMBL_NIVO": {"nivolumab", "opdivo"}, "CHEMBL_PEMBRO": {"pembrolizumab", "keytruda"}}
+    assert [h["id"] for h in verify_hits("Keytruda", hits, names)] == ["CHEMBL_PEMBRO"]
+    assert verify_hits("toripalimab", hits, names) == []
+
+
+def test_salt_forms_collapse_to_parent() -> None:
+    hits = [hit("CHEMBL_GEM_HCL", "drug"), hit("CHEMBL_GEM", "drug")]
+    out = collapse_to_parent(hits, {"CHEMBL_GEM_HCL": "CHEMBL_GEM"})
+    assert [h["id"] for h in out] == ["CHEMBL_GEM"]

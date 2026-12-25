@@ -13,7 +13,7 @@ from app.ingestion.http import RetryingClient, SourceHTTPError
 
 MAP_BATCH = 100  # terms per mapIds call
 ENTITY_BATCH = 50  # ids per diseases/drugs/targets call
-ASSOC_BATCH = 400  # disease ids per associatedDiseases call
+ASSOC_BATCH = 2000  # disease ids per associatedDiseases call (3000 verified to work, 2026-12-25)
 
 _DISEASE_FIELDS = (
     "id name description dbXRefs synonyms { relation terms } therapeuticAreas { id name }"

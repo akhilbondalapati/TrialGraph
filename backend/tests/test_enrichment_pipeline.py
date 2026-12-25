@@ -34,6 +34,12 @@ EXTRA = [
         condition_mesh=[("D000111", "Thing, Odd")],
     ),
     study(
+        "NCT00000010",
+        "Gemzar study",
+        conditions=["Pancreatic Cancer"],
+        interventions=[("DRUG", "Gemzar 1000 mg/m2")],
+    ),
+    study(
         "NCT00000009",
         "Unmapped name study",
         conditions=["Unmapped"],
@@ -57,7 +63,9 @@ class FakeOT:
         "drug": {
             "sotorasib": [h("CHEMBL_SOTO", "drug")],
             "gemcitabine": [h("CHEMBL_GEM", "drug")],
-            "pembrolizumab": [h("CHEMBL_PEMBRO", "drug")],
+            # search-backed resolver: a related drug is returned as a candidate too
+            "pembrolizumab": [h("CHEMBL_NIVO", "drug"), h("CHEMBL_PEMBRO", "drug")],
+            "gemzar": [h("CHEMBL_GEM_HCL", "drug")],
         },
         "target": {"kras": [h("ENSG_KRAS", "target"), h("ENSG_DECOY", "target")]},
     }
@@ -70,9 +78,20 @@ class FakeOT:
             "therapeuticAreas": [{"id": "MONDO_0045024", "name": "cancer"}],
         },
         "MONDO_B": {"id": "MONDO_B", "name": "other pancreatic thing", "dbXRefs": []},
-        "EFO_NSCLC": {"id": "EFO_NSCLC", "name": "non-small cell lung carcinoma", "dbXRefs": []},
-        "MONDO_AD1": {"id": "MONDO_AD1", "name": "ad one", "dbXRefs": []},
-        "MONDO_AD2": {"id": "MONDO_AD2", "name": "ad two", "dbXRefs": []},
+        "EFO_NSCLC": {
+            "id": "EFO_NSCLC",
+            "name": "non-small cell lung carcinoma",
+            "dbXRefs": [],
+            "synonyms": [{"relation": "hasExactSynonym", "terms": ["Non-small Cell Lung Cancer"]}],
+        },
+        # two diseases genuinely sharing the exact name: must stay unresolved
+        "MONDO_AD1": {"id": "MONDO_AD1", "name": "alzheimer disease", "dbXRefs": []},
+        "MONDO_AD2": {
+            "id": "MONDO_AD2",
+            "name": "ad two",
+            "dbXRefs": [],
+            "synonyms": [{"relation": "hasExactSynonym", "terms": ["Alzheimer Disease"]}],
+        },
         "MONDO_ODD": {"id": "MONDO_ODD", "name": "odd thing", "dbXRefs": ["MESH:D000111"]},
     }
     DRUGS = {
@@ -93,6 +112,18 @@ class FakeOT:
                     }
                 ]
             },
+        },
+        "CHEMBL_NIVO": {
+            "id": "CHEMBL_NIVO",
+            "name": "NIVOLUMAB",
+            "mechanismsOfAction": {"rows": []},
+        },
+        "CHEMBL_GEM_HCL": {
+            "id": "CHEMBL_GEM_HCL",
+            "name": "GEMCITABINE HYDROCHLORIDE",
+            "tradeNames": [{"label": "Gemzar", "source": "ChEMBL"}],
+            "parentMolecule": {"id": "CHEMBL_GEM"},
+            "mechanismsOfAction": {"rows": []},
         },
         "CHEMBL_GEM": {
             "id": "CHEMBL_GEM",
@@ -166,6 +197,15 @@ class FakeOT:
                     "datasourceScores": [{"id": "cancer_gene_census", "score": 0.6}],
                 }
             ]
+        if target_id == "ENSG_PDCD1" and "EFO_NSCLC" in disease_ids:
+            # literature co-mention only: not independent evidence, must be dropped
+            return [
+                {
+                    "disease": {"id": "EFO_NSCLC"},
+                    "score": 0.02,
+                    "datasourceScores": [{"id": "europepmc", "score": 0.1}],
+                }
+            ]
         return []
 
 
@@ -217,7 +257,12 @@ def test_link_methods(enriched: tuple[Session, FakeOT]) -> None:
         ("CHEMBL_SOTO", "intervention"): "name_unique",
         ("ENSG_KRAS", "mentioned_target"): "symbol_exact",
     }
-    assert links(db, "NCT00000003")[("EFO_NSCLC", "condition")] == "name_unique"
+    assert links(db, "NCT00000003") == {
+        ("EFO_NSCLC", "condition"): "name_unique",
+        ("CHEMBL_PEMBRO", "intervention"): "name_unique",  # nivolumab candidate rejected
+    }
+    # trade name of a salt form resolves to the parent molecule, after dose stripping
+    assert links(db, "NCT00000010")[("CHEMBL_GEM", "intervention")] == "name_unique"
     # ambiguous condition name and unknown drug: nothing is linked rather than guessed
     assert links(db, "NCT00000005") == {}
     assert links(db, "NCT00000007") == {("MESH:D999999", "condition"): "mesh_entity"}
@@ -253,7 +298,7 @@ def test_relations_carry_source_attributes(enriched: tuple[Session, FakeOT]) -> 
     assert assoc["score"] == 0.41
     assert assoc["datasource_scores"] == {"cancer_gene_census": 0.6}
     assert ("CHEMBL_PEMBRO", "targets", "ENSG_PDCD1") in rels
-    assert len(rels) == 3
+    assert len(rels) == 3  # the europepmc-only association was not stored
 
 
 @pytest.mark.db
@@ -286,3 +331,4 @@ def test_rerun_is_idempotent_and_uses_cache(enriched: tuple[Session, FakeOT]) ->
     assert fake.mapped_terms == []  # every term answered from resolution_cache
     assert db.scalar(select(func.count()).select_from(ResolutionCache)) == cached
     assert run.stats["decisions"]["condition:conditions"]["ambiguous"] >= 1
+    assert run.stats["relations"]["associations_dropped_text_mining_or_trial_only"] == 1
