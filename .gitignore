@@ -1,0 +1,35 @@
+# environment / secrets
+.env
+.env.*
+!.env.example
+
+# local runtime state (Postgres data dir, logs, model caches, datasets)
+.local/
+data/
+*.parquet
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# node
+node_modules/
+dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# benchmark raw outputs are regenerated; summarized results are committed
+benchmarks/results/raw/
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
