@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import ApiError
+from app.embeddings.encoder import MODELS
 from app.schemas.search import SearchMode, SearchResponse
 from app.search.engine import search
 from app.search.filters import SearchFilters
@@ -59,15 +60,24 @@ def search_trials(
     page_size: Annotated[int, Query(ge=1, le=_MAX_PAGE)] = 20,
     parse: Annotated[bool, Query(description="Extract phase/status/location from q")] = True,
     facets: bool = True,
+    model: Annotated[
+        str | None,
+        Query(
+            pattern=r"^[a-z0-9-]{1,40}$",
+            description="Embedding model key for semantic/hybrid (default: server setting)",
+        ),
+    ] = None,
     filters: SearchFilters = Depends(filters_dep),
     db: Session = Depends(get_db),
 ) -> SearchResponse:
     """Ranked clinical trial search. ``mode``: lexical (full-text), semantic (embeddings) or
-    hybrid (reciprocal rank fusion + entity signals)."""
+    hybrid (reciprocal rank fusion of both). ``model`` picks the embedding model."""
     if page * page_size > MAX_RESULT_WINDOW:
         raise ApiError(422, "validation_error", f"page * page_size must be <= {MAX_RESULT_WINDOW}")
     if not q.strip() and filters.is_empty():
         raise ApiError(422, "validation_error", "provide a query (q) or at least one filter")
+    if model is not None and model not in MODELS:
+        raise ApiError(422, "validation_error", f"unknown model; known: {sorted(MODELS)}")
     return search(
         db,
         q.strip(),
@@ -77,4 +87,5 @@ def search_trials(
         page_size=page_size,
         parse=parse,
         with_facets=facets,
+        model=model,
     )
