@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     ncbi_tool: str = "trialgraph"
     ncbi_email: str | None = None
     opentargets_graphql_url: str = "https://api.platform.opentargets.org/api/v4/graphql"
+    # The GraphQL API publishes no rate limit; stay well below anything abusive.
+    opentargets_requests_per_second: float = 2.0
     http_timeout_s: float = 60.0
     http_max_retries: int = 6
 

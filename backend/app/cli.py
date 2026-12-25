@@ -150,6 +150,51 @@ def embed_cmd(
     )
 
 
+enrich_app = typer.Typer(no_args_is_help=True, help="Enrich trials from PubMed and Open Targets.")
+app.add_typer(enrich_app, name="enrich")
+
+
+def _print_enrich_run(run_id: int) -> None:
+    from app.models import IngestionRun
+
+    with _session_factory()() as s:
+        run = s.get(IngestionRun, run_id)
+        assert run is not None
+        typer.echo(
+            json.dumps(
+                {"run_id": run.id, "status": run.status, "stats": run.stats}, indent=2, default=str
+            )
+        )
+
+
+@enrich_app.command("publications")
+def enrich_publications_cmd(
+    refresh: Annotated[bool, typer.Option(help="re-fetch PMIDs already stored")] = False,
+    limit: Annotated[int | None, typer.Option(help="fetch at most N PMIDs")] = None,
+) -> None:
+    """Fetch PubMed records for PMIDs cited by ingested trials (NCBI E-utilities)."""
+    from app.enrichment.pubmed import enrich_publications, make_pubmed_client
+
+    client = make_pubmed_client()
+    with _session_factory()() as s:
+        run = enrich_publications(s, client, refresh=refresh, limit=limit)
+        run_id = run.id
+    _print_enrich_run(run_id)
+
+
+@enrich_app.command("entities")
+def enrich_entities_cmd() -> None:
+    """Resolve trial conditions, interventions and gene mentions against Open Targets."""
+    from app.enrichment.opentargets import make_opentargets_client
+    from app.enrichment.pipeline import run_enrichment
+
+    client = make_opentargets_client()
+    with _session_factory()() as s:
+        run = run_enrichment(s, client)
+        run_id = run.id
+    _print_enrich_run(run_id)
+
+
 index_app = typer.Typer(no_args_is_help=True, help="Search index maintenance.")
 app.add_typer(index_app, name="index")
 
