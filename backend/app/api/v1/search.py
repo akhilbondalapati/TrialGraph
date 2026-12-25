@@ -67,6 +67,14 @@ def search_trials(
             description="Embedding model key for semantic/hybrid (default: server setting)",
         ),
     ] = None,
+    entities: Annotated[
+        bool,
+        Query(
+            description="Also rank trials linked to entities recognized in q (and, for genes, "
+            "trials of drugs that target them). On by default since M7 (docs/BENCHMARKS.md, "
+            "section 1b). Recognized entities are reported either way."
+        ),
+    ] = True,
     filters: SearchFilters = Depends(filters_dep),
     db: Session = Depends(get_db),
 ) -> SearchResponse:
@@ -88,4 +96,5 @@ def search_trials(
         parse=parse,
         with_facets=facets,
         model=model,
+        entities=entities,
     )

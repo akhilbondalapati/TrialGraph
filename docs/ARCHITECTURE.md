@@ -31,6 +31,7 @@ flowchart LR
   REL --> FTS
   REL --> EMB
   REL & ENT --> EDGE
+  EDGE --> GRAPH[(graph_nodes / graph_edges<br/>derived, rebuilt by graph build)]
   API[FastAPI /api/v1] --> PG
   WEB[React + Vite UI] --> API
 ```
@@ -46,13 +47,13 @@ sequenceDiagram
   participant SEM as Semantic (pgvector HNSW)
   participant FUSE as RRF + boosts
   UI->>API: GET /api/v1/search?q=...&phase=...
-  API->>QP: extract phase/status/location, link entities
-  QP-->>API: free text + structured filters + entity ids
+  API->>QP: extract phase/status/location, recognize entities (exact aliases)
+  QP-->>API: free text + structured filters + entities + coverage
   par shared filters applied in both retrievers
     API->>LEX: top-N candidates
     API->>SEM: top-N candidates (query embedding cached)
   end
-  API->>FUSE: fuse ranks, entity-match boosts
+  API->>FUSE: fuse mode ranks with entity-linked trial list (coverage-weighted RRF)
   FUSE-->>API: ranked ids + explanations
   API->>API: hydrate page (single batched query per table, no N+1)
   API-->>UI: results, facets, explanations
@@ -66,5 +67,5 @@ sequenceDiagram
 | DB access | SQLAlchemy 2.0 (sync) + psycopg 3, FastAPI threadpool | Simpler code and tests; workload is DB-bound with short queries; query embedding is CPU-bound anyway |
 | Lexical | Weighted `tsvector` maintained by trigger, GIN index | Field weighting (title > conditions/interventions > summary) and exact biomedical token matching |
 | Semantic | sentence-transformers, local models, pgvector HNSW partial index per model | No paid APIs; model version tracked; multiple models can coexist for evaluation |
-| Fusion | Reciprocal Rank Fusion (k=60) + explainable entity boosts | Score-scale free; robust; each boost is reported back to the user |
-| Graph | Derived edge table rebuilt from normalized tables + enrichment sources | Reproducible; every edge carries evidence and a direct/inferred flag |
+| Fusion | Reciprocal Rank Fusion (k=60); entity-linked trials fused as one more ranked list, weighted by query coverage (ADR 0007) | Score-scale free; robust; every entity match is reported back to the user |
+| Graph | Derived edge table rebuilt from normalized tables + enrichment sources; BFS traversal in Python with one batched query per level (ADR 0006) | Reproducible; every edge carries evidence and a direct/inferred flag; fan-out, node, edge and exploration limits are reported, never silent |

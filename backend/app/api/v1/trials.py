@@ -9,8 +9,10 @@ from app.core.config import get_settings
 from app.core.db import get_db
 from app.models import Trial
 from app.schemas.common import Page
+from app.schemas.entity import TrialEntitiesResponse
 from app.schemas.trial import TrialDetail, TrialSummary
 from app.search.filters import SearchFilters, filter_clauses
+from app.services.entities import trial_entities
 from app.services.trials import get_detail, get_summaries
 
 router = APIRouter(tags=["trials"])
@@ -58,3 +60,9 @@ def list_trials(
 def trial_detail(nct_id: NctId, db: Session = Depends(get_db)) -> TrialDetail:
     """Full trial record with conditions, interventions, locations, outcomes and references."""
     return get_detail(db, nct_id)
+
+
+@router.get("/trials/{nct_id}/entities", response_model=TrialEntitiesResponse)
+def trial_entity_links(nct_id: NctId, db: Session = Depends(get_db)) -> TrialEntitiesResponse:
+    """Diseases, drugs and targets resolved from the trial record, with method and confidence."""
+    return trial_entities(db, nct_id)

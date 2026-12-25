@@ -20,8 +20,9 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | 4 | Embeddings + semantic search | ✅ done |
 | 5 | Hybrid search + evaluation | ✅ done, except entity-aware boosts (moved to M6, which needs entity resolution) |
 | 6 | PubMed / Open Targets enrichment, entity resolution | ✅ done (entity-aware search boosts deferred to M7, see below) |
-| 7 | Knowledge graph + API | ⏳ next |
-| 8–10 | see docs/ROADMAP.md | not started |
+| 7 | Knowledge graph + API | ✅ done (graph-enhanced retrieval measured on a new held-out set) |
+| 8 | Frontend | ⏳ next |
+| 9–10 | see docs/ROADMAP.md | not started |
 
 ### M1 — Foundation (verified 2026-12-25)
 - `uv run pytest` → 4 passed (includes `/ready` against a migrated Postgres).
@@ -82,6 +83,34 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
   noisy candidates, wrong AACT synonyms, a salt form, a measurement trait, a bispecific and
   a text-mining-only association.
 
+### M7 — Knowledge graph, graph API, entity-aware ranking (verified 2026-12-25)
+- **Migration 0007**: `graph_builds`, `graph_nodes` and `graph_edges`, plus a trigram index
+  on entity aliases. `trialgraph graph build` gave build 1 in 1.3 s: 15,164 nodes and 75,806
+  edges (68,582 direct, 7,224 inferred `investigated_for`). The build's integrity checks
+  (predicate/type agreement, inferred flag, confidence range) reported 0 violations.
+- **API**:
+  - `/graph/neighbors`, `/graph/subgraph`, `/graph/path`, `/graph/stats`;
+  - `/entities` (search by id, alias, prefix and fuzzy), `/entities/{type}/{id}` with its
+    `/trials` and `/publications`;
+  - `/publications/{pmid}`, `/trials/{nct_id}/entities`.
+  Every edge returns its evidence (source ids and URLs), method and confidence. Inferred
+  edges are excluded unless asked for, and labelled when returned. Truncation is always
+  reported (`capped`, `truncated_*`, `exhaustive`).
+- **Paths**: bidirectional BFS that finds and counts *all* shortest paths. The count is
+  exact even through shared nodes, which a mutation test checks. Paths are ranked
+  direct-first, then by strength.
+- **Entity-aware search ranking** (ADR 0007), on by default:
+  - Protocol: new 30-query set pre-registered (3f973d5), dev-only design, implementation
+    frozen (8435c11), blind test-pool review committed (71e0eff), test scored once.
+  - Result: nDCG@10 +0.13 in every mode (p ≤ 0.007); the API default, hybrid MiniLM, went
+    from 0.668 to 0.803.
+  - No significant change on the M5 queries.
+- `uv run pytest` → 150 passed (27 new graph and entity-ranking tests). ruff, ruff format
+  and mypy → clean. Frontend lint and tests → clean.
+- **Latency on real data** (warm p95, HTTP, concurrency 1):
+  - neighbours 4.1 ms, subgraph 34 ms, paths 11–28 ms, entity search 13 ms;
+  - the search entity signal adds 1–2 ms.
+
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
 |---|---|---|
@@ -95,6 +124,10 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | publications stored / publication–entity links | 7,371 / 10,842 | same |
 | trials with ≥1 entity link | 4,505 of 4,653 | same |
 | gene-mention link precision, audit 2 | 74/75 (Wilson 95%: 0.93–1.00) | docs/ENTITY_LINK_AUDIT.md |
+| graph: nodes / direct edges / inferred edges | 15,164 / 68,582 / 7,224 | `/graph/stats`, build 1 |
+| v2 held-out test nDCG@10, hybrid_minilm → +entities | 0.668 → 0.803 (p < 0.001) | benchmarks/results/eval-v2-test.json |
+| v2 held-out test P@10, hybrid_minilm+ent | 0.809 | same |
+| graph endpoints warm p95 (neighbours / subgraph / paths) | 4.1 / 34.4 / ≤ 27.5 ms | benchmarks/results/latency-graph-c1.json |
 
 The roadmap targets (50k+ trials, 100k+ entities, 250k+ relationships, P@10 ≥ 0.80 and
 P95 < 500 ms at that scale) are **not yet met or measured**.
@@ -108,6 +141,10 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
 - TypeScript pinned to 6.0.x: TS 7 is not yet supported by typescript-eslint.
 - Postgres 18 images mount the volume at `/var/lib/postgresql`.
 - MedCPT excluded from the model comparison (licence "other", not reviewed).
+- ADR 0006: knowledge graph as a derived edge table in PostgreSQL, BFS traversal in Python
+  with batched SQL per level; inferred edges are stored, flagged, and off by default.
+- ADR 0007: entity-aware ranking as one more rank-fused list, scaled by query coverage;
+  default on after the held-out v2 test.
 - ADR 0005: identifier-first entity resolution, exact matches only and verified locally;
   gene mentions need specificity or corroboration; associations need non-text-mining
   evidence; only entities that trials need are stored.
@@ -116,12 +153,23 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
 - **No GitHub remote:** all commits are local. Creating a repository and pushing needs the
   owner's decision (visibility, account), and commits carry the author's email.
 - CI workflow has not run on GitHub yet.
-- Relevance labels are rule-based plus AI review, not expert-reviewed. The test split has
-  been used once; later retrieval changes need a new held-out set.
-- Hybrid loses to lexical on precise entity queries (HER2-low, BRCA1/2, KRAS G12D).
-  Entity-aware weighting now has the entity links it needs, but it is a retrieval change
-  and the test split has already been used once. It moves to M7, together with a new
-  held-out query set to measure it on.
+- Relevance labels (v1 and v2) are rule-based plus AI review, not expert-reviewed. Both
+  test splits have now been used: the v1 test twice (M5, and the M7 no-regression check),
+  and the v2 test once. Further retrieval changes need another held-out set.
+- Hybrid still loses to lexical on precise variant queries (HER2-low, KRAS G12D). The
+  entity signal does not cover variants, because there are no variant entities.
+- Entity-aware ranking:
+  - Drug classes without a gene alias ("anti-amyloid", "tyrosine kinase") are not
+    recognized.
+  - "SGLT2 inhibitor heart failure" got worse (lexical nDCG@10 0.49 → 0.37).
+  - The list of target aliases that are also English words (`ENGLISH_COLLISIONS`, 97
+    words) comes from the dev entity set and must be regenerated when the corpus grows.
+- Knowledge graph:
+  - Publication `about` edges reach only diseases: drugs and targets have no MeSH xrefs.
+  - `graph build` must be re-run after every `enrich entities` (`/graph/stats` shows the
+    build time).
+  - The PDCD1–NSCLC association is missing because only non-text-mining Open Targets
+    evidence is kept.
 - Entity resolution recall gaps (docs/data-quality-dev.md): 1,710 intervention names are
   unresolved, mostly regimens (FOLFIRINOX), formulations (nab-paclitaxel) and non-drug
   interventions, plus 602 condition names without MeSH. One known wrong split link remains
@@ -129,7 +177,8 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   fresh sample.
 - Target–disease associations are fetched only for diseases linked to trials (32,101 kept,
   149,395 dropped as text-mining or clinical-precedence only). The 250k relationship
-  target is not met, and will not be met by adding weak edges.
+  target is not met (68,582 direct graph edges on the dev corpus), and will not be met by
+  adding weak edges.
 - `.env.example` NCBI variables are Compose-level names (mapped to `TRIALGRAPH_NCBI_*` in
   docker-compose.yml). Local runs need the prefixed names; the file now says so.
 - The model loads on the first semantic request (6.1 s). Preloading at startup is planned
@@ -138,7 +187,8 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   before any redistribution of data (docs/DATA_SOURCES.md).
 
 ## Next actions
-- M7: knowledge-graph API (`/entities`, neighbours, subgraph, paths, publications) over
-  the stored links and relations. Direct (source-asserted) and inferred paths stay
-  distinguished, and every edge carries its provenance and confidence. Entity-aware search
-  weighting goes in with a new held-out query set.
+- M8: frontend. Search workspace (with the entity interpretation and explanations), trial
+  detail, graph explorer (Cytoscape.js over `/graph/subgraph` and `/graph/path`, inferred
+  edges styled distinctly), analytics (Recharts).
+- M9: scale to ≥50k trials, then re-measure everything, including regenerating
+  `ENGLISH_COLLISIONS`.

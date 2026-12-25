@@ -1,6 +1,7 @@
 """Retrieval-quality evaluation of every retrieval configuration on the judged query set.
 
     cd backend && uv run python ../benchmarks/run_eval.py --systems all --split dev
+    cd backend && uv run python ../benchmarks/run_eval.py --set v2 --split dev
 
 Systems are run in-process through the same ``search()`` used by the API (query parsing,
 filters, fusion), so what is measured is what users get. Per-query rankings are saved so
@@ -25,11 +26,10 @@ from app.evaluation.metrics import (
     recall_at_k,
     reciprocal_rank,
 )
-from app.search.engine import search
+from app.search.engine import ENTITY_WEIGHT, search
 from app.search.filters import SearchFilters
 
 HERE = Path(__file__).parent
-EVAL = HERE / "eval"
 
 SYSTEMS: dict[str, dict] = {
     "lexical_naive": {"kind": "naive"},
@@ -40,7 +40,21 @@ SYSTEMS: dict[str, dict] = {
     "hybrid_minilm": {"mode": "hybrid", "model": "minilm"},
     "hybrid_bge_small": {"mode": "hybrid", "model": "bge-small"},
     "hybrid_pubmedbert": {"mode": "hybrid", "model": "pubmedbert"},
+    # M7: entity-aware ranking (recognized query entities + graph expansion for genes)
+    "lexical+ent": {"mode": "lexical", "entities": True},
+    "lexical+ent_direct": {"mode": "lexical", "entities": True, "entity_graph": False},
+    "hybrid_minilm+ent": {"mode": "hybrid", "model": "minilm", "entities": True},
+    "hybrid_bge_small+ent": {"mode": "hybrid", "model": "bge-small", "entities": True},
 }
+QUERY_SETS = {"v1": HERE / "eval", "v2": HERE / "eval" / "v2"}
+
+
+def results_path(query_set: str, split: str) -> Path:
+    return (
+        HERE
+        / "results"
+        / (f"eval-{split}.json" if query_set == "v1" else f"eval-{query_set}-{split}.json")
+    )
 
 
 def naive_lexical(session, q: str, k: int) -> list[str]:  # type: ignore[no-untyped-def]
@@ -75,6 +89,9 @@ def run_system(name: str, cfg: dict, queries: list[dict], k: int) -> dict[str, d
                     parse=True,
                     with_facets=False,
                     model=cfg.get("model"),
+                    entities=cfg.get("entities", False),
+                    entity_weight=cfg.get("entity_weight", ENTITY_WEIGHT),
+                    entity_graph=cfg.get("entity_graph", True),
                 )
                 ranked = [r.trial.nct_id for r in resp.results]
             out[q["id"]] = {"ranked": ranked, "ms": (time.perf_counter() - t0) * 1000}
@@ -120,7 +137,14 @@ def main() -> None:
     ap.add_argument("--warmup", action="store_true", help="run each system once before timing")
     ap.add_argument("--out", default=None)
     ap.add_argument("--quiet", action="store_true", help="do not print metrics (blind pooling)")
+    ap.add_argument("--set", dest="query_set", default="v1", choices=sorted(QUERY_SETS))
+    ap.add_argument(
+        "--entity-weight", type=float, default=None, help="override for +ent systems (dev only)"
+    )
     args = ap.parse_args()
+    if args.entity_weight is not None and args.split != "dev":
+        ap.error("--entity-weight is a tuning knob: dev split only")
+    EVAL = QUERY_SETS[args.query_set]
 
     qfile = json.loads((EVAL / "queries.json").read_text())
     queries = [q for q in qfile["queries"] if args.split == "all" or q["split"] == args.split]
@@ -130,6 +154,8 @@ def main() -> None:
 
     results = {}
     for name in names:
+        if args.entity_weight is not None and SYSTEMS[name].get("entities"):
+            SYSTEMS[name] = {**SYSTEMS[name], "entity_weight": args.entity_weight}
         if args.warmup:
             run_system(name, SYSTEMS[name], queries[:3], args.k)
         runs = run_system(name, SYSTEMS[name], queries, args.k)
@@ -152,7 +178,7 @@ def main() -> None:
         "platform": platform.platform(),
         "query_set_version": qfile["version"],
     }
-    out = Path(args.out) if args.out else HERE / "results" / f"eval-{args.split}.json"
+    out = Path(args.out) if args.out else results_path(args.query_set, args.split)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"meta": meta, "results": results}, indent=1) + "\n")
     print(f"wrote {out}")

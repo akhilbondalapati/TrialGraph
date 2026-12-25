@@ -32,6 +32,41 @@ erDiagram
 `resolution_cache` (term, kind, Open Targets release → raw candidates) stands alone. It
 makes re-runs free of resolver calls.
 
+### Knowledge-graph read model (migration 0007, ADR 0006)
+
+```mermaid
+erDiagram
+  graph_builds ||--o{ graph_nodes : "built by"
+  graph_builds ||--o{ graph_edges : "built by"
+  graph_nodes ||--o{ graph_edges : "src"
+  graph_nodes ||--o{ graph_edges : "dst"
+  graph_nodes {
+    text key PK "trial:NCT…, drug:CHEMBL…, target:ENSG…, disease:…, publication:PMID"
+    text node_type
+    text label
+    jsonb attributes
+    int degree "direct edges"
+    int degree_all "incl. inferred"
+  }
+  graph_edges {
+    bigint id PK
+    text src FK
+    text predicate "studies, tests, mentions, cites, about, targets, associated_with, investigated_for"
+    text dst FK
+    bool inferred "true only for investigated_for"
+    float confidence
+    float weight
+    jsonb evidence "ids, urls, sources, method"
+  }
+```
+
+The graph tables hold no facts of their own. `trialgraph graph build` rebuilds them in one
+transaction from `trials`, `trial_entity_links`, `trial_references`, `publications`,
+`publication_entity_links` and `entity_relations`. It holds an advisory lock while it
+runs, and checks predicate/type agreement, the inferred flag and the confidence range
+before it commits. A GIN trigram index on `entity_aliases.alias_norm` serves fuzzy entity
+search.
+
 ## Decisions
 - **Natural key for trials.** `nct_id` is stable and public; using it as the PK makes upserts
   and cross-source joins trivial.
@@ -57,3 +92,5 @@ makes re-runs free of resolver calls.
 - **Relations are source-asserted** (`targets` from ChEMBL mechanisms, `associated_with`
   from Open Targets direct scores), with per-datasource scores and evidence references in
   JSONB. Each run rebuilds links and relations and prunes entities nothing needs.
+- **Graph as a derived edge table**, not a graph database (ADR 0006). Inferred edges are
+  stored with `inferred = true`, and traversal excludes them unless asked.

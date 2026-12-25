@@ -45,7 +45,13 @@ def summarize(samples: list[float]) -> dict[str, float]:
 
 
 def run(
-    base: str, mode: str, queries: list[str], repeats: int, concurrency: int, page_size: int
+    base: str,
+    mode: str,
+    queries: list[str],
+    repeats: int,
+    concurrency: int,
+    page_size: int,
+    entities: bool,
 ) -> dict:
     client = httpx.Client(base_url=base, timeout=30)
     cold: list[float] = []
@@ -55,7 +61,8 @@ def run(
 
     def one(q: str) -> tuple[float, float | None, bool]:
         t0 = time.perf_counter()
-        r = client.get("/api/v1/search", params={"q": q, "mode": mode, "page_size": page_size})
+        params = {"q": q, "mode": mode, "page_size": page_size, "entities": entities}
+        r = client.get("/api/v1/search", params=params)
         dt = (time.perf_counter() - t0) * 1000
         ok = r.status_code == 200
         return dt, (r.json()["timing_ms"]["total"] if ok else None), ok
@@ -71,6 +78,7 @@ def run(
                     server.append(srv)
     return {
         "mode": mode,
+        "entities": entities,
         "cold": summarize(cold),
         "warm": summarize(warm),
         "warm_server_side": summarize(server),
@@ -86,6 +94,9 @@ def main() -> None:
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--page-size", type=int, default=20)
+    ap.add_argument(
+        "--entities", default="off", choices=["off", "on", "both"], help="entity ranking signal"
+    )
     ap.add_argument("--db-restarted", action="store_true", help="record that PG was just restarted")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -111,9 +122,11 @@ def main() -> None:
         "db_restarted_before_run": args.db_restarted,
         "corpus": stats.json() if stats.status_code == 200 else None,
     }
+    flags = {"off": [False], "on": [True], "both": [False, True]}[args.entities]
     results = [
-        run(args.base_url, m, queries, args.repeats, args.concurrency, args.page_size)
+        run(args.base_url, m, queries, args.repeats, args.concurrency, args.page_size, e)
         for m in args.modes.split(",")
+        for e in flags
     ]
     out = {"meta": meta, "results": results}
     text = json.dumps(out, indent=2)

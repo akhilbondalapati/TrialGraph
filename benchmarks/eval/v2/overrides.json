@@ -1,0 +1,168 @@
+{
+ "reviewer": "Claude (AI assistant), not a human domain expert. Same blind protocol as eval/overrides.json: the reviewer sees the query and the trial's registry fields, never which system retrieved it.",
+ "protocol": "Only pooled top-10 results that the rule-based criteria graded 0 are reviewed. Grade 2 = matches every facet of the query; grade 1 = matches the query's main intent partially; single-facet matches outside the rules' grade-1 definition stay 0. Dev pools were reviewed before tuning; the test pool is reviewed before test is scored.",
+ "overrides": [
+  {
+   "query_id": "v05",
+   "nct_id": "NCT07702461",
+   "grade": 1,
+   "rationale": "Patients on GLP-1 receptor agonists (the class includes liraglutide); not specific to Victoza."
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT03755297",
+   "grade": 2,
+   "rationale": "Title: effect of JAK-STAT inhibitors on regulatory B cells in rheumatoid arthritis; JAK inhibitor named only generically."
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT07272850",
+   "grade": 2,
+   "rationale": "Title: JAK inhibitors vs traditional treatment of rheumatoid arthritis; drug names not listed."
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT06417138",
+   "grade": 1,
+   "rationale": "RA registry comparing bDMARDs and targeted synthetic DMARDs (tsDMARDs include JAK inhibitors)."
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT07702461",
+   "grade": 1,
+   "rationale": "Patients on GLP-1 receptor agonists (tirzepatide users may be included); not specific to Mounjaro. Same call as v05."
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02500927",
+   "grade": 2,
+   "rationale": "ASP8273 (naquotinib) is an EGFR tyrosine kinase inhibitor; EGFR-TKI-naive NSCLC."
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02851329",
+   "grade": 1,
+   "rationale": "Prediction of resistance to tyrosine kinase inhibitors in NSCLC; observational, no drug tested."
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02914990",
+   "grade": 2,
+   "rationale": "BPI-15086 is a third-generation EGFR TKI; EGFR T790M NSCLC."
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT03727867",
+   "grade": 2,
+   "rationale": "Intervention: EGFR tyrosine kinase inhibitor plus SBRT in advanced NSCLC (drug not named)."
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT07343479",
+   "grade": 2,
+   "rationale": "Intervention: sacituzumab tirumotecan plus third-generation EGFR-TKI in EGFR-mutant NSCLC."
+  },
+  {
+   "query_id": "v12",
+   "nct_id": "NCT02042664",
+   "grade": 2,
+   "rationale": "BYETTA (exenatide, a GLP-1 receptor agonist) in obesity; brand name only."
+  },
+  {
+   "query_id": "v12",
+   "nct_id": "NCT07229170",
+   "grade": 2,
+   "rationale": "Observational study of GLP-1 agonists in weight-loss patients with obesity."
+  },
+  {
+   "query_id": "v12",
+   "nct_id": "NCT07336862",
+   "grade": 2,
+   "rationale": "Bariatric surgery combined with GLP-1 receptor agonists in obesity."
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT07857772",
+   "grade": 2,
+   "rationale": "Empagliflozin ('empa') with or without vicadrostat in HFpEF; drug abbreviated."
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT02696941",
+   "grade": 1,
+   "rationale": "SGLT2 inhibitor in NAFLD (rules' grade 1: SGLT2 drug, any condition)."
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT03631134",
+   "grade": 1,
+   "rationale": "SGLT2 inhibitor in type 2 diabetes (rules' grade 1: SGLT2 drug, any condition)."
+  },
+  {
+   "query_id": "v25",
+   "nct_id": "NCT00094900",
+   "grade": 1,
+   "rationale": "IL-1 Trap in autoinflammatory disease including adult-onset Still's disease (inflammatory arthritis)."
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT04676438",
+   "grade": 1,
+   "rationale": "Persistent post-mastectomy pain in breast cancer: a post-surgery outcome, not quality of life itself."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT07915037",
+   "grade": 2,
+   "rationale": "First-line pembrolizumab chemoimmunotherapy (timing randomized); 'chemoimmunotherapy' missed by the chemo pattern."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT02564380",
+   "grade": 1,
+   "rationale": "Pembrolizumab maintenance after first-line platinum chemotherapy; not pembrolizumab versus chemotherapy."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT03631706",
+   "grade": 1,
+   "rationale": "First-line pembrolizumab, compared with M7824 rather than chemotherapy."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT04602377",
+   "grade": 1,
+   "rationale": "Pembrolizumab added to standard chemotherapy; line of therapy not stated."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT04889118",
+   "grade": 1,
+   "rationale": "First-line pembrolizumab plus lenvatinib in melanoma; no chemotherapy."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT04964479",
+   "grade": 1,
+   "rationale": "Pembrolizumab ('K drug') as comparator in NSCLC; no chemotherapy."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT07360132",
+   "grade": 1,
+   "rationale": "Pembrolizumab plus chemotherapy as comparator arm in squamous NSCLC; line not visible."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT07361510",
+   "grade": 1,
+   "rationale": "Pembrolizumab in previously untreated NSCLC, compared with pumitamig rather than chemotherapy."
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT07362459",
+   "grade": 1,
+   "rationale": "First-line NSCLC with pembrolizumab; comparator is not chemotherapy."
+  }
+ ]
+}

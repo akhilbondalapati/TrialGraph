@@ -57,6 +57,9 @@ ignore = ["S101", "B008", "RUF012", "UP046"]  # UP046: pydantic generics use Gen
 "app/ingestion/quality.py" = ["E501"]  # SQL strings
 "app/api/v1/stats.py" = ["E501"]  # SQL strings
 "app/ingestion/ctgov/profiles.py" = ["E501"]  # query definitions
+# SQL assembled only from module constants and fixed filter fragments; every value is a
+# bound parameter.
+"app/graph/*.py" = ["S608"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
