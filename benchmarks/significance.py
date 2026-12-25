@@ -34,9 +34,11 @@ def main() -> None:
     ap.add_argument("--metric", default="ndcg10")
     ap.add_argument("--rounds", type=int, default=20000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--results", default=None, help="results file (default: eval-<split>.json)")
     args = ap.parse_args()
 
-    res = json.loads((HERE / "results" / f"eval-{args.split}.json").read_text())["results"]
+    path = Path(args.results) if args.results else HERE / "results" / f"eval-{args.split}.json"
+    res = json.loads(path.read_text())["results"]
     pa, pb = res[args.a]["per_query"], res[args.b]["per_query"]
     diffs = [pb[q][args.metric] - pa[q][args.metric] for q in pa]
     p = paired_randomization(diffs, args.rounds, args.seed)
