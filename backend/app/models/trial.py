@@ -174,6 +174,8 @@ class TrialMeshTerm(Base):
     term: Mapped[str] = mapped_column(Text)
     is_ancestor: Mapped[bool] = mapped_column(Boolean, default=False)
 
+    __table_args__ = (Index("ix_trial_mesh_terms_lower_term", func.lower(term)),)
+
 
 class TrialLocation(Base):
     __tablename__ = "trial_locations"
