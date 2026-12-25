@@ -214,10 +214,21 @@ def _disease_names(d: dict[str, Any]) -> set[str]:
     return out - {""}
 
 
+# Drug synonyms that Open Targets imports from AACT are derived from ClinicalTrials.gov
+# intervention text and are unreliable for identity: in release 26.09 NIVOLUMAB lists
+# "pembrolizumab" and CISPLATIN lists "carboplatin" as AACT synonyms. They are also circular
+# for a graph built from the same registry, so they are neither matched nor stored.
+EXCLUDED_SYNONYM_SOURCES = frozenset({"AACT"})
+
+
+def _curated(labels: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+    return [x for x in labels or [] if x.get("source") not in EXCLUDED_SYNONYM_SOURCES]
+
+
 def _drug_names(d: dict[str, Any]) -> set[str]:
     out = {term_norm(d.get("name") or "")}
-    out.update(term_norm(x.get("label") or "") for x in d.get("synonyms") or [])
-    out.update(term_norm(x.get("label") or "") for x in d.get("tradeNames") or [])
+    out.update(term_norm(x.get("label") or "") for x in _curated(d.get("synonyms")))
+    out.update(term_norm(x.get("label") or "") for x in _curated(d.get("tradeNames")))
     return out - {""}
 
 
@@ -545,10 +556,11 @@ def _run(
             )
             aliases[ekey].append((info["name"], "name", "ChEMBL"))
             aliases[ekey].extend(
-                (s["label"], "trade_name", s.get("source")) for s in info.get("tradeNames") or []
+                (s["label"], "trade_name", s.get("source"))
+                for s in _curated(info.get("tradeNames"))
             )
             aliases[ekey].extend(
-                (s["label"], "synonym", s.get("source")) for s in info.get("synonyms") or []
+                (s["label"], "synonym", s.get("source")) for s in _curated(info.get("synonyms"))
             )
             for x in info.get("crossReferences") or []:
                 xref_rows[ekey].update(f"{x['source'].upper()}:{i}" for i in x.get("ids") or [])

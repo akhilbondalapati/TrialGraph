@@ -116,6 +116,8 @@ class FakeOT:
         "CHEMBL_NIVO": {
             "id": "CHEMBL_NIVO",
             "name": "NIVOLUMAB",
+            # observed in Open Targets 26.09: a wrong, trial-derived synonym
+            "synonyms": [{"label": "pembrolizumab", "source": "AACT"}],
             "mechanismsOfAction": {"rows": []},
         },
         "CHEMBL_GEM_HCL": {
@@ -259,7 +261,8 @@ def test_link_methods(enriched: tuple[Session, FakeOT]) -> None:
     }
     assert links(db, "NCT00000003") == {
         ("EFO_NSCLC", "condition"): "name_unique",
-        ("CHEMBL_PEMBRO", "intervention"): "name_unique",  # nivolumab candidate rejected
+        # nivolumab candidate rejected despite its AACT "pembrolizumab" synonym
+        ("CHEMBL_PEMBRO", "intervention"): "name_unique",
     }
     # trade name of a salt form resolves to the parent molecule, after dose stripping
     assert links(db, "NCT00000010")[("CHEMBL_GEM", "intervention")] == "name_unique"
