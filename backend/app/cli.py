@@ -117,6 +117,39 @@ def ingest_resume(run_id: Annotated[int | None, typer.Option()] = None) -> None:
     _print_run(_ctgov_pipeline().resume(run_id))
 
 
+@app.command("embed")
+def embed_cmd(
+    model: Annotated[
+        str, typer.Option(help="model key (minilm, bge-small, pubmedbert) or name")
+    ] = "",
+    device: Annotated[str | None, typer.Option(help="cpu | mps | cuda (default: auto)")] = None,
+    batch_size: Annotated[int, typer.Option()] = 64,
+) -> None:
+    """Embed new/changed trial chunks for a model and ensure its HNSW index exists."""
+    from app.core.db import session_scope
+    from app.embeddings.encoder import get_encoder
+    from app.embeddings.pipeline import embed_trials, ensure_hnsw_index
+
+    settings = get_settings()
+    encoder = get_encoder(
+        model or settings.embedding_model, device=device, cache_dir=settings.model_cache_dir
+    )
+    with session_scope() as s:
+        stats = embed_trials(s, encoder, batch_size=batch_size)
+    with session_scope() as s:
+        build_s = ensure_hnsw_index(s, stats.model_id, encoder.spec.dimension)
+    typer.echo(
+        json.dumps(
+            {
+                **stats.__dict__,
+                "chunks_per_second": stats.chunks_per_second,
+                "hnsw_build_s": round(build_s, 2),
+            },
+            indent=2,
+        )
+    )
+
+
 index_app = typer.Typer(no_args_is_help=True, help="Search index maintenance.")
 app.add_typer(index_app, name="index")
 
