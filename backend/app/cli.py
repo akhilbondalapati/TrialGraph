@@ -53,7 +53,17 @@ def _ctgov_pipeline() -> "CTGovPipeline":
     return CTGovPipeline(_session_factory(), CTGovClient(http))
 
 
+def _refresh_search_stats() -> None:
+    from app.core.db import session_scope
+    from app.search.lexical import refresh_lexeme_stats
+
+    with session_scope() as s:
+        n = refresh_lexeme_stats(s)
+    log.info("lexeme_stats_refreshed", extra={"fields": {"lexemes": n}})
+
+
 def _print_run(run_id: int) -> None:
+    _refresh_search_stats()
     from app.models import IngestionRun
 
     with _session_factory()() as s:
@@ -105,6 +115,17 @@ def ingest_incremental(
 def ingest_resume(run_id: Annotated[int | None, typer.Option()] = None) -> None:
     """Resume the latest failed/interrupted run (or a specific one) from its checkpoint."""
     _print_run(_ctgov_pipeline().resume(run_id))
+
+
+index_app = typer.Typer(no_args_is_help=True, help="Search index maintenance.")
+app.add_typer(index_app, name="index")
+
+
+@index_app.command("refresh-stats")
+def index_refresh_stats() -> None:
+    """Recompute lexeme document frequencies used for IDF ranking."""
+    _refresh_search_stats()
+    typer.echo("ok")
 
 
 @app.command("quality-report")

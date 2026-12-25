@@ -1,0 +1,36 @@
+# One query per line. Used for latency benchmarks (not relevance evaluation).
+KRAS inhibitors for pancreatic cancer
+Phase II immunotherapy trials for non-small cell lung cancer
+Emerging GLP-1 treatments for metabolic liver disease
+Clinical trials targeting HER2 mutations
+Recruiting Alzheimer's disease trials in California
+Experimental treatments targeting BRCA1 or BRCA2
+Alternative drugs targeting the same biological pathway as pembrolizumab
+sotorasib
+pembrolizumab
+semaglutide
+tirzepatide obesity
+MASH resmetirom
+NSCLC
+EGFR mutant lung cancer osimertinib
+triple negative breast cancer
+PARP inhibitor ovarian cancer
+amyloid beta antibody
+tau PET imaging
+heart failure with preserved ejection fraction
+SGLT2 inhibitor
+CAR-T multiple myeloma
+BCMA bispecific antibody
+rheumatoid arthritis JAK inhibitor
+melanoma adjuvant nivolumab
+anti-PD-1 neoadjuvant
+type 2 diabetes insulin glargine
+NCT03600883
+recruiting phase 3 breast cancer
+pancreatic adenocarcinoma FOLFIRINOX
+liver fibrosis
+BRAF V600E
+trastuzumab deruxtecan
+cognitive decline exercise intervention
+pediatric leukemia
+radiotherapy glioblastoma

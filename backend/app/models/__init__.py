@@ -1,5 +1,6 @@
 from app.models.base import Base
 from app.models.provenance import DataSource, IngestionRun
+from app.models.search_stats import CorpusStat, LexemeStat
 from app.models.trial import (
     Organization,
     Trial,
@@ -15,8 +16,10 @@ from app.models.trial import (
 
 __all__ = [
     "Base",
+    "CorpusStat",
     "DataSource",
     "IngestionRun",
+    "LexemeStat",
     "Organization",
     "Trial",
     "TrialCondition",
