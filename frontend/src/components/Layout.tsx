@@ -1,0 +1,52 @@
+import { useQuery } from '@tanstack/react-query'
+import { NavLink, Outlet } from 'react-router-dom'
+import { apiGet } from '../api/client'
+
+interface Readiness {
+  status: string
+  checks: Record<string, string>
+}
+
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  `px-3 py-1.5 rounded-md text-sm transition-colors ${
+    isActive ? 'bg-ink-100 text-ink-950 font-medium' : 'text-ink-500 hover:text-ink-900'
+  }`
+
+export function Layout() {
+  const ready = useQuery({
+    queryKey: ['ready'],
+    queryFn: ({ signal }) => apiGet<Readiness>('/ready', {}, signal),
+    refetchInterval: 30_000,
+    retry: false,
+  })
+  const ok = ready.data?.status === 'ok'
+  return (
+    <div className="min-h-screen flex flex-col">
+      <header className="border-b border-ink-100 bg-white">
+        <div className="mx-auto max-w-7xl px-6 h-14 flex items-center gap-6">
+          <NavLink to="/" className="flex items-center gap-2 font-semibold tracking-tight text-ink-950">
+            <span aria-hidden className="inline-block size-2.5 rounded-sm bg-accent-600" />
+            TrialGraph
+          </NavLink>
+          <nav className="flex gap-1" aria-label="Primary">
+            <NavLink to="/" end className={navClass}>Search</NavLink>
+            <NavLink to="/graph" className={navClass}>Graph</NavLink>
+            <NavLink to="/analytics" className={navClass}>Analytics</NavLink>
+          </nav>
+          <span className="ml-auto flex items-center gap-2 text-xs text-ink-500" role="status">
+            <span className={`size-2 rounded-full ${ready.isPending ? 'bg-ink-300' : ok ? 'bg-emerald-500' : 'bg-red-500'}`} />
+            {ready.isPending ? 'Connecting…' : ok ? 'API ready' : 'API unavailable'}
+          </span>
+        </div>
+      </header>
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <footer className="border-t border-ink-100 text-xs text-ink-500">
+        <div className="mx-auto max-w-7xl px-6 py-4">
+          Research tool over public data from ClinicalTrials.gov, PubMed and Open Targets. Not medical advice.
+        </div>
+      </footer>
+    </div>
+  )
+}

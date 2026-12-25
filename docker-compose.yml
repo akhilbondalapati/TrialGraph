@@ -1,0 +1,52 @@
+# Development/demo stack: PostgreSQL+pgvector, FastAPI, nginx-served React build.
+# Production overrides live in docker-compose.prod.yml.
+name: trialgraph
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trialgraph}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trialgraph}
+      POSTGRES_DB: ${POSTGRES_DB:-trialgraph}
+    command: ["postgres", "-c", "shared_buffers=512MB", "-c", "maintenance_work_mem=512MB", "-c", "work_mem=32MB"]
+    ports: ["${DB_PORT:-5432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: { context: ./backend, args: { INSTALL_ML: "${INSTALL_ML:-0}" } }
+    image: trialgraph-api
+    command: ["alembic", "upgrade", "head"]
+    environment: &api-env
+      TRIALGRAPH_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-trialgraph}:${POSTGRES_PASSWORD:-trialgraph}@db:5432/${POSTGRES_DB:-trialgraph}
+      TRIALGRAPH_CORS_ORIGINS: '["http://localhost:${WEB_PORT:-8080}","http://localhost:5173"]'
+      TRIALGRAPH_NCBI_API_KEY: ${NCBI_API_KEY:-}
+      TRIALGRAPH_NCBI_EMAIL: ${NCBI_EMAIL:-}
+      TRIALGRAPH_EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      HF_HOME: /models
+    volumes: [models:/models]
+    depends_on: { db: { condition: service_healthy } }
+
+  api:
+    image: trialgraph-api
+    environment: *api-env
+    volumes: [models:/models]
+    ports: ["${API_PORT:-8000}:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    build: ./frontend
+    ports: ["${WEB_PORT:-8080}:80"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  models:
