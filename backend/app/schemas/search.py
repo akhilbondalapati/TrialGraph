@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.schemas.trial import TrialSummary
 
@@ -13,11 +13,28 @@ class InterpretedConstraint(BaseModel):
     values: list[str]
 
 
+class RecognizedEntity(BaseModel):
+    key: str
+    type: str
+    name: str
+    matched: str = Field(description="the query text that matched an alias")
+    alias_kind: str
+
+
 class QueryInterpretation(BaseModel):
     raw: str
     text: str
     extracted: list[InterpretedConstraint]
     applied_filters: dict[str, list[str] | str | bool | None]
+    entities: list[RecognizedEntity] = Field(
+        default=[],
+        description="entities recognized in the query (used for ranking only when entities=true)",
+    )
+    entity_coverage: float | None = Field(
+        default=None,
+        description="share of the query's topical words the entities account for; scales "
+        "the entity signal",
+    )
 
 
 class MatchedTerm(BaseModel):
@@ -32,6 +49,7 @@ class Explanation(BaseModel):
     lexical_score: float | None = None
     semantic_rank: int | None = None
     semantic_similarity: float | None = None
+    entity_rank: int | None = None
     matched_terms: list[MatchedTerm] = []
     entity_matches: list[str] = []
     signals: list[str] = []
