@@ -41,9 +41,13 @@ change needed a new held-out query set.
 4. **Explanations.** Recognized entities and coverage are reported in the query
    interpretation on every request. Each result lists the links that put it on the entity
    list (for example "tests NIVOLUMAB, which targets PDCD1 (query: 'PD-1')").
-5. **On by default** (`entities=true`), because the held-out evaluation below met the rule
-   set before scoring: a significant gain on the new test split and no significant loss on
-   the original queries.
+5. **On by default** (`entities=true`). This was decided *after* the test split was
+   scored. No decision rule was written down beforehand, so treat this as a judgement on
+   the results below, not a pre-registered criterion:
+   - a significant gain in every mode on the new held-out split;
+   - no significant change on the original queries;
+   - about 1–2 ms of extra latency.
+   `entities=false` gives the previous ranking.
 
 ## How it was decided
 
