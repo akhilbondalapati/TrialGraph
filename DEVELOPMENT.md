@@ -19,8 +19,9 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | 3 | Lexical search + API | ✅ done |
 | 4 | Embeddings + semantic search | ✅ done |
 | 5 | Hybrid search + evaluation | ✅ done, except entity-aware boosts (moved to M6, which needs entity resolution) |
-| 6 | PubMed / Open Targets enrichment, entity resolution | ⏳ next |
-| 7–10 | see docs/ROADMAP.md | not started |
+| 6 | PubMed / Open Targets enrichment, entity resolution | ✅ done (entity-aware search boosts deferred to M7, see below) |
+| 7 | Knowledge graph + API | ⏳ next |
+| 8–10 | see docs/ROADMAP.md | not started |
 
 ### M1 — Foundation (verified 2026-12-25)
 - `uv run pytest` → 4 passed (includes `/ready` against a migrated Postgres).
@@ -57,6 +58,30 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
   stock FTS (p < 0.05 on both splits); hybrid vs lexical is a statistical tie.
 - `uv run pytest` → 97 passed; ruff (backend + benchmarks), ruff format, mypy → clean.
 
+### M6 — PubMed and Open Targets enrichment (verified 2026-12-25)
+- Live API behaviour checked before coding (docs/DATA_SOURCES.md): NCBI rate-limit header,
+  EFetch over POST, Open Targets 26.09 schema and batch sizes.
+- `trialgraph enrich publications` (run 3): 7,375 cited PMIDs → 7,371 stored, 4 not returned
+  by NCBI, 69 s. A re-run fetched only the 4 missing PMIDs and inserted 0. No email is sent
+  to NCBI unless one is configured.
+- `trialgraph enrich entities`: five real runs. Each run's audit found problems that the
+  next run fixed:
+  - Run 5 → 6: `mapIds` turned out to be search-backed, not exact. Candidates are now
+    verified against each entity's own names, salt forms collapse to the parent molecule,
+    and associations backed only by text mining or clinical precedence are dropped.
+  - Run 6 → 7: AACT-derived drug synonyms are ignored (NIVOLUMAB listed "pembrolizumab").
+    Ambiguous intervention names went from 2,282 to 143.
+  - Run 7 → 8: after manual audit 1, letters-only gene tokens need corroboration,
+    measurement traits are excluded, and bispecifics are not split.
+  - Run 8 → 9: after audit 2, gene-name parts of combinations are not resolved as drugs.
+- Manual precision audits (docs/ENTITY_LINK_AUDIT.md):
+  - Audit 1: 166/175 overall; gene mentions 18/25.
+  - Audit 2, fresh seed: gene-mention methods 74/75; split combinations 22/25.
+- `uv run pytest` → 123 passed; ruff (backend + benchmarks), ruff format, mypy → clean.
+  The pipeline tests use a fake Open Targets client that behaves like the real one:
+  noisy candidates, wrong AACT synonyms, a salt form, a measurement trait, a bispecific and
+  a text-mining-only association.
+
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
 |---|---|---|
@@ -64,6 +89,12 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | lexical P@10 / nDCG@10, test split | 0.914 / 0.925 | same |
 | HTTP warm p95, hybrid, concurrency 1 / 4 | 43.1 ms / 103.3 ms | benchmarks/results/latency-all-c*.json |
 | first semantic request after process start | 6.1 s (model load) | manual, 2026-12-25 |
+| entities: diseases / drugs / targets | 1,200 / 1,119 / 821 | enrichment run 9, docs/data-quality-dev.md |
+| trial–entity links: condition / intervention / gene mention | 9,578 / 5,026 / 1,164 | same |
+| relations: drug targets / target–disease associations | 2,235 / 32,101 | same |
+| publications stored / publication–entity links | 7,371 / 10,842 | same |
+| trials with ≥1 entity link | 4,505 of 4,653 | same |
+| gene-mention link precision, audit 2 | 74/75 (Wilson 95%: 0.93–1.00) | docs/ENTITY_LINK_AUDIT.md |
 
 The roadmap targets (50k+ trials, 100k+ entities, 250k+ relationships, P@10 ≥ 0.80 and
 P95 < 500 ms at that scale) are **not yet met or measured**.
@@ -77,6 +108,9 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
 - TypeScript pinned to 6.0.x: TS 7 is not yet supported by typescript-eslint.
 - Postgres 18 images mount the volume at `/var/lib/postgresql`.
 - MedCPT excluded from the model comparison (licence "other", not reviewed).
+- ADR 0005: identifier-first entity resolution, exact matches only and verified locally;
+  gene mentions need specificity or corroboration; associations need non-text-mining
+  evidence; only entities that trials need are stored.
 
 ## Known issues / blockers
 - **No GitHub remote:** all commits are local. Creating a repository and pushing needs the
@@ -84,14 +118,27 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
 - CI workflow has not run on GitHub yet.
 - Relevance labels are rule-based plus AI review, not expert-reviewed. The test split has
   been used once; later retrieval changes need a new held-out set.
-- Hybrid loses to lexical on precise entity queries (HER2-low, BRCA1/2, KRAS G12D). The
-  planned fix is entity-aware weighting after M6.
+- Hybrid loses to lexical on precise entity queries (HER2-low, BRCA1/2, KRAS G12D).
+  Entity-aware weighting now has the entity links it needs, but it is a retrieval change
+  and the test split has already been used once. It moves to M7, together with a new
+  held-out query set to measure it on.
+- Entity resolution recall gaps (docs/data-quality-dev.md): 1,710 intervention names are
+  unresolved, mostly regimens (FOLFIRINOX), formulations (nab-paclitaxel) and non-drug
+  interventions, plus 602 condition names without MeSH. One known wrong split link remains
+  (HSV-tk). The run 9 precision of `name_split_unique` (100 links) was not re-measured on a
+  fresh sample.
+- Target–disease associations are fetched only for diseases linked to trials (32,101 kept,
+  149,395 dropped as text-mining or clinical-precedence only). The 250k relationship
+  target is not met, and will not be met by adding weak edges.
+- `.env.example` NCBI variables are Compose-level names (mapped to `TRIALGRAPH_NCBI_*` in
+  docker-compose.yml). Local runs need the prefixed names; the file now says so.
 - The model loads on the first semantic request (6.1 s). Preloading at startup is planned
   for M9.
 - ClinicalTrials.gov terms page is JS-rendered and was not machine-verified. Re-read it
   before any redistribution of data (docs/DATA_SOURCES.md).
 
 ## Next actions
-- M6: PubMed linkage via trial references and NCT-id search (E-utilities, ≤3 req/s
-  without key), Open Targets target–disease and drug data (CC0), identifier-first entity
-  resolution (MeSH / ChEMBL / Ensembl ids), provenance on every entity and link.
+- M7: knowledge-graph API (`/entities`, neighbours, subgraph, paths, publications) over
+  the stored links and relations. Direct (source-asserted) and inferred paths stay
+  distinguished, and every edge carries its provenance and confidence. Entity-aware search
+  weighting goes in with a new held-out query set.

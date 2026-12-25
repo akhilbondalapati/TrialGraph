@@ -100,32 +100,526 @@
   },
   "last_runs": [
     {
-      "id": 2,
-      "source": "ctgov",
-      "mode": "dev",
+      "id": 9,
+      "source": "opentargets",
+      "mode": "enrich",
       "status": "succeeded",
-      "started_at": "2026-12-25 03:21:06.275026-08:00",
-      "finished_at": "2026-12-25 03:22:29.793078-08:00",
-      "watermark": "2026-12-22",
-      "received": "5100",
-      "inserted": "0",
-      "updated": "0",
-      "unchanged": "5100",
-      "rejected": "0"
+      "started_at": "2026-12-25 13:25:08.501311-08:00",
+      "finished_at": "2026-12-25 13:34:46.439501-08:00",
+      "watermark": null,
+      "received": null,
+      "inserted": null,
+      "updated": null,
+      "unchanged": null,
+      "rejected": null
     },
     {
-      "id": 1,
-      "source": "ctgov",
-      "mode": "dev",
+      "id": 8,
+      "source": "opentargets",
+      "mode": "enrich",
       "status": "succeeded",
-      "started_at": "2026-12-25 03:18:06.354677-08:00",
-      "finished_at": "2026-12-25 03:20:56.289671-08:00",
-      "watermark": "2026-12-22",
-      "received": "5100",
-      "inserted": "4653",
-      "updated": "0",
-      "unchanged": "447",
-      "rejected": "0"
+      "started_at": "2026-12-25 13:13:46.828283-08:00",
+      "finished_at": "2026-12-25 13:23:31.198277-08:00",
+      "watermark": null,
+      "received": null,
+      "inserted": null,
+      "updated": null,
+      "unchanged": null,
+      "rejected": null
+    },
+    {
+      "id": 7,
+      "source": "opentargets",
+      "mode": "enrich",
+      "status": "succeeded",
+      "started_at": "2026-12-25 12:57:26.538369-08:00",
+      "finished_at": "2026-12-25 13:07:08.128272-08:00",
+      "watermark": null,
+      "received": null,
+      "inserted": null,
+      "updated": null,
+      "unchanged": null,
+      "rejected": null
+    },
+    {
+      "id": 6,
+      "source": "opentargets",
+      "mode": "enrich",
+      "status": "succeeded",
+      "started_at": "2026-12-25 12:46:53.053924-08:00",
+      "finished_at": "2026-12-25 12:56:24.119655-08:00",
+      "watermark": null,
+      "received": null,
+      "inserted": null,
+      "updated": null,
+      "unchanged": null,
+      "rejected": null
+    },
+    {
+      "id": 5,
+      "source": "opentargets",
+      "mode": "enrich",
+      "status": "succeeded",
+      "started_at": "2026-12-25 12:33:30.531398-08:00",
+      "finished_at": "2026-12-25 12:44:19.182890-08:00",
+      "watermark": null,
+      "received": null,
+      "inserted": null,
+      "updated": null,
+      "unchanged": null,
+      "rejected": null
     }
-  ]
+  ],
+  "enrichment": {
+    "entities_by_type_and_source": {
+      "disease / mesh": 419,
+      "disease / opentargets": 781,
+      "drug / opentargets": 1119,
+      "target / opentargets": 821
+    },
+    "trial_links_by_role_and_method": {
+      "condition / mesh_entity": 2094,
+      "condition / mesh_name_unique": 1433,
+      "condition / mesh_xref": 5985,
+      "condition / name_unique": 66,
+      "intervention / name_split_unique": 100,
+      "intervention / name_unique": 4926,
+      "mentioned_target / symbol_corroborated": 635,
+      "mentioned_target / symbol_exact": 151,
+      "mentioned_target / symbol_synonym": 378
+    },
+    "relations_by_predicate": {
+      "associated_with": 32101,
+      "targets": 2235
+    },
+    "coverage": {
+      "publication-entity links (MeSH)": 10842,
+      "cited PMIDs": 7375,
+      "publications stored": 7371,
+      "trials with a drug/biological intervention": 2935,
+      "entity aliases": 24106,
+      "trials naming a target": 867,
+      "entity xrefs": 40802,
+      "trials with a condition entity": 4284,
+      "publications with abstract": 7071,
+      "trials with a drug entity": 2385
+    }
+  },
+  "resolution": {
+    "release": "26.09",
+    "decisions": {
+      "condition:conditions": {
+        "ambiguous": 3,
+        "unresolved": 602,
+        "name_unique": 66
+      },
+      "intervention:interventions.name": {
+        "ambiguous": 143,
+        "unresolved": 1710,
+        "name_unique": 4005,
+        "name_split_unique": 594
+      },
+      "mentioned_target:title/keywords": {
+        "symbol_exact": 416,
+        "symbol_synonym": 583,
+        "symbol_letters_synonym": 468,
+        "symbol_letters_approved": 327,
+        "corroborated_after_relations": 635,
+        "dropped_letters_only_uncorroborated": 557
+      },
+      "condition:conditionBrowse.meshes": {
+        "mesh_xref": 5417,
+        "mesh_entity": 2663,
+        "mesh_name_unique": 1440
+      },
+      "intervention:interventionBrowse.meshes": {
+        "ambiguous": 14,
+        "unresolved": 1712,
+        "name_unique": 4541
+      }
+    },
+    "unresolved_top": {
+      "condition:conditions": [
+        [
+          "Non-Squamous Non-Small Cell Lung Cancer",
+          9,
+          "no exact match"
+        ],
+        [
+          "Advanced Solid Tumor",
+          8,
+          "no exact match"
+        ],
+        [
+          "HER2-positive Breast Cancer",
+          8,
+          "no exact match"
+        ],
+        [
+          "Breast Cancer Metastatic",
+          6,
+          "no exact match"
+        ],
+        [
+          "Healthy",
+          6,
+          "no exact match"
+        ],
+        [
+          "Locally Advanced Pancreatic Cancer",
+          5,
+          "no exact match"
+        ],
+        [
+          "BRCA1 Mutation",
+          5,
+          "no exact match"
+        ],
+        [
+          "BRCA2 Mutation",
+          5,
+          "no exact match"
+        ],
+        [
+          "Anatomic Stage III Breast Cancer AJCC v8",
+          5,
+          "no exact match"
+        ],
+        [
+          "Advanced Solid Tumors",
+          4,
+          "no exact match"
+        ],
+        [
+          "Solid Tumor",
+          4,
+          "no exact match"
+        ],
+        [
+          "Acute Decompensated Heart Failure",
+          4,
+          "no exact match"
+        ],
+        [
+          "Advanced Breast Cancer",
+          4,
+          "no exact match"
+        ],
+        [
+          "Colorectal Cancer Metastatic",
+          4,
+          "no exact match"
+        ],
+        [
+          "Metastatic Pancreatic Ductal Adenocarcinoma",
+          3,
+          "no exact match"
+        ],
+        [
+          "Advanced Cancer",
+          3,
+          "no exact match"
+        ],
+        [
+          "Breast Cancer Screening",
+          3,
+          "no exact match"
+        ],
+        [
+          "Advanced Melanoma",
+          3,
+          "no exact match"
+        ],
+        [
+          "Breast Cancer Female",
+          3,
+          "no exact match"
+        ],
+        [
+          "Non-small Cell Lung Cancer Metastatic",
+          3,
+          "no exact match"
+        ],
+        [
+          "Advanced Non-Small Cell Lung Cancer",
+          3,
+          "no exact match"
+        ],
+        [
+          "Non-melanoma Skin Cancer",
+          3,
+          "ambiguous: 2 matches"
+        ],
+        [
+          "Breast Neoplasm Female",
+          3,
+          "no exact match"
+        ],
+        [
+          "ER+ HER2- Advanced Breast Cancer",
+          2,
+          "no exact match"
+        ],
+        [
+          "Type2 Diabetes",
+          2,
+          "no exact match"
+        ]
+      ],
+      "intervention:interventions.name": [
+        [
+          "Nab-paclitaxel",
+          12,
+          "no exact match"
+        ],
+        [
+          "Placebo Oral Tablet",
+          8,
+          "no exact match"
+        ],
+        [
+          "Cisplatin | Abiplatin | Blastolem | Briplatin | CDDP | Cis-diammine-dichloroplatinum | Cis-diamminedichloridoplatinum | ",
+          6,
+          "conflict: names resolve to 2 different drugs"
+        ],
+        [
+          "Nab paclitaxel",
+          6,
+          "no exact match"
+        ],
+        [
+          "Immunotherapy",
+          5,
+          "no exact match"
+        ],
+        [
+          "FOLFIRINOX",
+          4,
+          "no exact match"
+        ],
+        [
+          "S-1",
+          4,
+          "no exact match"
+        ],
+        [
+          "insulin NPH",
+          4,
+          "no exact match"
+        ],
+        [
+          "MK-4830",
+          4,
+          "no exact match"
+        ],
+        [
+          "Dexamethasone | Decadron",
+          3,
+          "ambiguous: one name matches 2 drugs"
+        ],
+        [
+          "Placebo oral tablet",
+          3,
+          "no exact match"
+        ],
+        [
+          "Tirzepatide Placebo",
+          3,
+          "no exact match"
+        ],
+        [
+          "TQB2102 for injection",
+          3,
+          "no exact match"
+        ],
+        [
+          "LV5FU2",
+          2,
+          "no exact match"
+        ],
+        [
+          "Cyclophosphamide | (-)-Cyclophosphamide | 2H-1,3,2-Oxazaphosphorine, 2-[bis(2-chloroethyl)amino]tetrahydro-, 2-oxide, mo",
+          2,
+          "conflict: names resolve to 2 different drugs"
+        ],
+        [
+          "Leucovorin | Folinic acid",
+          2,
+          "ambiguous: one name matches 2 drugs"
+        ],
+        [
+          "Folfirinox",
+          2,
+          "no exact match"
+        ],
+        [
+          "Chemo | Chemotherapy (NOS) | Chemotherapy, Cancer, General",
+          2,
+          "no exact match"
+        ],
+        [
+          "Albumin-Bound Paclitaxel",
+          2,
+          "no exact match"
+        ],
+        [
+          "mFOLFIRINOX",
+          2,
+          "no exact match"
+        ],
+        [
+          "Leucovorin Calcium | Adinepar | Calcifolin | Calcium (6S)-Folinate | Calcium Folinate | Calcium Leucovorin | Calfolex | ",
+          2,
+          "ambiguous: one name matches 2 drugs"
+        ],
+        [
+          "GFH375",
+          2,
+          "no exact match"
+        ],
+        [
+          "HRS-7058",
+          2,
+          "no exact match"
+        ],
+        [
+          "Enoxaparin",
+          2,
+          "ambiguous: one name matches 2 drugs"
+        ],
+        [
+          "FOLFIRI",
+          2,
+          "no exact match"
+        ]
+      ],
+      "intervention:interventionBrowse.meshes": [
+        [
+          "D011878 Radiotherapy",
+          58,
+          "no exact match"
+        ],
+        [
+          "C520255 130-nm albumin-bound paclitaxel",
+          49,
+          "no exact match"
+        ],
+        [
+          "D004358 Drug Therapy",
+          45,
+          "no exact match"
+        ],
+        [
+          "D009682 Magnetic Resonance Spectroscopy",
+          43,
+          "no exact match"
+        ],
+        [
+          "D001800 Blood Specimen Collection",
+          39,
+          "no exact match"
+        ],
+        [
+          "D013048 Specimen Handling",
+          37,
+          "no exact match"
+        ],
+        [
+          "D001706 Biopsy",
+          32,
+          "no exact match"
+        ],
+        [
+          "D013660 Taxes",
+          31,
+          "no exact match"
+        ],
+        [
+          "D000068196 Albumin-Bound Paclitaxel",
+          30,
+          "no exact match"
+        ],
+        [
+          "D016634 Radiosurgery",
+          25,
+          "no exact match"
+        ],
+        [
+          "D011795 Surveys and Questionnaires",
+          24,
+          "no exact match"
+        ],
+        [
+          "D011827 Radiation",
+          23,
+          "no exact match"
+        ],
+        [
+          "D059039 Standard of Care",
+          23,
+          "no exact match"
+        ],
+        [
+          "D007267 Injections",
+          21,
+          "no exact match"
+        ],
+        [
+          "D015444 Exercise",
+          20,
+          "no exact match"
+        ],
+        [
+          "D000082082 Immune Checkpoint Inhibitors",
+          18,
+          "no exact match"
+        ],
+        [
+          "D013514 Surgical Procedures, Operative",
+          16,
+          "no exact match"
+        ],
+        [
+          "D007167 Immunotherapy",
+          15,
+          "no exact match"
+        ],
+        [
+          "D035061 Control Groups",
+          13,
+          "no exact match"
+        ],
+        [
+          "D020360 Neoadjuvant Therapy",
+          12,
+          "no exact match"
+        ],
+        [
+          "D007150 Immunohistochemistry",
+          11,
+          "no exact match"
+        ],
+        [
+          "D004032 Diet",
+          11,
+          "no exact match"
+        ],
+        [
+          "D019936 Probiotics",
+          11,
+          "no exact match"
+        ],
+        [
+          "D014965 X-Rays",
+          10,
+          "no exact match"
+        ],
+        [
+          "D017024 Chemotherapy, Adjuvant",
+          9,
+          "no exact match"
+        ]
+      ]
+    }
+  }
 }

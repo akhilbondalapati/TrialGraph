@@ -53,6 +53,12 @@ PubMed and Open Targets are enrichment sources (literature and biomedical entiti
     returned nivolumab and toripalimab, "Cisplatin" returned platinum and carboplatin. A small
     first probe had suggested exact matching. That was wrong, and the resolver now verifies
     every candidate against the entity's own names (ADR 0005). It does not accept MeSH ids.
+  - Drug `synonyms` and `tradeNames` carry a `source`. 258 of 552 labels in a sample of the
+    commonest drugs came from AACT (derived from ClinicalTrials.gov), including wrong ones
+    (NIVOLUMAB → "pembrolizumab"). TrialGraph uses only ChEMBL-sourced labels.
+  - `mapIds` may miss the main disease and return only a trait: "multiple sclerosis" returned
+    just EFO_0803536 "multiple sclerosis symptom measurement". Candidates in the
+    `measurement` therapeutic area (EFO_0001444) are excluded.
   - Disease `dbXRefs` include MeSH ids (`MESH:D010190` on MONDO_0021040), which is what makes
     identifier-confirmed disease resolution possible.
   - `drugs(chemblIds)`, `diseases(efoIds)` and `targets(ensemblIds)` accept id lists.
