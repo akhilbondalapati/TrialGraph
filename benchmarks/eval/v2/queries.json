@@ -1,0 +1,1049 @@
+{
+ "version": 2,
+ "notes": "Second, independent query set for M7 (entity-aware ranking). Written on 2026-12-25 before any system was run on these queries and before the entity ranking signal existed. Criteria use the same fields and semantics as eval/queries.json (version 1). Drug-class lists were written from public pharmacology knowledge (generic, brand and code names), not from the Open Targets or ChEMBL data the system links to. They can be incomplete; the blind review pass catches relevant trials they miss. Split: dev queries may be used to tune the entity signal; test queries are held out and scored once.",
+ "queries": [
+  {
+   "id": "v01",
+   "split": "dev",
+   "category": "brand_name",
+   "query": "Opdivo",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "nivolumab",
+      "opdivo",
+      "\\bono-?4538\\b",
+      "\\bbms-?936558\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v02",
+   "split": "test",
+   "category": "brand_name",
+   "query": "Mounjaro",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "tirzepatide",
+      "mounjaro",
+      "zepbound",
+      "\\bly-?3298176\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v03",
+   "split": "test",
+   "category": "brand_name",
+   "query": "Lynparza",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "olaparib",
+      "lynparza",
+      "\\bazd-?2281\\b",
+      "\\bku-?0059436\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v04",
+   "split": "test",
+   "category": "brand_name",
+   "query": "Enhertu",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "trastuzumab deruxtecan",
+      "enhertu",
+      "\\bds-?8201",
+      "\\bt-?dxd\\b",
+      "fam-trastuzumab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v05",
+   "split": "dev",
+   "category": "brand_name",
+   "query": "Victoza",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "liraglutide",
+      "victoza",
+      "saxenda",
+      "\\bnn-?2211\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v06",
+   "split": "test",
+   "category": "brand_name",
+   "query": "Darzalex myeloma",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "daratumumab",
+      "darzalex"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "myeloma"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "interventions",
+     "any": [
+      "daratumumab",
+      "darzalex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v07",
+   "split": "test",
+   "category": "brand_name",
+   "query": "Leqembi",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "lecanemab",
+      "leqembi",
+      "\\bban-?2401\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v08",
+   "split": "test",
+   "category": "brand_name",
+   "query": "Lumakras",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "sotorasib",
+      "lumakras",
+      "lumykras",
+      "\\bamg[ -]?510\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v09",
+   "split": "dev",
+   "category": "target_class",
+   "query": "PD-1 inhibitors in melanoma",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "pembrolizumab",
+      "nivolumab",
+      "cemiplimab",
+      "toripalimab",
+      "sintilimab",
+      "tislelizumab",
+      "camrelizumab",
+      "spartalizumab",
+      "dostarlimab",
+      "retifanlimab",
+      "penpulimab",
+      "serplulimab",
+      "zimberelimab",
+      "prolgolimab",
+      "keytruda",
+      "opdivo",
+      "\\bmk-?3475\\b",
+      "\\bpd-?1\\b"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "melanoma"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "interventions",
+     "any": [
+      "atezolizumab",
+      "durvalumab",
+      "avelumab",
+      "\\bpd-?l1\\b"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "melanoma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v10",
+   "split": "test",
+   "category": "target_class",
+   "query": "EGFR tyrosine kinase inhibitor lung cancer",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "erlotinib",
+      "gefitinib",
+      "afatinib",
+      "osimertinib",
+      "dacomitinib",
+      "icotinib",
+      "lazertinib",
+      "aumolertinib",
+      "almonertinib",
+      "furmonertinib",
+      "alflutinib",
+      "befotertinib",
+      "sunvozertinib",
+      "mobocertinib",
+      "poziotinib",
+      "zipalertinib",
+      "rezivertinib",
+      "tarceva",
+      "iressa",
+      "tagrisso",
+      "gilotrif"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "lung"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "interventions",
+     "any": [
+      "amivantamab",
+      "cetuximab",
+      "panitumumab",
+      "necitumumab",
+      "nimotuzumab"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "lung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v11",
+   "split": "test",
+   "category": "target_class",
+   "query": "PARP inhibitor",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "olaparib",
+      "niraparib",
+      "rucaparib",
+      "talazoparib",
+      "veliparib",
+      "pamiparib",
+      "fluzoparib",
+      "senaparib",
+      "saruparib",
+      "\\bazd-?5305\\b",
+      "lynparza",
+      "zejula",
+      "rubraca",
+      "talzenna"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "\\bparp\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v12",
+   "split": "test",
+   "category": "target_class",
+   "query": "GLP-1 receptor agonist for obesity",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "semaglutide",
+      "liraglutide",
+      "dulaglutide",
+      "exenatide",
+      "lixisenatide",
+      "tirzepatide",
+      "retatrutide",
+      "survodutide",
+      "orforglipron",
+      "danuglipron",
+      "ecnoglutide",
+      "mazdutide",
+      "efpeglenatide",
+      "albiglutide",
+      "beinaglutide",
+      "pemvidutide",
+      "cotadutide",
+      "\\bglp-?1\\b",
+      "ozempic",
+      "wegovy",
+      "rybelsus",
+      "victoza",
+      "saxenda",
+      "trulicity",
+      "mounjaro",
+      "zepbound"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "obes",
+      "overweight",
+      "weight"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "interventions",
+     "any": [
+      "semaglutide",
+      "liraglutide",
+      "dulaglutide",
+      "exenatide",
+      "lixisenatide",
+      "tirzepatide",
+      "retatrutide",
+      "survodutide",
+      "orforglipron",
+      "danuglipron",
+      "ecnoglutide",
+      "mazdutide",
+      "efpeglenatide",
+      "albiglutide",
+      "beinaglutide",
+      "pemvidutide",
+      "cotadutide",
+      "\\bglp-?1\\b",
+      "ozempic",
+      "wegovy",
+      "rybelsus",
+      "victoza",
+      "saxenda",
+      "trulicity",
+      "mounjaro",
+      "zepbound"
+     ]
+    },
+    {
+     "field": "text",
+     "any": [
+      "weight",
+      "obes",
+      "\\bbmi\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v13",
+   "split": "dev",
+   "category": "target_class",
+   "query": "HER2-targeted therapy",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "trastuzumab",
+      "pertuzumab",
+      "\\bt-?dm-?1\\b",
+      "\\bt-?dxd\\b",
+      "lapatinib",
+      "neratinib",
+      "tucatinib",
+      "pyrotinib",
+      "margetuximab",
+      "zanidatamab",
+      "disitamab",
+      "zenocutuzumab",
+      "herceptin",
+      "perjeta",
+      "kadcyla",
+      "enhertu",
+      "\\bds-?8201"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "\\bher-?2\\b",
+      "erbb2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v14",
+   "split": "test",
+   "category": "target_class",
+   "query": "anti-amyloid monoclonal antibody",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "aducanumab",
+      "lecanemab",
+      "donanemab",
+      "gantenerumab",
+      "solanezumab",
+      "crenezumab",
+      "bapineuzumab",
+      "remternetug",
+      "trontinemab",
+      "leqembi",
+      "kisunla",
+      "aduhelm",
+      "\\bban-?2401\\b",
+      "\\bly-?3002813\\b"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "amyloid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v15",
+   "split": "test",
+   "category": "target_class",
+   "query": "CD38 antibody myeloma",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "daratumumab",
+      "isatuximab",
+      "felzartamab",
+      "mezagitamab",
+      "darzalex",
+      "sarclisa"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "myeloma"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "interventions",
+     "any": [
+      "daratumumab",
+      "isatuximab",
+      "felzartamab",
+      "mezagitamab",
+      "darzalex",
+      "sarclisa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v16",
+   "split": "test",
+   "category": "target_class",
+   "query": "IL-6 inhibitor rheumatoid arthritis",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "tocilizumab",
+      "sarilumab",
+      "olokizumab",
+      "levilimab",
+      "siltuximab",
+      "sirukumab",
+      "clazakizumab",
+      "satralizumab",
+      "ziltivekimab",
+      "actemra",
+      "roactemra",
+      "kevzara"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "rheumatoid"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "\\bil-?6\\b",
+      "interleukin[- ]6"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "rheumatoid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v17",
+   "split": "dev",
+   "category": "target_class",
+   "query": "JAK inhibitor rheumatoid arthritis",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "tofacitinib",
+      "baricitinib",
+      "upadacitinib",
+      "filgotinib",
+      "peficitinib",
+      "ivarmacitinib",
+      "jaktinib",
+      "decernotinib",
+      "xeljanz",
+      "olumiant",
+      "rinvoq",
+      "jyseleca"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "rheumatoid"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "interventions",
+     "any": [
+      "tofacitinib",
+      "baricitinib",
+      "upadacitinib",
+      "filgotinib",
+      "peficitinib",
+      "ivarmacitinib",
+      "jaktinib",
+      "decernotinib",
+      "xeljanz",
+      "olumiant",
+      "rinvoq",
+      "jyseleca"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v18",
+   "split": "test",
+   "category": "target_class",
+   "query": "SGLT2 inhibitor heart failure",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "empagliflozin",
+      "dapagliflozin",
+      "canagliflozin",
+      "sotagliflozin",
+      "ertugliflozin",
+      "henagliflozin",
+      "jardiance",
+      "farxiga",
+      "forxiga",
+      "invokana"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "heart failure",
+      "cardiac failure"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "interventions",
+     "any": [
+      "empagliflozin",
+      "dapagliflozin",
+      "canagliflozin",
+      "sotagliflozin",
+      "ertugliflozin",
+      "henagliflozin",
+      "jardiance",
+      "farxiga",
+      "forxiga",
+      "invokana"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v19",
+   "split": "test",
+   "category": "target_class",
+   "query": "TNF inhibitor",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "adalimumab",
+      "etanercept",
+      "infliximab",
+      "certolizumab",
+      "golimumab",
+      "ozoralizumab",
+      "humira",
+      "enbrel",
+      "remicade",
+      "cimzia",
+      "simponi",
+      "\\bct-?p13\\b",
+      "\\bsb-?4\\b",
+      "\\bsb-?5\\b",
+      "\\babp-?501\\b",
+      "\\bgp2015\\b",
+      "\\bhd203\\b"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "\\btnf",
+      "tumou?r necrosis factor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v20",
+   "split": "dev",
+   "category": "lay_term",
+   "query": "fatty liver",
+   "grade2": [
+    {
+     "field": "conditions",
+     "any": [
+      "fatty liver",
+      "\\bnafld\\b",
+      "\\bnash\\b",
+      "\\bmasld\\b",
+      "\\bmash\\b",
+      "steatohepatitis",
+      "steatotic liver",
+      "hepatic steatosis",
+      "liver steatosis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v21",
+   "split": "test",
+   "category": "lay_term",
+   "query": "skin cancer",
+   "grade2": [
+    {
+     "field": "conditions",
+     "any": [
+      "melanoma",
+      "basal cell",
+      "cutaneous squamous",
+      "squamous cell carcinoma of (the )?skin",
+      "skin (cancer|neoplasm|carcinoma)",
+      "merkel"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "\\bskin\\b",
+      "cutaneous"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v22",
+   "split": "test",
+   "category": "lay_term",
+   "query": "memory loss in older adults",
+   "grade2": [
+    {
+     "field": "conditions",
+     "any": [
+      "alzheimer",
+      "dementia",
+      "mild cognitive impairment",
+      "cognitive (decline|impairment|dysfunction)",
+      "memory"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "memory",
+      "cogniti"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v23",
+   "split": "test",
+   "category": "lay_term",
+   "query": "plasma cell cancer",
+   "grade2": [
+    {
+     "field": "conditions",
+     "any": [
+      "myeloma",
+      "plasma cell (neoplasm|leuka?emia|dyscrasia)",
+      "plasmacytoma"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "conditions",
+     "any": [
+      "amyloidosis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v24",
+   "split": "dev",
+   "category": "lay_term",
+   "query": "high blood sugar",
+   "grade2": [
+    {
+     "field": "conditions",
+     "any": [
+      "diabet",
+      "hyperglyc",
+      "prediabet",
+      "impaired glucose",
+      "glucose intolerance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v25",
+   "split": "test",
+   "category": "lay_term",
+   "query": "joint inflammation autoimmune",
+   "grade2": [
+    {
+     "field": "conditions",
+     "any": [
+      "rheumatoid arthritis",
+      "psoriatic arthritis",
+      "ankylosing spondylitis",
+      "juvenile idiopathic arthritis",
+      "spondyloarthritis",
+      "arthritis, rheumatoid"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "conditions",
+     "any": [
+      "arthritis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v26",
+   "split": "test",
+   "category": "non_drug_control",
+   "query": "exercise training in heart failure",
+   "grade2": [
+    {
+     "field": "text",
+     "any": [
+      "exercis",
+      "training",
+      "rehabilitat"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "heart failure",
+      "cardiac failure"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v27",
+   "split": "dev",
+   "category": "non_drug_control",
+   "query": "diet and lifestyle intervention for fatty liver",
+   "grade2": [
+    {
+     "field": "text",
+     "any": [
+      "\\bdiet",
+      "lifestyle",
+      "nutrition",
+      "weight loss program",
+      "calori"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "fatty liver",
+      "\\bnafld\\b",
+      "\\bnash\\b",
+      "\\bmasld\\b",
+      "\\bmash\\b",
+      "steatohepatitis",
+      "steatotic liver",
+      "hepatic steatosis",
+      "liver steatosis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v28",
+   "split": "test",
+   "category": "non_drug_control",
+   "query": "caregiver support dementia",
+   "grade2": [
+    {
+     "field": "text",
+     "any": [
+      "caregiv",
+      "carer",
+      "care partner"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "dementia",
+      "alzheimer"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "caregiv",
+      "carer",
+      "care partner"
+     ]
+    },
+    {
+     "field": "text",
+     "any": [
+      "dementia",
+      "alzheimer",
+      "cogniti"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v29",
+   "split": "test",
+   "category": "non_drug_control",
+   "query": "quality of life after breast cancer surgery",
+   "grade2": [
+    {
+     "field": "text",
+     "any": [
+      "quality of life"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "breast"
+     ]
+    },
+    {
+     "field": "text",
+     "any": [
+      "surg",
+      "mastectom",
+      "lumpectom",
+      "operat"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "text",
+     "any": [
+      "quality of life"
+     ]
+    },
+    {
+     "field": "conditions",
+     "any": [
+      "breast"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v30",
+   "split": "test",
+   "category": "multi_entity",
+   "query": "pembrolizumab versus chemotherapy as first-line treatment",
+   "grade2": [
+    {
+     "field": "interventions",
+     "any": [
+      "pembrolizumab",
+      "keytruda",
+      "\\bmk-?3475\\b"
+     ]
+    },
+    {
+     "field": "text",
+     "any": [
+      "first[- ]line",
+      "\\b1l\\b",
+      "previously untreated",
+      "treatment[- ]na[i\u00ef]ve",
+      "untreated"
+     ]
+    },
+    {
+     "field": "interventions",
+     "any": [
+      "chemotherap",
+      "platinum",
+      "carboplatin",
+      "cisplatin",
+      "oxaliplatin",
+      "paclitaxel",
+      "nab-paclitaxel",
+      "docetaxel",
+      "pemetrexed",
+      "gemcitabine",
+      "etoposide",
+      "fluorouracil",
+      "\\b5-?fu\\b",
+      "capecitabine",
+      "cyclophosphamide",
+      "doxorubicin",
+      "epirubicin"
+     ]
+    }
+   ],
+   "grade1": [
+    {
+     "field": "interventions",
+     "any": [
+      "pembrolizumab",
+      "keytruda",
+      "\\bmk-?3475\\b"
+     ]
+    },
+    {
+     "field": "interventions",
+     "any": [
+      "chemotherap",
+      "platinum",
+      "carboplatin",
+      "cisplatin",
+      "oxaliplatin",
+      "paclitaxel",
+      "nab-paclitaxel",
+      "docetaxel",
+      "pemetrexed",
+      "gemcitabine",
+      "etoposide",
+      "fluorouracil",
+      "\\b5-?fu\\b",
+      "capecitabine",
+      "cyclophosphamide",
+      "doxorubicin",
+      "epirubicin"
+     ]
+    }
+   ]
+  }
+ ]
+}
