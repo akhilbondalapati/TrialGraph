@@ -1,0 +1,131 @@
+{
+  "checks": {
+    "trials": {
+      "count": 4653,
+      "pct": 100.0
+    },
+    "missing_brief_summary": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "missing_conditions": {
+      "count": 1,
+      "pct": 0.02
+    },
+    "interventional_missing_phase": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "missing_start_date": {
+      "count": 28,
+      "pct": 0.6
+    },
+    "completion_before_start": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "missing_enrollment": {
+      "count": 51,
+      "pct": 1.1
+    },
+    "zero_enrollment_actual": {
+      "count": 138,
+      "pct": 2.97
+    },
+    "no_locations": {
+      "count": 370,
+      "pct": 7.95
+    },
+    "locations": {
+      "count": 80787,
+      "pct": 100.0
+    },
+    "locations_without_geo": {
+      "count": 2202,
+      "pct": 2.73
+    },
+    "no_condition_mesh": {
+      "count": 431,
+      "pct": 9.26
+    },
+    "empty_search_vector": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "possible_duplicate_titles": {
+      "count": 1,
+      "pct": 0.02
+    },
+    "raw_records_missing": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hash_mismatch_raw_vs_trial": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "distributions": {
+    "overall_status": {
+      "COMPLETED": 2139,
+      "RECRUITING": 727,
+      "UNKNOWN": 613,
+      "TERMINATED": 420,
+      "ACTIVE_NOT_RECRUITING": 325,
+      "NOT_YET_RECRUITING": 232,
+      "WITHDRAWN": 139,
+      "ENROLLING_BY_INVITATION": 29,
+      "SUSPENDED": 14,
+      "NO_LONGER_AVAILABLE": 10,
+      "TEMPORARILY_NOT_AVAILABLE": 2,
+      "APPROVED_FOR_MARKETING": 2,
+      "AVAILABLE": 1
+    },
+    "study_type": {
+      "INTERVENTIONAL": 3679,
+      "OBSERVATIONAL": 959,
+      "EXPANDED_ACCESS": 15
+    },
+    "phase": {
+      "PHASE2": 1069,
+      "(none)": 974,
+      "NA": 915,
+      "PHASE1": 597,
+      "PHASE3": 496,
+      "PHASE1/PHASE2": 294,
+      "PHASE4": 191,
+      "PHASE2/PHASE3": 59,
+      "EARLY_PHASE1": 58
+    }
+  },
+  "last_runs": [
+    {
+      "id": 2,
+      "source": "ctgov",
+      "mode": "dev",
+      "status": "succeeded",
+      "started_at": "2026-12-25 03:21:06.275026-08:00",
+      "finished_at": "2026-12-25 03:22:29.793078-08:00",
+      "watermark": "2026-12-22",
+      "received": "5100",
+      "inserted": "0",
+      "updated": "0",
+      "unchanged": "5100",
+      "rejected": "0"
+    },
+    {
+      "id": 1,
+      "source": "ctgov",
+      "mode": "dev",
+      "status": "succeeded",
+      "started_at": "2026-12-25 03:18:06.354677-08:00",
+      "finished_at": "2026-12-25 03:20:56.289671-08:00",
+      "watermark": "2026-12-22",
+      "received": "5100",
+      "inserted": "4653",
+      "updated": "0",
+      "unchanged": "447",
+      "rejected": "0"
+    }
+  ]
+}
