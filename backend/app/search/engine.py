@@ -78,7 +78,7 @@ def merge_filters(
 
 def facets_for(session: Session, ids: list[str]) -> Facets:
     if not ids:
-        return Facets(phase={}, status={}, study_type={}, country={})
+        return Facets(pool_size=0, phase={}, status={}, study_type={}, country={})
 
     def agg(expr_sql: str) -> dict[str, int]:
         rows = session.execute(
@@ -92,6 +92,7 @@ def facets_for(session: Session, ids: list[str]) -> Facets:
         return {str(k): int(c) for k, c in rows}
 
     return Facets(
+        pool_size=len(ids),
         phase=agg(
             "unnest(CASE WHEN cardinality(phases)=0 THEN ARRAY['NA']::varchar[] ELSE phases END)"
         ),

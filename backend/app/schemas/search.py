@@ -63,6 +63,10 @@ class SearchResult(BaseModel):
 
 
 class Facets(BaseModel):
+    pool_size: int = Field(
+        description="facet counts cover this many ranked candidates (the top of the ranking), "
+        "not necessarily every match"
+    )
     phase: dict[str, int]
     status: dict[str, int]
     study_type: dict[str, int]

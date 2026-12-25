@@ -249,3 +249,18 @@ def quality_report_cmd(
 
 if __name__ == "__main__":
     app()
+
+
+TS_TYPES_PATH = Path(__file__).resolve().parents[2] / "frontend" / "src" / "api" / "schema.ts"
+
+
+@app.command("api-types")
+def api_types_cmd(
+    out: Annotated[Path, typer.Option(help="TypeScript file to write")] = TS_TYPES_PATH,
+) -> None:
+    """Write the API response schemas as TypeScript interfaces for the frontend."""
+    from app.api.typescript import render_typescript
+    from app.main import app as fastapi_app
+
+    out.write_text(render_typescript(fastapi_app.openapi()))
+    typer.echo(str(out))
