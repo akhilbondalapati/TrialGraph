@@ -23,7 +23,7 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | 7 | Knowledge graph + API | ✅ done (graph-enhanced retrieval measured on a new held-out set) |
 | 8 | Frontend | ✅ done |
 | 9 | Scaling and optimization | ✅ done |
-| 10 | Production readiness (docs/ROADMAP.md) | ⏳ next |
+| 10 | Production readiness (docs/ROADMAP.md) | 🟡 in progress: e2e tests, accessibility, security review done; deployment docs, diagrams, final analysis remain |
 
 ### M1 — Foundation (verified 2026-12-25)
 - `uv run pytest` → 4 passed (includes `/ready` against a migrated Postgres).
@@ -248,6 +248,55 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
   provisional digit synonyms; the pipeline fixture now covers validated, single-trial and
   never-confirmed synonyms); ruff, ruff format and mypy → clean.
 
+### M10 — Production readiness, part 1 (verified 2026-12-26; branch `feat/production-readiness`)
+- **End-to-end tests** (Playwright, `frontend/e2e/`, `npm run test:e2e`):
+  - They run against the real stack: the production build via `vite preview`, then FastAPI,
+    then the local full-corpus database.
+  - `playwright.config.ts` starts the API and the preview server unless they are already
+    running. `E2E_BASE_URL` points the tests at another deployment.
+  - The Vite dev server is not used, because it reloads the page when it first optimizes a
+    lazily loaded dependency, which made tests flaky.
+  - The suite has 26 tests:
+    - 12 functional tests: search, filters and URL state, trial detail, graph explorer,
+      analytics, 404;
+    - 8 axe-core scans;
+    - 4 keyboard tests;
+    - 2 CSP and header tests.
+  - All 26 passed on four consecutive full runs (about 25 s each).
+  - They need an ingested, enriched database, so CI does not run them. CI does lint and
+    type-check them.
+- **Accessibility:**
+  - axe-core checks WCAG 2.1 A/AA on 8 pages and states. It found 2 problems, both fixed:
+    - unselected segmented-control options had 4.48:1 contrast;
+    - the trial's site list scrolled but could not be reached by keyboard.
+  - Beyond what axe checks:
+    - a skip link;
+    - focus moves to the content on page change;
+    - a title per page;
+    - segmented controls follow the ARIA radio-group pattern (arrow keys, one tab stop).
+  - The graph explorer is tested without a mouse: picker, node list, Expand.
+  - This is automated checking plus keyboard tests. No screen-reader session or manual
+    audit by a person was done.
+- **Security review** (docs/SECURITY.md):
+  - Probes with hostile input found 5 API issues, all fixed with tests (20 in
+    `tests/test_security.py`):
+    - a NUL byte gave a 500;
+    - unhandled errors returned plain text;
+    - `X-Request-ID` was reflected unvalidated;
+    - no security headers were set;
+    - free-text filters had no length cap.
+  - nginx now serves a strict same-origin CSP (Cytoscape's one inline stylesheet is allowed
+    by hash) and security headers, and rate-limits the API (10 r/s, burst 40, JSON 429).
+    This was checked in Docker with the deployment's nginx image.
+  - Links from data render only for http(s) URLs.
+  - Queries no longer retry 4xx errors.
+  - `pip-audit` (163 locked packages) and `npm audit` reported no known vulnerabilities.
+    No secrets were found in the git history.
+- **Checks:**
+  - backend: `uv run pytest` → 184 passed; ruff, ruff format, mypy and `alembic check` →
+    clean;
+  - frontend: lint and typecheck → clean; vitest → 27 passed; build → ok; e2e → 26 passed.
+
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
 |---|---|---|
@@ -368,10 +417,15 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   - Corpus selection: trials that started before 2008 come only from the dev profile, so
     the start-year chart jumps at 2008. That reflects the selection, not the registry.
 - **Frontend gaps:**
-  - No Playwright end-to-end tests yet (M10); page tests mock the API.
-  - The accessibility pass (M10) has not been done. The graph canvas has text
-    alternatives, but the explorer is not fully usable by keyboard alone (no
-    keyboard-driven expansion).
+  - The e2e tests need a populated database, so CI runs only the mocked page tests.
+  - Accessibility is covered by automated checks (axe) and keyboard tests only; no
+    screen-reader testing has been done. Double-click expansion on the canvas has a
+    keyboard equivalent (node list, then Expand), but the canvas itself is not focusable.
+- **Deployment gaps** (docs/SECURITY.md):
+  - There is no TLS in the shipped nginx config.
+  - Rate limiting lives in nginx only; the development compose file publishes the API
+    port without it.
+  - CI does not run the dependency audits.
   - Light mode only.
   - "Most studied genes" counts trials via drug mechanisms, so drugs acting on gene
     families (taxanes on tubulins) fill much of the top 15. This is accurate, but less
@@ -380,8 +434,9 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   before any redistribution of data (docs/DATA_SOURCES.md).
 
 ## Next actions
-- M10 (docs/ROADMAP.md): Playwright end-to-end tests, accessibility pass, security review,
-  deployment docs, architecture diagrams, final analysis.
+- M10, remaining (docs/ROADMAP.md): deployment docs, architecture diagrams, final
+  analysis. The e2e, accessibility and security work is on `feat/production-readiness`,
+  not yet merged into main.
 - Gene-mention recall: decide whether CD-marker tokens (CD8, CD138) may skip mechanism
   validation, and whether short approved symbols need corroboration. Either change needs
   a fresh audit seed, because audit 4 suggested both.
