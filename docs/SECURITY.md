@@ -38,6 +38,11 @@ Tests: `backend/tests/test_security.py` (20 tests), `frontend/e2e/security.spec.
 
 ## Not covered, and what a public deployment still needs
 
+- **An API on another origin.** The web app's CSP allows requests only to its own origin, which
+  is how the shipped nginx serves it (`/api` proxied). A build with `VITE_API_BASE_URL` on another
+  origin must add that origin to `connect-src` in `frontend/nginx-security-headers.conf`;
+  `npm run build` prints a warning when it is set, and `vite preview` adds it automatically.
+
 - **TLS and HSTS.** The nginx config listens on plain HTTP. A public deployment needs TLS in
   front of it (a reverse proxy or the host's load balancer) and then
   `Strict-Transport-Security`.
