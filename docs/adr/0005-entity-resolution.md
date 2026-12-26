@@ -40,6 +40,14 @@ worse than a missing one, because the graph will propagate it.
    - A token with a digit is accepted: `symbol_exact` (0.6) if it is the approved symbol,
      `symbol_synonym` (0.5) if it is a synonym with at least two letters (HER2, PD-L1, IL-6;
      not A14 or Q10).
+   - *Amended 2026-12-26 (enrichment run 14, audit 4):* at full scale, synonyms with a digit
+     collided with product codes and trial acronyms (CT120, CISS2; audit 3, 21/25).
+     - A hyphenated spelling of the approved symbol (IL-2) counts as the approved symbol.
+     - Any other synonym is provisional. It becomes `symbol_synonym` only when a linked drug's
+       ChEMBL mechanism confirms the same synonym → target mapping (hyphens ignored) in at
+       least 2 trials; otherwise it is dropped.
+     - Audit 4 measured kept synonyms at 47/50. About 1,050 correct links are lost (CD8,
+       PD-L2, NKG2D), which is accepted for now and recorded in DEVELOPMENT.md.
    - Any mention is upgraded to `symbol_corroborated` (0.75) if the same trial links a drug
      whose ChEMBL mechanism targets that gene, or if the token is the approved symbol and the
      gene has a stored association with one of the trial's conditions.

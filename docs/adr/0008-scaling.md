@@ -44,7 +44,8 @@ docs/BENCHMARKS.md (sections 1c, 2, 2b, 4 and 5).
    heavy query traffic.
 
 5. **Regenerate `ENGLISH_COLLISIONS` from the entity set** with
-   `scripts/english_collisions.py` after each `enrich entities` (97 → 271 words).
+   `scripts/english_collisions.py` after each `enrich entities` (97 → 271 words; 240 after
+   enrichment run 14).
 
 6. **Not built in M9: two-stage lexical ranking.** The remaining lexical cost is
    `ts_rank` on every candidate (about 90 ms for 40k candidates). The latency target is
@@ -64,5 +65,6 @@ docs/BENCHMARKS.md (sections 1c, 2, 2b, 4 and 5).
 - New measured weaknesses, recorded rather than tuned on used test queries:
   - the "AD" product-code collision (section 1c);
   - gene-synonym links that look like codes, with `symbol_synonym` at 21/25
-    (docs/ENTITY_LINK_AUDIT.md, audit 3);
+    (docs/ENTITY_LINK_AUDIT.md, audit 3). This was addressed after M9 by mechanism
+    validation (ADR 0005, audit 4: 47/50, with a recall cost);
   - graph path search, whose p95 is ≈ 300 ms because of hub expansion.
