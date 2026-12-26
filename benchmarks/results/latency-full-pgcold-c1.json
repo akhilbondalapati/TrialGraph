@@ -1,0 +1,1050 @@
+{
+  "meta": {
+    "date": "2026-12-26T03:42:37+00:00",
+    "machine": "arm64",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "cpu": "Apple M3 Pro",
+    "queries": 35,
+    "repeats": 3,
+    "concurrency": 1,
+    "page_size": 20,
+    "db_restarted_before_run": true,
+    "corpus": {
+      "generated_at": "2026-12-26T03:42:36.409850Z",
+      "counts": {
+        "trials": 188028,
+        "organizations": 37438,
+        "locations": 2077522,
+        "trial_references": 281074,
+        "distinct_condition_mesh_terms": 4636,
+        "publications": 218513,
+        "entities": 14686,
+        "diseases": 4842,
+        "drugs": 7431,
+        "targets": 2413,
+        "trial_entity_links": 506642,
+        "entity_relations": 188258,
+        "publication_entity_links": 331471,
+        "trial_embeddings": 405376,
+        "graph_edges": 1417389
+      },
+      "coverage": {
+        "trials": 188028,
+        "with_condition_entity": 152208,
+        "with_intervention_entity": 132035,
+        "with_any_entity": 176490,
+        "with_pubmed_reference": 66254,
+        "with_stored_publication": 66252,
+        "with_results": 44703
+      },
+      "phase_distribution": [
+        {
+          "key": "PHASE2",
+          "count": 48196,
+          "ref": null
+        },
+        {
+          "key": "PHASE1",
+          "count": 39343,
+          "ref": null
+        },
+        {
+          "key": "PHASE3",
+          "count": 28274,
+          "ref": null
+        },
+        {
+          "key": "PHASE4",
+          "count": 25929,
+          "ref": null
+        },
+        {
+          "key": "NA",
+          "count": 22056,
+          "ref": null
+        },
+        {
+          "key": "PHASE1/PHASE2",
+          "count": 13099,
+          "ref": null
+        },
+        {
+          "key": "PHASE2/PHASE3",
+          "count": 5192,
+          "ref": null
+        },
+        {
+          "key": "EARLY_PHASE1",
+          "count": 4959,
+          "ref": null
+        },
+        {
+          "key": "NONE",
+          "count": 980,
+          "ref": null
+        }
+      ],
+      "status_distribution": [
+        {
+          "key": "COMPLETED",
+          "count": 96910,
+          "ref": null
+        },
+        {
+          "key": "UNKNOWN",
+          "count": 26425,
+          "ref": null
+        },
+        {
+          "key": "RECRUITING",
+          "count": 21393,
+          "ref": null
+        },
+        {
+          "key": "TERMINATED",
+          "count": 16564,
+          "ref": null
+        },
+        {
+          "key": "NOT_YET_RECRUITING",
+          "count": 9069,
+          "ref": null
+        },
+        {
+          "key": "ACTIVE_NOT_RECRUITING",
+          "count": 8889,
+          "ref": null
+        },
+        {
+          "key": "WITHDRAWN",
+          "count": 7267,
+          "ref": null
+        },
+        {
+          "key": "ENROLLING_BY_INVITATION",
+          "count": 861,
+          "ref": null
+        },
+        {
+          "key": "SUSPENDED",
+          "count": 635,
+          "ref": null
+        },
+        {
+          "key": "NO_LONGER_AVAILABLE",
+          "count": 10,
+          "ref": null
+        },
+        {
+          "key": "TEMPORARILY_NOT_AVAILABLE",
+          "count": 2,
+          "ref": null
+        },
+        {
+          "key": "APPROVED_FOR_MARKETING",
+          "count": 2,
+          "ref": null
+        },
+        {
+          "key": "AVAILABLE",
+          "count": 1,
+          "ref": null
+        }
+      ],
+      "study_type_distribution": [
+        {
+          "key": "INTERVENTIONAL",
+          "count": 187054,
+          "ref": null
+        },
+        {
+          "key": "OBSERVATIONAL",
+          "count": 959,
+          "ref": null
+        },
+        {
+          "key": "EXPANDED_ACCESS",
+          "count": 15,
+          "ref": null
+        }
+      ],
+      "start_year_distribution": [
+        {
+          "key": "1981",
+          "count": 1,
+          "ref": null
+        },
+        {
+          "key": "1984",
+          "count": 1,
+          "ref": null
+        },
+        {
+          "key": "1985",
+          "count": 1,
+          "ref": null
+        },
+        {
+          "key": "1989",
+          "count": 1,
+          "ref": null
+        },
+        {
+          "key": "1991",
+          "count": 1,
+          "ref": null
+        },
+        {
+          "key": "1992",
+          "count": 1,
+          "ref": null
+        },
+        {
+          "key": "1993",
+          "count": 2,
+          "ref": null
+        },
+        {
+          "key": "1994",
+          "count": 3,
+          "ref": null
+        },
+        {
+          "key": "1995",
+          "count": 2,
+          "ref": null
+        },
+        {
+          "key": "1996",
+          "count": 5,
+          "ref": null
+        },
+        {
+          "key": "1997",
+          "count": 11,
+          "ref": null
+        },
+        {
+          "key": "1998",
+          "count": 11,
+          "ref": null
+        },
+        {
+          "key": "1999",
+          "count": 14,
+          "ref": null
+        },
+        {
+          "key": "2000",
+          "count": 17,
+          "ref": null
+        },
+        {
+          "key": "2001",
+          "count": 22,
+          "ref": null
+        },
+        {
+          "key": "2002",
+          "count": 34,
+          "ref": null
+        },
+        {
+          "key": "2003",
+          "count": 44,
+          "ref": null
+        },
+        {
+          "key": "2004",
+          "count": 66,
+          "ref": null
+        },
+        {
+          "key": "2005",
+          "count": 60,
+          "ref": null
+        },
+        {
+          "key": "2006",
+          "count": 85,
+          "ref": null
+        },
+        {
+          "key": "2007",
+          "count": 113,
+          "ref": null
+        },
+        {
+          "key": "2008",
+          "count": 7778,
+          "ref": null
+        },
+        {
+          "key": "2009",
+          "count": 8060,
+          "ref": null
+        },
+        {
+          "key": "2010",
+          "count": 7979,
+          "ref": null
+        },
+        {
+          "key": "2011",
+          "count": 8058,
+          "ref": null
+        },
+        {
+          "key": "2012",
+          "count": 8239,
+          "ref": null
+        },
+        {
+          "key": "2013",
+          "count": 8211,
+          "ref": null
+        },
+        {
+          "key": "2014",
+          "count": 8980,
+          "ref": null
+        },
+        {
+          "key": "2015",
+          "count": 9375,
+          "ref": null
+        },
+        {
+          "key": "2016",
+          "count": 9492,
+          "ref": null
+        },
+        {
+          "key": "2017",
+          "count": 9500,
+          "ref": null
+        },
+        {
+          "key": "2018",
+          "count": 9755,
+          "ref": null
+        },
+        {
+          "key": "2019",
+          "count": 10015,
+          "ref": null
+        },
+        {
+          "key": "2020",
+          "count": 10770,
+          "ref": null
+        },
+        {
+          "key": "2021",
+          "count": 11842,
+          "ref": null
+        },
+        {
+          "key": "2022",
+          "count": 10969,
+          "ref": null
+        },
+        {
+          "key": "2023",
+          "count": 10992,
+          "ref": null
+        },
+        {
+          "key": "2024",
+          "count": 11365,
+          "ref": null
+        },
+        {
+          "key": "2025",
+          "count": 11799,
+          "ref": null
+        },
+        {
+          "key": "2026",
+          "count": 12908,
+          "ref": null
+        },
+        {
+          "key": "2027",
+          "count": 1362,
+          "ref": null
+        },
+        {
+          "key": "2028",
+          "count": 39,
+          "ref": null
+        },
+        {
+          "key": "2029",
+          "count": 4,
+          "ref": null
+        },
+        {
+          "key": "2030",
+          "count": 6,
+          "ref": null
+        },
+        {
+          "key": "2031",
+          "count": 1,
+          "ref": null
+        },
+        {
+          "key": "2032",
+          "count": 2,
+          "ref": null
+        },
+        {
+          "key": "2040",
+          "count": 1,
+          "ref": null
+        },
+        {
+          "key": "2050",
+          "count": 2,
+          "ref": null
+        },
+        {
+          "key": "2099",
+          "count": 1,
+          "ref": null
+        }
+      ],
+      "enrollment_distribution": [
+        {
+          "key": "<50",
+          "count": 85945,
+          "ref": null
+        },
+        {
+          "key": "50-99",
+          "count": 38278,
+          "ref": null
+        },
+        {
+          "key": "100-249",
+          "count": 35991,
+          "ref": null
+        },
+        {
+          "key": "250-499",
+          "count": 14773,
+          "ref": null
+        },
+        {
+          "key": "500-999",
+          "count": 7595,
+          "ref": null
+        },
+        {
+          "key": "1000+",
+          "count": 5292,
+          "ref": null
+        },
+        {
+          "key": "unknown",
+          "count": 154,
+          "ref": null
+        }
+      ],
+      "top_conditions": [
+        {
+          "key": "Breast Neoplasms",
+          "count": 4860,
+          "ref": null
+        },
+        {
+          "key": "Carcinoma, Non-Small-Cell Lung",
+          "count": 4336,
+          "ref": null
+        },
+        {
+          "key": "Diabetes Mellitus, Type 2",
+          "count": 3861,
+          "ref": null
+        },
+        {
+          "key": "Neoplasms",
+          "count": 3590,
+          "ref": null
+        },
+        {
+          "key": "COVID-19",
+          "count": 2855,
+          "ref": null
+        },
+        {
+          "key": "Colorectal Neoplasms",
+          "count": 2564,
+          "ref": null
+        },
+        {
+          "key": "Pain, Postoperative",
+          "count": 2454,
+          "ref": null
+        },
+        {
+          "key": "Pain",
+          "count": 2438,
+          "ref": null
+        },
+        {
+          "key": "Leukemia, Myeloid, Acute",
+          "count": 2342,
+          "ref": null
+        },
+        {
+          "key": "Multiple Myeloma",
+          "count": 2249,
+          "ref": null
+        },
+        {
+          "key": "Prostatic Neoplasms",
+          "count": 2240,
+          "ref": null
+        },
+        {
+          "key": "Obesity",
+          "count": 2159,
+          "ref": null
+        },
+        {
+          "key": "Recurrence",
+          "count": 2123,
+          "ref": null
+        },
+        {
+          "key": "Neoplasm Metastasis",
+          "count": 2100,
+          "ref": null
+        },
+        {
+          "key": "Diabetes Mellitus",
+          "count": 1997,
+          "ref": null
+        }
+      ],
+      "top_countries": [
+        {
+          "key": "United States",
+          "count": 73348,
+          "ref": null
+        },
+        {
+          "key": "China",
+          "count": 29883,
+          "ref": null
+        },
+        {
+          "key": "France",
+          "count": 13612,
+          "ref": null
+        },
+        {
+          "key": "Canada",
+          "count": 13378,
+          "ref": null
+        },
+        {
+          "key": "Germany",
+          "count": 13104,
+          "ref": null
+        },
+        {
+          "key": "United Kingdom",
+          "count": 12555,
+          "ref": null
+        },
+        {
+          "key": "Spain",
+          "count": 12042,
+          "ref": null
+        },
+        {
+          "key": "South Korea",
+          "count": 10533,
+          "ref": null
+        },
+        {
+          "key": "Italy",
+          "count": 10095,
+          "ref": null
+        },
+        {
+          "key": "Australia",
+          "count": 8555,
+          "ref": null
+        },
+        {
+          "key": "Poland",
+          "count": 7568,
+          "ref": null
+        },
+        {
+          "key": "Belgium",
+          "count": 7223,
+          "ref": null
+        },
+        {
+          "key": "Japan",
+          "count": 6863,
+          "ref": null
+        },
+        {
+          "key": "Netherlands",
+          "count": 6699,
+          "ref": null
+        },
+        {
+          "key": "Egypt",
+          "count": 5340,
+          "ref": null
+        }
+      ],
+      "top_sponsors": [
+        {
+          "key": "Pfizer",
+          "count": 2082,
+          "ref": null
+        },
+        {
+          "key": "GlaxoSmithKline",
+          "count": 2011,
+          "ref": null
+        },
+        {
+          "key": "AstraZeneca",
+          "count": 1913,
+          "ref": null
+        },
+        {
+          "key": "Novartis Pharmaceuticals",
+          "count": 1879,
+          "ref": null
+        },
+        {
+          "key": "National Cancer Institute (NCI)",
+          "count": 1685,
+          "ref": null
+        },
+        {
+          "key": "Eli Lilly and Company",
+          "count": 1570,
+          "ref": null
+        },
+        {
+          "key": "M.D. Anderson Cancer Center",
+          "count": 1473,
+          "ref": null
+        },
+        {
+          "key": "Merck Sharp & Dohme LLC",
+          "count": 1401,
+          "ref": null
+        },
+        {
+          "key": "Hoffmann-La Roche",
+          "count": 1290,
+          "ref": null
+        },
+        {
+          "key": "Boehringer Ingelheim",
+          "count": 1197,
+          "ref": null
+        },
+        {
+          "key": "Sun Yat-sen University",
+          "count": 998,
+          "ref": null
+        },
+        {
+          "key": "Bristol-Myers Squibb",
+          "count": 967,
+          "ref": null
+        },
+        {
+          "key": "Cairo University",
+          "count": 950,
+          "ref": null
+        },
+        {
+          "key": "Mayo Clinic",
+          "count": 939,
+          "ref": null
+        },
+        {
+          "key": "Assiut University",
+          "count": 926,
+          "ref": null
+        }
+      ],
+      "top_drugs": [
+        {
+          "key": "SODIUM CHLORIDE",
+          "count": 5578,
+          "ref": "drug:CHEMBL1200574"
+        },
+        {
+          "key": "DEXAMETHASONE",
+          "count": 2593,
+          "ref": "drug:CHEMBL384467"
+        },
+        {
+          "key": "CYCLOPHOSPHAMIDE ANHYDROUS",
+          "count": 2589,
+          "ref": "drug:CHEMBL88"
+        },
+        {
+          "key": "PEMBROLIZUMAB",
+          "count": 2548,
+          "ref": "drug:CHEMBL3137343"
+        },
+        {
+          "key": "CISPLATIN",
+          "count": 2513,
+          "ref": "drug:CHEMBL11359"
+        },
+        {
+          "key": "PACLITAXEL",
+          "count": 2511,
+          "ref": "drug:CHEMBL428647"
+        },
+        {
+          "key": "CARBOPLATIN",
+          "count": 2439,
+          "ref": "drug:CHEMBL1351"
+        },
+        {
+          "key": "GEMCITABINE",
+          "count": 2054,
+          "ref": "drug:CHEMBL888"
+        },
+        {
+          "key": "BEVACIZUMAB",
+          "count": 2021,
+          "ref": "drug:CHEMBL1201583"
+        },
+        {
+          "key": "METFORMIN",
+          "count": 1704,
+          "ref": "drug:CHEMBL1431"
+        },
+        {
+          "key": "NIVOLUMAB",
+          "count": 1648,
+          "ref": "drug:CHEMBL2108738"
+        },
+        {
+          "key": "BUPIVACAINE",
+          "count": 1565,
+          "ref": "drug:CHEMBL1098"
+        },
+        {
+          "key": "RITUXIMAB",
+          "count": 1534,
+          "ref": "drug:CHEMBL1201576"
+        },
+        {
+          "key": "DEXMEDETOMIDINE",
+          "count": 1527,
+          "ref": "drug:CHEMBL778"
+        },
+        {
+          "key": "OXALIPLATIN",
+          "count": 1507,
+          "ref": "drug:CHEMBL414804"
+        }
+      ],
+      "top_targets": [
+        {
+          "key": "PDCD1",
+          "count": 7368,
+          "ref": "target:ENSG00000188389"
+        },
+        {
+          "key": "TUBB4A",
+          "count": 5925,
+          "ref": "target:ENSG00000104833"
+        },
+        {
+          "key": "TUBA1A",
+          "count": 5923,
+          "ref": "target:ENSG00000167552"
+        },
+        {
+          "key": "TUBA1B",
+          "count": 5923,
+          "ref": "target:ENSG00000123416"
+        },
+        {
+          "key": "TUBA1C",
+          "count": 5923,
+          "ref": "target:ENSG00000167553"
+        },
+        {
+          "key": "TUBA3C",
+          "count": 5923,
+          "ref": "target:ENSG00000198033"
+        },
+        {
+          "key": "TUBA3E",
+          "count": 5923,
+          "ref": "target:ENSG00000152086"
+        },
+        {
+          "key": "TUBA4A",
+          "count": 5923,
+          "ref": "target:ENSG00000127824"
+        },
+        {
+          "key": "TUBB",
+          "count": 5923,
+          "ref": "target:ENSG00000196230"
+        },
+        {
+          "key": "TUBB1",
+          "count": 5923,
+          "ref": "target:ENSG00000101162"
+        },
+        {
+          "key": "TUBB2A",
+          "count": 5923,
+          "ref": "target:ENSG00000137267"
+        },
+        {
+          "key": "TUBB2B",
+          "count": 5923,
+          "ref": "target:ENSG00000137285"
+        },
+        {
+          "key": "TUBB3",
+          "count": 5923,
+          "ref": "target:ENSG00000258947"
+        },
+        {
+          "key": "TUBB4B",
+          "count": 5923,
+          "ref": "target:ENSG00000188229"
+        },
+        {
+          "key": "TUBB6",
+          "count": 5923,
+          "ref": "target:ENSG00000176014"
+        }
+      ],
+      "link_methods": [
+        {
+          "key": "intervention \u00b7 name_unique",
+          "count": 225190,
+          "ref": null
+        },
+        {
+          "key": "condition \u00b7 mesh_xref",
+          "count": 151580,
+          "ref": null
+        },
+        {
+          "key": "condition \u00b7 mesh_entity",
+          "count": 61954,
+          "ref": null
+        },
+        {
+          "key": "condition \u00b7 mesh_name_unique",
+          "count": 37611,
+          "ref": null
+        },
+        {
+          "key": "mentioned_target \u00b7 symbol_corroborated",
+          "count": 10114,
+          "ref": null
+        },
+        {
+          "key": "mentioned_target \u00b7 symbol_synonym",
+          "count": 5630,
+          "ref": null
+        },
+        {
+          "key": "intervention \u00b7 name_split_unique",
+          "count": 5430,
+          "ref": null
+        },
+        {
+          "key": "condition \u00b7 name_unique",
+          "count": 4951,
+          "ref": null
+        },
+        {
+          "key": "mentioned_target \u00b7 symbol_exact",
+          "count": 4182,
+          "ref": null
+        }
+      ],
+      "graph_edges": [
+        {
+          "key": "about",
+          "count": 331471,
+          "ref": null
+        },
+        {
+          "key": "cites",
+          "count": 280828,
+          "ref": null
+        },
+        {
+          "key": "studies",
+          "count": 256096,
+          "ref": null
+        },
+        {
+          "key": "tests",
+          "count": 230620,
+          "ref": null
+        },
+        {
+          "key": "associated_with",
+          "count": 179437,
+          "ref": null
+        },
+        {
+          "key": "investigated_for*",
+          "count": 110190,
+          "ref": null
+        },
+        {
+          "key": "mentions",
+          "count": 19926,
+          "ref": null
+        },
+        {
+          "key": "targets",
+          "count": 8821,
+          "ref": null
+        }
+      ],
+      "sources": [
+        {
+          "key": "ctgov",
+          "name": "ClinicalTrials.gov",
+          "license": "U.S. National Library of Medicine; public domain registry data. See https://clinicaltrials.gov/about-site/terms-conditions",
+          "last_success": "2026-12-25T17:19:34.377913-08:00",
+          "runs": 3
+        },
+        {
+          "key": "pubmed",
+          "name": "PubMed (NCBI E-utilities)",
+          "license": "NLM citation data; abstracts may be copyrighted by publishers. See https://www.ncbi.nlm.nih.gov/home/about/policies/",
+          "last_success": "2026-12-25T17:47:31.098753-08:00",
+          "runs": 4
+        },
+        {
+          "key": "opentargets",
+          "name": "Open Targets Platform",
+          "license": "CC0 1.0 (Open Targets Platform data). See https://platform-docs.opentargets.org/licence",
+          "last_success": "2026-12-25T19:24:46.672194-08:00",
+          "runs": 6
+        },
+        {
+          "key": "mesh",
+          "name": "Medical Subject Headings (MeSH)",
+          "license": "NLM MeSH; free to use. See https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html",
+          "last_success": null,
+          "runs": 0
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "mode": "hybrid",
+      "entities": false,
+      "cold": {
+        "n": 35,
+        "p50_ms": 225.0,
+        "p95_ms": 394.7,
+        "p99_ms": 560.2,
+        "mean_ms": 225.5,
+        "max_ms": 596.9
+      },
+      "warm": {
+        "n": 70,
+        "p50_ms": 198.7,
+        "p95_ms": 335.1,
+        "p99_ms": 354.1,
+        "mean_ms": 189.9,
+        "max_ms": 354.8
+      },
+      "warm_server_side": {
+        "n": 70,
+        "p50_ms": 196.8,
+        "p95_ms": 333.1,
+        "p99_ms": 352.0,
+        "mean_ms": 187.9,
+        "max_ms": 352.7
+      },
+      "errors": 0
+    },
+    {
+      "mode": "lexical",
+      "entities": false,
+      "cold": {
+        "n": 35,
+        "p50_ms": 121.6,
+        "p95_ms": 212.0,
+        "p99_ms": 268.6,
+        "mean_ms": 106.0,
+        "max_ms": 285.1
+      },
+      "warm": {
+        "n": 70,
+        "p50_ms": 116.2,
+        "p95_ms": 217.2,
+        "p99_ms": 270.1,
+        "mean_ms": 102.0,
+        "max_ms": 305.9
+      },
+      "warm_server_side": {
+        "n": 70,
+        "p50_ms": 114.2,
+        "p95_ms": 215.0,
+        "p99_ms": 268.0,
+        "mean_ms": 100.2,
+        "max_ms": 303.7
+      },
+      "errors": 0
+    },
+    {
+      "mode": "semantic",
+      "entities": false,
+      "cold": {
+        "n": 35,
+        "p50_ms": 68.0,
+        "p95_ms": 115.3,
+        "p99_ms": 239.9,
+        "mean_ms": 77.3,
+        "max_ms": 301.5
+      },
+      "warm": {
+        "n": 70,
+        "p50_ms": 20.0,
+        "p95_ms": 30.5,
+        "p99_ms": 47.9,
+        "mean_ms": 21.1,
+        "max_ms": 52.1
+      },
+      "warm_server_side": {
+        "n": 70,
+        "p50_ms": 18.3,
+        "p95_ms": 28.7,
+        "p99_ms": 46.1,
+        "mean_ms": 19.4,
+        "max_ms": 50.3
+      },
+      "errors": 0
+    }
+  ]
+}
