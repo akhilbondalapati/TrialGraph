@@ -68,7 +68,7 @@ def _branch(direction: str, f: EdgeFilter, exempt: bool) -> str:
         t = f"ge.{far}_type = ANY(:types)"
         conds.append(f"({t} OR ge.{far} = ANY(:exempt))" if exempt else t)
     return (
-        f"SELECT fr.n AS via, ge.id, ge.{far} AS other, ge.confidence, ge.weight "
+        f"SELECT fr.n AS via, ge.id, ge.{far} AS other, ge.predicate, ge.confidence, ge.weight "
         f"FROM fr JOIN graph_edges ge ON {' AND '.join(conds)}"
     )
 
@@ -82,18 +82,24 @@ def fetch_hops(
     max_rows: int | None = None,
     exempt: Sequence[str] = (),
 ) -> list[Hop]:
-    """All qualifying edges at each frontier node, best first (confidence, then weight).
+    """All qualifying edges at each frontier node, relationship types interleaved.
 
-    ``per_node`` keeps the top-N edges per frontier node (hub control); ``max_rows`` caps the
-    total. Ties are broken by edge id, so results are deterministic.
+    Within a node, edges are ranked per predicate (confidence, then weight, then id), and
+    the node's order takes the best edge of every predicate, then the second best of every
+    predicate, and so on. ``per_node`` keeps the top N of that order (hub control), so a
+    node whose strongest edges are all one kind (KRAS: hundreds of disease associations)
+    still shows its other kinds (the drugs that target it, the trials that mention it).
+    ``max_rows`` caps the total. Results are deterministic.
     """
     if not frontier:
         return []
     sql = (
         "WITH fr(n) AS (SELECT unnest(CAST(:frontier AS text[]))), "
         f"x AS ({_branch('out', f, bool(exempt))} UNION ALL {_branch('in', f, bool(exempt))}), "
-        "r AS (SELECT x.*, row_number() OVER (PARTITION BY via ORDER BY confidence DESC, "
-        "weight DESC NULLS LAST, id) AS rn, count(*) OVER (PARTITION BY via) AS total FROM x) "
+        "p AS (SELECT x.*, row_number() OVER (PARTITION BY via, predicate "
+        "ORDER BY confidence DESC, weight DESC NULLS LAST, id) AS prn FROM x), "
+        "r AS (SELECT p.*, row_number() OVER (PARTITION BY via ORDER BY prn, confidence DESC, "
+        "weight DESC NULLS LAST, id) AS rn, count(*) OVER (PARTITION BY via) AS total FROM p) "
         "SELECT via, id, other, rn, total FROM r"
     )
     params: dict[str, Any] = {

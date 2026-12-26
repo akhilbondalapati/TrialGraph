@@ -13,13 +13,13 @@
   --color-accent-700: #1d4ed8;
   --color-accent-600: #2563eb;
   --color-accent-50: #eff4ff;
-  /* entity type palette (shared by badges and the graph) */
-  --color-ent-trial: #2563eb;
-  --color-ent-disease: #c2410c;
-  --color-ent-drug: #047857;
-  --color-ent-gene: #7c3aed;
+  /* entity type palette (shared by badges and the graph); validated, see src/lib/graph.ts */
+  --color-ent-trial: #257de0;
+  --color-ent-disease: #ec4647;
+  --color-ent-drug: #008a17;
+  --color-ent-gene: #00b894;
   --color-ent-org: #475569;
-  --color-ent-pub: #b45309;
+  --color-ent-pub: #f2a600;
 }
 
 html { color-scheme: light; }
