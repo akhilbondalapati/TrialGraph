@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import { ApiError } from '../api/client'
 import { humanize, phaseLabel, statusTone, type StatusTone } from '../lib/format'
 import { nodeTypeMeta } from '../lib/graph'
@@ -146,18 +146,30 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void
   label: string
 }) {
+  // ARIA radio group: one tab stop (the checked option); arrow keys move and select
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const i = options.findIndex((o) => o.value === value)
+    const next = (i + step + options.length) % options.length
+    onChange(options[next].value)
+    const buttons = e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')
+    buttons[next]?.focus()
+  }
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-md bg-ink-100 p-0.5">
+    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="inline-flex rounded-md bg-ink-100 p-0.5">
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           role="radio"
           aria-checked={value === o.value}
+          tabIndex={value === o.value ? 0 : -1}
           title={o.title}
           onClick={() => onChange(o.value)}
           className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${
-            value === o.value ? 'bg-white text-ink-950 shadow-sm' : 'text-ink-500 hover:text-ink-900'
+            value === o.value ? 'bg-white text-ink-950 shadow-sm' : 'text-ink-700 hover:text-ink-950'
           }`}
         >
           {o.label}

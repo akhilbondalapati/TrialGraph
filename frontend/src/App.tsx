@@ -6,6 +6,7 @@ import { Layout } from './components/Layout'
 import { Spinner } from './components/ui'
 import { SearchPage } from './pages/SearchPage'
 import { TrialPage } from './pages/TrialPage'
+import { useDocumentTitle } from './lib/useDocumentTitle'
 
 // Cytoscape and Recharts are large; load them only on the pages that use them.
 const GraphPage = lazy(() => import('./pages/GraphPage').then((m) => ({ default: m.GraphPage })))
@@ -30,6 +31,7 @@ export function AppRoutes() {
 }
 
 function NotFound() {
+  useDocumentTitle('Page not found')
   return (
     <div className="mx-auto max-w-7xl px-6 py-16">
       <h1 className="text-xl font-semibold text-ink-950">Page not found</h1>

@@ -5,12 +5,14 @@ import type { TrialDetail, TrialEntity } from '../api/schema'
 import { Card, EntityChip, ErrorState, ExternalLink, PhaseBadges, Spinner, StatusBadge } from '../components/ui'
 import { fmtConfidence, fmtDate, fmtInt, humanize } from '../lib/format'
 import { nodeTypeMeta } from '../lib/graph'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function TrialPage() {
   const { nctId = '' } = useParams()
   const id = nctId.toUpperCase()
   const trial = useTrial(id)
   const navigate = useNavigate()
+  useDocumentTitle(trial.data ? `${id}: ${trial.data.brief_title}` : id)
   return (
     <div className="mx-auto max-w-7xl px-6 py-6">
       <button
@@ -160,7 +162,8 @@ function TrialView({ t }: { t: TrialDetail }) {
           </Card>
           <Card title={`Locations (${fmtInt(t.location_count)})`}>
             {t.countries.length > 0 && <p className="mb-2 text-sm text-ink-700">{t.countries.join(', ')}</p>}
-            <ul className="max-h-64 space-y-1 overflow-auto text-xs text-ink-700">
+            {/* focusable so keyboard users can scroll a long list */}
+            <ul tabIndex={0} aria-label="Trial sites" className="max-h-64 space-y-1 overflow-auto text-xs text-ink-700">
               {t.locations.map((l, i) => (
                 <li key={i}>
                   {l.facility ?? 'Unnamed site'}

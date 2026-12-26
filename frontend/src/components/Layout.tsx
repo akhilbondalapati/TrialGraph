@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { apiGet } from '../api/client'
 
 interface Readiness {
@@ -20,8 +21,26 @@ export function Layout() {
     retry: false,
   })
   const ok = ready.data?.status === 'ok'
+  // On a page change (not a query or filter change), move focus to the new page's content so
+  // keyboard and screen-reader users start there instead of at the old focus position.
+  const { pathname } = useLocation()
+  const main = useRef<HTMLElement>(null)
+  const firstPath = useRef(pathname)
+  useEffect(() => {
+    if (pathname !== firstPath.current) {
+      firstPath.current = ''
+      main.current?.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+    }
+  }, [pathname])
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-700 focus:shadow"
+      >
+        Skip to main content
+      </a>
       <header className="border-b border-ink-100 bg-white">
         <div className="mx-auto max-w-7xl px-6 h-14 flex items-center gap-6">
           <NavLink to="/" className="flex items-center gap-2 font-semibold tracking-tight text-ink-950">
@@ -39,7 +58,7 @@ export function Layout() {
           </span>
         </div>
       </header>
-      <main className="flex-1">
+      <main id="main" ref={main} tabIndex={-1} className="flex-1 focus:outline-none">
         <Outlet />
       </main>
       <footer className="border-t border-ink-100 text-xs text-ink-500">

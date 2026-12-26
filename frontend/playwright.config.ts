@@ -32,7 +32,7 @@ export default defineConfig({
         {
           command: 'uv run uvicorn app.main:app --port 8000',
           cwd: backend,
-          env: { HF_HOME: `${backend}/../.local/hf`, HF_HUB_OFFLINE: '1', LOG_LEVEL: 'WARNING' },
+          env: { HF_HOME: `${backend}/../.local/hf`, HF_HUB_OFFLINE: '1', TRIALGRAPH_LOG_LEVEL: 'WARNING' },
           url: 'http://localhost:8000/ready',
           reuseExistingServer: true,
           timeout: 120_000,

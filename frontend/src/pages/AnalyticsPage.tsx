@@ -5,11 +5,13 @@ import { ChartCard, type Datum, HBars, INFERRED, Meter, SERIES, StatTile, VBars 
 import { ErrorState, ExternalLink, Spinner, TypeDot } from '../components/ui'
 import { fmtDateTime, fmtInt, humanize, phaseLabel } from '../lib/format'
 import { PREDICATES } from '../lib/graph'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 const toData = (b: Bucket[], label: (k: string) => string = (k) => k): Datum[] =>
   b.map((x) => ({ key: label(x.key), count: x.count, href: x.ref ? `/graph?node=${encodeURIComponent(x.ref)}` : undefined }))
 
 export function AnalyticsPage() {
+  useDocumentTitle('Corpus analytics')
   const stats = useStatistics()
   return (
     <div className="mx-auto max-w-7xl px-6 py-6">
