@@ -2,6 +2,7 @@ import type { KeyboardEvent, ReactNode } from 'react'
 import { ApiError } from '../api/client'
 import { humanize, phaseLabel, statusTone, type StatusTone } from '../lib/format'
 import { nodeTypeMeta } from '../lib/graph'
+import { isWebUrl } from '../lib/url'
 
 const TONES: Record<StatusTone, string> = {
   open: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
@@ -112,6 +113,8 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export function ExternalLink({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
+  // URLs come from source data; anything but http(s) (javascript:, data:, relative) stays text
+  if (!isWebUrl(href)) return <span className={className}>{children}</span>
   return (
     <a href={href} target="_blank" rel="noreferrer noopener" className={`text-accent-700 hover:underline ${className}`}>
       {children}
