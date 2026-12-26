@@ -125,16 +125,29 @@ def embed_cmd(
     ] = "",
     device: Annotated[str | None, typer.Option(help="cpu | mps | cuda (default: auto)")] = None,
     batch_size: Annotated[int, typer.Option()] = 64,
+    rebuild_index: Annotated[
+        bool,
+        typer.Option(help="drop the model's HNSW index first and rebuild it after (bulk loads)"),
+    ] = False,
 ) -> None:
     """Embed new/changed trial chunks for a model and ensure its HNSW index exists."""
     from app.core.db import session_scope
     from app.embeddings.encoder import get_encoder
-    from app.embeddings.pipeline import embed_trials, ensure_hnsw_index
+    from app.embeddings.pipeline import (
+        drop_hnsw_index,
+        embed_trials,
+        ensure_hnsw_index,
+        ensure_model,
+    )
 
     settings = get_settings()
     encoder = get_encoder(
         model or settings.embedding_model, device=device, cache_dir=settings.model_cache_dir
     )
+    dropped = False
+    if rebuild_index:
+        with session_scope() as s:
+            dropped = drop_hnsw_index(s, ensure_model(s, encoder.spec))
     with session_scope() as s:
         stats = embed_trials(s, encoder, batch_size=batch_size)
     with session_scope() as s:
@@ -145,6 +158,7 @@ def embed_cmd(
                 **stats.__dict__,
                 "chunks_per_second": stats.chunks_per_second,
                 "hnsw_build_s": round(build_s, 2),
+                "index_dropped_first": dropped,
             },
             indent=2,
         )

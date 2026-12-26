@@ -59,6 +59,40 @@ checked only against the sample that motivated it, so the run 9 precision of
 `name_split_unique` has not been measured independently. It covers 100 of 5,026 intervention
 links.
 
+## Audit 3: seed 0.19, run 13 (full corpus, M9)
+
+The full-corpus enrichment (188,028 trials; 506,642 links) was audited with a new seed, all
+methods. Link counts are from run 13.
+
+| role / method | links | correct | precision [95% Wilson] | errors |
+|---|---:|---:|---|---|
+| condition / mesh_xref | 151,580 | 25/25 | 1.00 [0.87, 1.00] | |
+| condition / mesh_entity | 61,954 | 25/25 | 1.00 [0.87, 1.00] | |
+| condition / mesh_name_unique | 37,611 | 25/25 | 1.00 [0.87, 1.00] | |
+| condition / name_unique | 4,951 | 25/25 | 1.00 [0.87, 1.00] | |
+| intervention / name_unique | 225,190 | 25/25 | 1.00 [0.87, 1.00] | |
+| intervention / name_split_unique | 5,430 | 25/25 | 1.00 [0.87, 1.00] | |
+| mentioned_target / symbol_corroborated | 10,114 | 24/25 | 0.96 [0.80, 0.99] | PML (primary mediastinal lymphoma) → PML gene |
+| mentioned_target / symbol_exact | 4,182 | 25/25 | 1.00 [0.87, 1.00] | |
+| mentioned_target / symbol_synonym | 5,630 | 21/25 | 0.84 [0.65, 0.94] | CPG2 (glucarpidase) → SYNE1; CISS2 (trial acronym) → CLCF1; CT120 (CAR-T product code) → TLCD3A; CYP3A (subfamily) → CYP3A4 |
+| **all** | | **220/225** | 0.98 [0.95, 0.99] | |
+
+Borderline lines counted correct:
+- "EXCRETION" → GO excretion and "Menopause" → GO menopause: the entity is what the string
+  names, but it is a biological process, not a disease.
+- "Influenza Infection" → "Orthomyxoviridae infectious disease": broader than the source.
+- "Parkinson Disease 4" on a favezelimab/pembrolizumab cancer trial reproduces the trial's own
+  MeSH indexing.
+
+CYP3A → CYP3A4 was counted wrong to stay conservative: CYP3A names a subfamily.
+
+**Finding.** Gene synonyms that look like codes (letters plus digits) collide with trial
+acronyms and product codes much more often at full scale: `symbol_synonym` fell from 24/25
+(audit 2, dev corpus) to 21/25. Unlike letters-only tokens, these synonyms are linked without
+corroboration. The likely fix is to require corroboration for non-approved synonyms as well.
+It is not in M9: it needs a re-run of the 1.6-hour enrichment and a fresh audit. Until then,
+about one in six of the 5,630 `symbol_synonym` links may be wrong (interval 6-35%).
+
 ## What the audit does not cover
 
 - **Recall.** Unresolved inputs are listed in `docs/data-quality-dev.md`. "Nab-paclitaxel" and

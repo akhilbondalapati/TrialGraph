@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "date": "2026-12-26T03:38:14+00:00",
+    "machine": "arm64",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "n": 30,
+    "repeats": 3,
+    "seed": 0.42,
+    "graph": {
+      "build_id": 2,
+      "built_at": "2026-12-25T19:25:51.812339-08:00",
+      "nodes": {
+        "drug": 7431,
+        "trial": 188028,
+        "target": 2413,
+        "disease": 4842,
+        "publication": 218513
+      },
+      "edges": {
+        "about": 331471,
+        "cites": 280828,
+        "tests": 230620,
+        "studies": 256096,
+        "targets": 8821,
+        "mentions": 19926,
+        "associated_with": 179437,
+        "investigated_for": 110190
+      },
+      "inferred_edges": 110190,
+      "isolated_nodes": {
+        "trial": 9079
+      }
+    },
+    "errors": 0,
+    "concurrency": 1
+  },
+  "endpoints": {
+    "neighbors": {
+      "cold": {
+        "n": 120,
+        "p50": 3.7,
+        "p95": 51.7,
+        "p99": 119.3,
+        "max": 286.8,
+        "mean": 11.7
+      },
+      "warm": {
+        "n": 240,
+        "p50": 2.9,
+        "p95": 9.8,
+        "p99": 16.7,
+        "max": 48.9,
+        "mean": 4.1
+      },
+      "warm_server": {
+        "n": 240,
+        "p50": 2.4,
+        "p95": 9.3,
+        "p99": 16.1,
+        "max": 48.2,
+        "mean": 3.5
+      },
+      "outcomes": {}
+    },
+    "subgraph": {
+      "cold": {
+        "n": 120,
+        "p50": 26.4,
+        "p95": 116.9,
+        "p99": 306.7,
+        "max": 656.4,
+        "mean": 44.6
+      },
+      "warm": {
+        "n": 240,
+        "p50": 14.3,
+        "p95": 82.8,
+        "p99": 121.8,
+        "max": 124.8,
+        "mean": 27.1
+      },
+      "warm_server": {
+        "n": 240,
+        "p50": 13.8,
+        "p95": 82.1,
+        "p99": 121.0,
+        "max": 124.1,
+        "mean": 26.5
+      },
+      "outcomes": {
+        "truncated_nodes": 48,
+        "capped_any": 101
+      }
+    },
+    "path drug->disease": {
+      "cold": {
+        "n": 30,
+        "p50": 29.4,
+        "p95": 346.9,
+        "p99": 362.2,
+        "max": 362.2,
+        "mean": 74.9
+      },
+      "warm": {
+        "n": 60,
+        "p50": 20.4,
+        "p95": 302.0,
+        "p99": 342.3,
+        "max": 342.3,
+        "mean": 69.9
+      },
+      "warm_server": {
+        "n": 60,
+        "p50": 19.7,
+        "p95": 301.3,
+        "p99": 341.5,
+        "max": 341.5,
+        "mean": 69.3
+      },
+      "outcomes": {
+        "disconnected": 1,
+        "exhaustive": 26,
+        "found": 24,
+        "no_path_within_max_depth": 5
+      }
+    },
+    "path target->disease": {
+      "cold": {
+        "n": 30,
+        "p50": 21.6,
+        "p95": 313.9,
+        "p99": 339.7,
+        "max": 339.7,
+        "mean": 77.7
+      },
+      "warm": {
+        "n": 60,
+        "p50": 17.1,
+        "p95": 283.7,
+        "p99": 316.8,
+        "max": 316.8,
+        "mean": 75.1
+      },
+      "warm_server": {
+        "n": 60,
+        "p50": 16.6,
+        "p95": 283.0,
+        "p99": 316.1,
+        "max": 316.1,
+        "mean": 74.4
+      },
+      "outcomes": {
+        "no_path_within_max_depth": 3,
+        "exhaustive": 26,
+        "found": 27
+      }
+    },
+    "path trial->trial": {
+      "cold": {
+        "n": 30,
+        "p50": 27.4,
+        "p95": 153.9,
+        "p99": 175.1,
+        "max": 175.1,
+        "mean": 41.6
+      },
+      "warm": {
+        "n": 60,
+        "p50": 26.4,
+        "p95": 150.8,
+        "p99": 173.1,
+        "max": 173.1,
+        "mean": 39.8
+      },
+      "warm_server": {
+        "n": 60,
+        "p50": 25.8,
+        "p95": 150.1,
+        "p99": 172.4,
+        "max": 172.4,
+        "mean": 39.2
+      },
+      "outcomes": {
+        "found": 20,
+        "exhaustive": 30,
+        "no_path_within_max_depth": 10
+      }
+    },
+    "entity search": {
+      "cold": {
+        "n": 30,
+        "p50": 29.5,
+        "p95": 48.7,
+        "p99": 58.5,
+        "max": 58.5,
+        "mean": 32.1
+      },
+      "warm": {
+        "n": 60,
+        "p50": 26.9,
+        "p95": 45.5,
+        "p99": 56.0,
+        "max": 56.0,
+        "mean": 29.1
+      },
+      "warm_server": {
+        "n": 60,
+        "p50": 26.3,
+        "p95": 44.8,
+        "p99": 55.4,
+        "max": 55.4,
+        "mean": 28.5
+      },
+      "outcomes": {}
+    }
+  }
+}

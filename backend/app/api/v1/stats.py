@@ -1,5 +1,13 @@
-"""Corpus statistics for the analytics dashboard. Every number is a live database aggregate."""
+"""Corpus statistics for the analytics dashboard.
 
+Every number is a database aggregate. At 188k trials computing them takes seconds, so the
+response is cached per process and recomputed when the database has been written to since:
+the fingerprint is the cumulative insert/update/delete counters of the user tables, which
+PostgreSQL publishes with a delay of up to about a second.
+"""
+
+import threading
+from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends
@@ -130,14 +138,39 @@ def _buckets(db: Session, sql: str) -> list[Bucket]:
     return [Bucket(key=str(k), count=int(c), ref=r) for k, c, r in rows]
 
 
+FINGERPRINT_SQL = """
+SELECT coalesce(sum(n_tup_ins + n_tup_upd + n_tup_del), 0)::text || '/' || count(*)
+FROM pg_stat_user_tables
+"""
+
+_cache: dict[str, Statistics] = {}
+_lock = threading.Lock()
+
+
+def write_fingerprint(db: Session) -> str:
+    return str(db.execute(text(FINGERPRINT_SQL)).scalar_one())
+
+
 @router.get("/statistics", response_model=Statistics)
 def statistics(db: Session = Depends(get_db)) -> Statistics:
+    key = write_fingerprint(db)
+    with _lock:  # one computation at a time; concurrent requests wait for its result
+        hit = _cache.get(key)
+        if hit is None:
+            hit = compute_statistics(db)
+            _cache.clear()
+            _cache[key] = hit
+    return hit
+
+
+def compute_statistics(db: Session) -> Statistics:
     counts = {k: int(v) for k, v in db.execute(text(COUNTS_SQL)).one()._mapping.items()}
     graph_present = db.execute(text("SELECT to_regclass('graph_edges') IS NOT NULL")).scalar()
     graph_edges = _buckets(db, GRAPH_EDGES_SQL) if graph_present else []
     counts["graph_edges"] = sum(b.count for b in graph_edges)
     dists: dict[str, Any] = {name: _buckets(db, sql) for name, sql in DISTRIBUTIONS.items()}
     return Statistics(
+        generated_at=datetime.now(UTC),
         counts=counts,
         coverage=Coverage(**db.execute(text(COVERAGE_SQL)).one()._mapping),
         graph_edges=graph_edges,

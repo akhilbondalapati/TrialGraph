@@ -22,7 +22,13 @@ EVAL = Path(__file__).parent / "eval"
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", dest="query_set", default="v1", choices=["v1", "v2"])
-    base = EVAL if ap.parse_args().query_set == "v1" else EVAL / "v2"
+    ap.add_argument(
+        "--qrels",
+        default="qrels.json",
+        help="labels file in the query-set folder; qrels-*.json files are git-ignored (regenerable)",
+    )
+    args = ap.parse_args()
+    base = EVAL if args.query_set == "v1" else EVAL / "v2"
     queries = json.loads((base / "queries.json").read_text())["queries"]
     overrides_path = base / "overrides.json"
     overrides = (
@@ -38,7 +44,7 @@ def main() -> None:
         "overrides_applied": applied,
         "qrels": {k: dict(sorted(v.items())) for k, v in qrels.items()},
     }
-    (base / "qrels.json").write_text(json.dumps(out, indent=1) + "\n")
+    (base / args.qrels).write_text(json.dumps(out, indent=1) + "\n")
     for q in queries:
         rel = qrels[q["id"]]
         print(

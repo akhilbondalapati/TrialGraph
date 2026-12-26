@@ -4,9 +4,10 @@ Every number here was measured on the date shown and is reproducible from the sc
 `benchmarks/`. The raw JSON, with run metadata, is in `benchmarks/results/`. Nothing here is
 extrapolated to larger corpora.
 
-**Scope warning.** All results below use the *development* corpus: 4,653 ClinicalTrials.gov
-studies from 15 topic queries (`ingest dev`). The 50k-trial targets in the roadmap have
-not been measured yet (M9).
+**Scope.** Sections without "full corpus" in their title use the *development* corpus:
+4,653 ClinicalTrials.gov studies from 15 topic queries (`ingest dev`). The full-corpus
+sections (M9) use 188,028 studies: the dev corpus plus every interventional drug or
+biological study that started in 2008 or later (`ingest full`, 2026-12-25).
 
 Hardware: Apple M3 Pro (11 cores, 18 GB), macOS 26, PostgreSQL 18.7 + pgvector, local
 cluster with `shared_buffers=1GB`, `work_mem=64MB`. Single API process (uvicorn, 1 worker).
@@ -216,6 +217,99 @@ v1 test nDCG@10 differences: −0.008 (p = 0.50), −0.004 (p = 0.69), −0.008 
 - **Graph expansion** (drug targets a recognized gene) helped on 5 queries and hurt none,
   but with p = 0.061 its contribution is not established.
 
+## 1c. Retrieval quality at full scale (M9) — 2026-12-25
+
+### Method
+
+Same queries, criteria and review protocol as sections 1 and 1b, on 188,028 trials, all
+splits together (v1: 42 queries, v2: 30). Every system was run once without printing
+metrics (`run_eval.py --quiet`). Their pooled top-10 results that the rules grade 0 were
+reviewed blind: 310 for the four baseline systems, then 15 more surfaced only by the entity
+systems (`benchmarks/eval/*overrides.json`, entries with a `round`). Labels were then
+rebuilt and every system scored once. BGE-small and PubMedBERT were not embedded at full
+scale, so only MiniLM systems appear. Labels: `qrels-full.json` (git-ignored, rebuilt with
+`build_qrels.py --qrels qrels-full.json`).
+
+### v1 (42 queries)
+
+| system | P@5 | P@10 | MRR | nDCG@10 |
+|---|---|---|---|---|
+| lexical_naive | 0.910 | 0.891 | 0.937 | 0.841 |
+| lexical | 0.967 | 0.952 | 0.960 | 0.909 |
+| semantic_minilm | 0.881 | 0.881 | 0.944 | 0.782 |
+| hybrid_minilm | 0.957 | 0.957 | 0.964 | 0.909 |
+| lexical+ent | 0.962 | 0.957 | 0.960 | 0.902 |
+| lexical+ent_direct | 0.962 | 0.957 | 0.960 | 0.902 |
+| **hybrid_minilm+ent (API default)** | 0.971 | 0.969 | 0.976 | 0.910 |
+
+### v2 (30 queries)
+
+| system | P@5 | P@10 | MRR | nDCG@10 |
+|---|---|---|---|---|
+| lexical_naive | 0.913 | 0.913 | 0.940 | 0.837 |
+| lexical | 0.933 | 0.907 | 0.956 | 0.830 |
+| semantic_minilm | 0.747 | 0.737 | 0.817 | 0.620 |
+| hybrid_minilm | 0.880 | 0.863 | 0.892 | 0.779 |
+| lexical+ent | 0.960 | 0.950 | 0.972 | 0.892 |
+| lexical+ent_direct | 0.960 | 0.950 | 0.972 | 0.873 |
+| **hybrid_minilm+ent (API default)** | 0.980 | 0.967 | 0.983 | 0.898 |
+
+Capped R@10 equals P@10 here: every query has at least 10 relevant trials at this scale.
+
+Significance (paired randomization, 20,000 rounds, all queries of the set):
+
+| set | comparison | metric | mean diff | p | wins / losses / ties |
+|---|---|---|---|---|---|
+| v1 | lexical − lexical_naive | nDCG@10 | +0.068 | 0.003 | 15 / 2 / 25 |
+| v1 | semantic_minilm − lexical | nDCG@10 | −0.128 | 0.009 | 5 / 26 / 11 |
+| v1 | hybrid_minilm − lexical | nDCG@10 | −0.000 | 0.99 | 5 / 6 / 31 |
+| v1 | hybrid_minilm+ent − hybrid_minilm | nDCG@10 | +0.000 | 0.97 | 3 / 3 / 36 |
+| v1 | lexical+ent − lexical | nDCG@10 | −0.008 | 0.44 | 2 / 3 / 37 |
+| v2 | lexical+ent − lexical | nDCG@10 | +0.062 | 0.001 | 12 / 1 / 17 |
+| v2 | hybrid_minilm+ent − hybrid_minilm | nDCG@10 | +0.119 | 0.003 | 13 / 2 / 15 |
+| v2 | hybrid_minilm+ent − hybrid_minilm | P@10 | +0.103 | 0.016 | 7 / 0 / 23 |
+| v2 | lexical+ent − lexical+ent_direct (graph expansion) | nDCG@10 | +0.019 | 0.13 | 4 / 0 / 26 |
+| v2 | semantic_minilm − lexical | nDCG@10 | −0.211 | 0.005 | 7 / 21 / 2 |
+| v2 | lexical − lexical_naive | nDCG@10 | −0.007 | 0.81 | 7 / 9 / 14 |
+
+Per category (nDCG@10):
+
+| set | category (n) | lexical | hybrid_minilm | lexical+ent | hybrid_minilm+ent |
+|---|---|---|---|---|---|
+| v1 | ambiguous_abbreviation (5) | 0.671 | 0.765 | 0.671 | 0.783 |
+| v1 | natural_language (6) | 0.665 | 0.710 | 0.600 | 0.604 |
+| v1 | other 8 categories (31) | 0.97–1.00 | 0.89–1.00 | 0.97–1.00 | 0.95–1.00 |
+| v2 | brand_name (8) | 0.884 | 0.557 | 1.000 | 0.960 |
+| v2 | lay_term (6) | 0.702 | 0.886 | 0.765 | 0.875 |
+| v2 | multi_entity (1) | 0.880 | 0.727 | 0.951 | 0.727 |
+| v2 | non_drug_control (4) | 0.965 | 0.915 | 0.965 | 0.915 |
+| v2 | target_class (11) | 0.807 | 0.837 | 0.851 | 0.874 |
+
+### What this supports, and what it does not
+
+- **P@10 ≥ 0.80** holds at 188k trials for every system except semantic-only on v2, and
+  the API default reaches 0.97 on both sets. Read this as "the top 10 are rarely
+  off-topic", not as ranking quality, for four reasons:
+  1. With 40× more trials, most queries have hundreds or thousands of relevant trials
+     (e.g. "Alternative drugs targeting the same biological pathway as pembrolizumab":
+     7,149). Filling ten slots with relevant trials is easier than on the dev corpus.
+  2. Review only upgrades rule-0 results. A trial the rules grade relevant is never
+     re-checked, so rule false positives inflate every system equally.
+  3. The reviewer is Claude, an AI, not a domain expert; 72 queries is a small set.
+  4. Both test splits were scored before (M5, M7), so these are not held-out numbers.
+- **Robust across scales:** semantic-only is worse than lexical (both sets, p < 0.01), and
+  the entity signal helps the v2 query types (+0.06 to +0.12 nDCG@10, p ≤ 0.003) without
+  measurable effect on v1.
+- **Changed at scale:** the TrialGraph lexical ranker no longer beats stock FTS on v2
+  (p = 0.81); with this many matching trials, both fill the top 10 with relevant ones.
+  It still does on v1 (+0.068, p = 0.003).
+- **New failure: "AD" scores 0 for every system.** One sponsor's product codes
+  ("AD-221", "AD-2101", …) tokenize to the word "ad" and outrank both Alzheimer disease
+  and atopic dermatitis trials. "RA" is weak for lexical (0.35) for similar reasons. The
+  query is in the already-used test split, so no fix was tuned on it; a fix needs a new
+  held-out set of abbreviation queries (M10).
+- Natural-language queries remain the weakest category (nDCG@10 0.60–0.71).
+
 ## 2. API latency (end to end, HTTP)
 
 `benchmarks/run_latency.py`, 35 queries (`benchmarks/queries/latency.txt`) × 5 repeats,
@@ -240,6 +334,51 @@ Server-side time is from the `Server-Timing` header.
   mitigation is planned for M9, where it will matter at 10× the corpus size.
 - At concurrency 4 a single worker serialises the CPU-bound encoder and ranking. p95 rises
   to around 100 ms, still far below 500 ms, but at 4,653 trials.
+
+### Full corpus (M9) — 2026-12-25
+
+Same script and 35 queries, 188,028 trials, machine otherwise idle, API started with the
+model preload (M9). Server-side p95 is 2–7 ms below the client p95 in every row (HTTP and queueing overhead).
+
+| concurrency | mode | entities | cold p50 / p95 / p99 ms | warm p50 / p95 / p99 ms |
+|---|---|---|---|---|
+| 1 | lexical | off | 125.2 / 219.6 / 304.7 | 115.7 / 233.0 / 254.2 |
+| 1 | semantic | off | 88.5 / 170.1 / 174.0 | 19.1 / 28.3 / 52.9 |
+| 1 | hybrid | off | 141.2 / 246.7 / 298.3 | 147.3 / 262.4 / 287.9 |
+| 1 | lexical | on | – | 131.6 / 256.5 / 315.2 |
+| 1 | **hybrid (API default)** | on | – | 163.4 / 292.1 / 312.8 |
+| 4 | lexical | off | 158.6 / 308.6 / 426.4 | 161.5 / 326.2 / 538.7 |
+| 4 | semantic | off | 62.4 / 143.4 / 165.0 | 31.0 / 60.9 / 106.5 |
+| 4 | hybrid | off | 192.7 / 418.2 / 453.7 | 194.6 / 448.3 / 474.7 |
+| 4 | lexical | on | – | 183.7 / 385.9 / 484.6 |
+| 4 | **hybrid (API default)** | on | – | 213.8 / 437.5 / 464.6 |
+
+"Cold" is the first time this API process sees each query (query embedding not cached);
+the "on" passes reuse the embeddings cached by the "off" passes, so only their warm columns
+are reported. 0 errors in all runs. Raw: `latency-full-c1.json`, `latency-full-c4.json`,
+`latency-full-entities-c{1,4}.json`.
+
+**Database restarted just before the run** (shared buffers empty; the OS file cache was not
+flushed, which needs root), 3 repeats, concurrency 1, hybrid first
+(`latency-full-pgcold-c1.json`):
+
+| mode (order run) | first pass p50 / p95 / max ms | passes 2–3 p50 / p95 / max ms |
+|---|---|---|
+| hybrid (1st) | 225.0 / 394.7 / 596.9 | 198.7 / 335.1 / 354.8 |
+| lexical (2nd) | 121.6 / 212.0 / 285.1 | 116.2 / 217.2 / 305.9 |
+| semantic (3rd) | 68.0 / 115.3 / 301.5 | 20.0 / 30.5 / 52.1 |
+
+Other cold costs:
+- **First request after API start**: hybrid 0.53 s with the model preloaded at startup
+  (6.1 s in M5, when the first request loaded the model).
+- **`/statistics`**: 5.1 s to compute over 188k trials and 2.1M locations; 2 ms while
+  cached. The cache is dropped when PostgreSQL's per-table write counters change, so the
+  first request after an ingestion or enrichment run pays the 5 s again.
+
+**Against the roadmap target (P95 < 500 ms):** met for every mode at concurrency 1 and 4
+on this machine, for these 35 queries. The margin at concurrency 4 is small (hybrid p95
+448 ms, lexical p99 539 ms) with one API worker; lexical ranking cost (section 5) is
+what to reduce first.
 
 ## 2b. Knowledge-graph and entity endpoints — 2026-12-25
 
@@ -291,6 +430,25 @@ values moved by +2 to +11 ms; with 60 warm samples per row, this single run cann
 the change from run-to-run variation. `/statistics` (the analytics page) takes 87 ms warm
 (6 sequential calls, 86–88 ms); it is uncached.
 
+### Graph endpoints at full scale (M9) — 2026-12-25
+
+Same workload and seed, graph build 2: 421,227 nodes (188,028 trials, 218,513
+publications, 7,431 drugs, 4,842 diseases, 2,413 targets), 1,417,389 edges
+(110,190 inferred). `latency-graph-full-c1.json`.
+
+| endpoint | warm p50 ms | warm p95 ms | warm p99 ms | warm max ms | outcome (first pass) |
+|---|---|---|---|---|---|
+| `/graph/neighbors` | 2.9 | 9.8 | 16.7 | 48.9 | – |
+| `/graph/subgraph` | 14.3 | 82.8 | 121.8 | 124.8 | node budget hit 48/120, fan-out cap hit 101/120 |
+| `/graph/path` drug → disease | 20.4 | 302.0 | 342.3 | 342.3 | found 24; 5 pairs with no path within the depth limit; 1 pair disconnected |
+| `/graph/path` target → disease | 17.1 | 283.7 | 316.8 | 316.8 | found 27; 3 pairs with no path within the depth limit |
+| `/graph/path` trial → trial | 26.4 | 150.8 | 173.1 | 173.1 | found 20; 10 pairs with no path within the depth limit |
+| `/entities?q=` | 26.9 | 45.5 | 56.0 | 56.0 | – |
+
+Path search has the slowest tail at scale (p95 ≈ 300 ms, ≈ 27 ms on the dev graph): the
+bidirectional search expands hub nodes with thousands of neighbours before the depth limit
+stops it. All endpoints stay under 500 ms.
+
 ## 2c. Frontend bundle (M8, `npm run build`)
 
 | chunk | size | gzip |
@@ -310,6 +468,19 @@ the change from run-to-run variation. `/statistics` (the analytics page) takes 8
 | HNSW MiniLM / BGE-small (384-d) | 19 MB each |
 | HNSW PubMedBERT (768-d) | 39 MB |
 
+### Full corpus (M9, 188,028 trials, before the entity rebuild)
+
+| object | size |
+|---|---|
+| database | 7.0 GB |
+| `trial_embeddings` (MiniLM 385,638 chunks; BGE-small and PubMedBERT still cover only the 9,869 dev chunks) | 1.67 GB incl. indexes |
+| HNSW MiniLM (384-d, m=16, ef_construction=64) | 750 MB |
+| `trial_source_records` (raw registry JSON, mostly TOAST) | 1.45 GB |
+| `trials` incl. indexes | 1.27 GB |
+| `ix_trials_search_vector` (GIN) | 112 MB |
+| `trial_outcomes` / `trial_mesh_terms` / `trial_locations` | 529 / 483 / 359 MB |
+| `publications` (218,513 records) | 494 MB |
+
 ## 4. Ingestion and embedding throughput
 
 | job | result |
@@ -320,6 +491,63 @@ the change from run-to-run variation. `/statistics` (the analytics page) takes 8
 | embed BGE-small (MPS) | 61.8 s (160 chunks/s); HNSW build 1.9 s |
 | embed PubMedBERT (MPS) | 159.4 s (62 chunks/s); HNSW build 3.0 s |
 | embed re-run (no text changes) | 0 chunks re-encoded |
+
+### Full corpus (M9, 2026-12-25)
+
+| job | result |
+|---|---|
+| `ingest full` | 185,786 records (the whole `full` profile) → 183,375 inserted, 2,411 unchanged (already in the dev corpus), 0 rejected; 583 s (319 records/s), 187 HTTP requests, 0 retries; peak RSS 0.98 GB. Corpus: 188,028 trials |
+| `index refresh-stats` | 596,659 lexemes in 6.7 s |
+| `enrich publications` | 211,358 PMIDs requested over two runs. Run 1 stopped after 78k on an HTTP 400 that did not recur when the same batch was re-sent; run 2 resumed from the stored set: 133,162 fetched in 1,129 s. 218,513 publications stored; 216 PMIDs not returned by NCBI |
+| embed MiniLM (MPS), `--rebuild-index` | 375,769 new chunks (385,638 total) in 836 s: 749 s encoding (502 chunks/s), the rest database writes; HNSW build over 385,638 vectors 105 s; index 750 MB |
+| embed re-run, nothing to do | 17 s (reads and hashes every trial's chunks) |
+| `enrich entities` (Open Targets 26.09) | 5,824 s, 11,184 GraphQL requests at the client's 2 req/s limit. Queried 264,540 drug, 61,605 target and 21,814 disease terms; 506,642 trial–entity links; 188,258 relations kept (692,081 text-mining-only or trial-only associations dropped). Most of the time is target–disease associations, fetched per target |
+| `graph build` | 35.0 s: 421,227 nodes, 1,417,389 edges (dev corpus: 1.3 s) |
+
+Index maintenance for bulk loads, one run each (PubMed enrichment was running alongside):
+
+| approach | non-encoding cost per chunk | projected for 375,769 chunks |
+|---|---|---|
+| drop index, insert, rebuild once (`--rebuild-index`) | 0.19 ms + 105 s build | ~175 s |
+| insert into the live index (9,881 chunks re-embedded) | 1.14 ms | ~430 s, a lower bound (inserts get slower as the graph grows) |
+
+The rebuild is faster for bulk loads; for small updates the live index is (11 s for 9,881
+chunks against a 105 s rebuild), so `--rebuild-index` is opt-in.
+
+## 5. Query planning and profiling at full scale (M9) — 2026-12-25
+
+`EXPLAIN (ANALYZE, BUFFERS)` of the lexical candidate-and-rank query and its count query,
+warm cache, machine idle, `SET LOCAL random_page_cost` per transaction:
+
+| query | candidates | `random_page_cost = 4` (default) | `= 1.1` (migration 0008) |
+|---|---:|---|---|
+| "cancer", rank top 200 | 40,674 | parallel **seq scan**, 223 ms | parallel bitmap (GIN), 91 ms |
+| "cancer", count | 40,674 | **seq scan**, 347 ms | bitmap (GIN), 26 ms |
+| "pain after surgery", rank top 200 | 33,607 | parallel **seq scan**, 247 ms | parallel bitmap, 100 ms |
+| "breast cancer", rank top 200 | 8,389 | bitmap, 66 ms | bitmap, 66 ms |
+
+With the default cost model, PostgreSQL estimates a random page read at 4× a sequential
+one and picks a sequential scan for broad terms (here, terms matching 18–22% of trials). That scan
+reads every row's `search_vector` from TOAST, which costs far more than the estimate. On
+SSD storage random reads cost about as much as sequential ones, so migration 0008 sets
+`random_page_cost = 1.1` for the database. Selective queries are unaffected. In-process
+lexical p95 over the latency queries fell from about 445 ms to about 227 ms (measured during
+the PubMed run, so with background load).
+
+What remains:
+- **Lexical ranking** is `ts_rank` on every candidate: 65 ms for 8k candidates, about
+  90 ms for 40k with three parallel workers, more under concurrency. A two-stage ranker
+  (cheap first pass, exact rank on the top few thousand) was considered for M9 but not
+  built: p95 is within the target, and changing the ranking needs a fresh held-out query
+  set to evaluate (M10).
+- **Semantic search** (HNSW, `ef_search` 100, iterative scan for filtered queries) stays
+  fast: warm p99 53 ms. The slowest case is a filtered query whose filter keeps few trials
+  ("Recruiting Alzheimer's disease trials in California"), where the iterative scan visits
+  more of the graph.
+- **Caches** evaluated: the query-embedding LRU (semantic cold p50 88 ms → warm 19 ms),
+  the `/statistics` cache (5.1 s → 2 ms) and PostgreSQL's buffers (hybrid first pass after
+  a restart: p95 395 ms against 262 ms warm). The 7 GB database does not fit the 1 GB
+  `shared_buffers`; the OS file cache holds the rest on this 18 GB machine.
 
 ## Reproduce
 
@@ -341,4 +569,15 @@ uv run python ../benchmarks/significance.py --results ../benchmarks/results/eval
   --a hybrid_minilm --b hybrid_minilm+ent
 uv run python ../benchmarks/run_latency.py --modes lexical,hybrid --entities both
 uv run python ../benchmarks/run_graph_latency.py --out ../benchmarks/results/latency-graph-c1.json
+# M9 (full corpus; hours of network time, see section 4)
+uv run trialgraph ingest full && uv run trialgraph index refresh-stats
+uv run trialgraph enrich publications && uv run trialgraph embed --model minilm --rebuild-index
+uv run trialgraph enrich entities && uv run trialgraph graph build
+for s in v1 v2; do
+  uv run python ../benchmarks/build_qrels.py --set $s --qrels qrels-full.json
+  uv run python ../benchmarks/run_eval.py --set $s --split all --qrels qrels-full.json \
+    --systems lexical_naive,lexical,semantic_minilm,hybrid_minilm,lexical+ent,lexical+ent_direct,hybrid_minilm+ent \
+    --out ../benchmarks/results/eval-full-$s.json
+done
+uv run python ../benchmarks/run_latency.py --modes lexical,semantic,hybrid --concurrency 4
 ```

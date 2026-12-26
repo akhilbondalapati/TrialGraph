@@ -139,6 +139,11 @@ def main() -> None:
     ap.add_argument("--quiet", action="store_true", help="do not print metrics (blind pooling)")
     ap.add_argument("--set", dest="query_set", default="v1", choices=sorted(QUERY_SETS))
     ap.add_argument(
+        "--qrels",
+        default="qrels.json",
+        help="labels file in the query-set folder; qrels-*.json files are git-ignored (regenerable)",
+    )
+    ap.add_argument(
         "--entity-weight", type=float, default=None, help="override for +ent systems (dev only)"
     )
     args = ap.parse_args()
@@ -148,7 +153,7 @@ def main() -> None:
 
     qfile = json.loads((EVAL / "queries.json").read_text())
     queries = [q for q in qfile["queries"] if args.split == "all" or q["split"] == args.split]
-    qrels_file = json.loads((EVAL / "qrels.json").read_text())
+    qrels_file = json.loads((EVAL / args.qrels).read_text())
     qrels = qrels_file["qrels"]
     names = list(SYSTEMS) if args.systems == "all" else args.systems.split(",")
 

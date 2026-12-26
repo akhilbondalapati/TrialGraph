@@ -168,3 +168,10 @@ def test_no_phase_facet_and_filter_agree(client: TestClient, db: Session) -> Non
             "/api/v1/search", params={"q": "heart failure", "mode": "lexical", "phase": value}
         )
         assert ids(got) == expected
+
+
+def test_database_plans_for_ssd_storage(db: Session) -> None:
+    # set by migration 0008; applies to new sessions of the migrated database
+    from sqlalchemy import text
+
+    assert db.execute(text("SHOW random_page_cost")).scalar_one() == "1.1"

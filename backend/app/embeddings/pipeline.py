@@ -126,6 +126,20 @@ def ensure_hnsw_index(
     return time.perf_counter() - t0
 
 
+def drop_hnsw_index(session: Session, model_id: int) -> bool:
+    """Drop one model's HNSW index before a bulk load; returns whether it existed.
+
+    Inserting rows one by one into an existing HNSW graph is much slower than building the
+    graph once over all rows, so bulk loads drop the index and ``ensure_hnsw_index`` rebuilds it.
+    Searches for that model fall back to an exact scan until the rebuild finishes.
+    """
+    existed = session.execute(
+        text("SELECT to_regclass(:n) IS NOT NULL"), {"n": index_name(model_id)}
+    ).scalar_one()
+    session.execute(text(f"DROP INDEX IF EXISTS {index_name(model_id)}"))
+    return bool(existed)
+
+
 def _batches(items: list[Chunk], size: int) -> Iterator[list[Chunk]]:
     for i in range(0, len(items), size):
         yield items[i : i + size]

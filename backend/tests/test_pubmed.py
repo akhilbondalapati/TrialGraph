@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.enrichment.pubmed import PubMedClient, enrich_publications, parse_efetch
 from app.ingestion.ctgov.loader import load_page
-from app.ingestion.http import RetryingClient
+from app.ingestion.http import RetryingClient, SourceHTTPError
 from app.models import IngestionRun, Publication
 from tests.factories import study
 
@@ -194,3 +194,18 @@ def test_api_key_is_posted_not_in_url_and_email_only_if_configured(
     assert all("secret-key" not in u for u in fake.urls)
     enrich_publications(db, make_client(fake, monkeypatch, email="ops@example.org"), refresh=True)
     assert fake.calls[-1]["email"] == ["ops@example.org"]
+
+
+@pytest.mark.db
+def test_failed_run_keeps_the_error_body_and_resumes(
+    db: Session, fake: FakeEutils, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ok = fake.handler
+    fake.handler = lambda request: httpx.Response(400, text='{"error":"bad id list"}')  # type: ignore[method-assign]
+    with pytest.raises(SourceHTTPError):
+        enrich_publications(db, make_client(fake, monkeypatch))
+    failed = db.scalars(select(IngestionRun).order_by(IngestionRun.id.desc())).first()
+    assert failed.status == "failed"
+    assert 'body: {"error":"bad id list"}' in failed.error
+    fake.handler = ok  # type: ignore[method-assign]
+    assert enrich_publications(db, make_client(fake, monkeypatch)).stats["inserted"] == 2

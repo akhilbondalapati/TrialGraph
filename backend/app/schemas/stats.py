@@ -34,6 +34,9 @@ class Coverage(BaseModel):
 
 
 class Statistics(BaseModel):
+    generated_at: datetime = Field(
+        description="when these aggregates were computed; reused until the database is written to"
+    )
     counts: dict[str, int]
     coverage: Coverage
     phase_distribution: list[Bucket] = Field(
