@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     embedding_device: str | None = None
     embedding_batch_size: int = 64
     model_cache_dir: str | None = None
+    # Load the default search model when the API starts, so the first semantic or hybrid
+    # request does not pay the model load (about 6 s). Off in tests.
+    preload_embedding_model: bool = True
 
 
 @lru_cache

@@ -15,6 +15,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.orm import Session
 
+# Tests use fake encoders; never load a real model at app startup.
+os.environ.setdefault("TRIALGRAPH_PRELOAD_EMBEDDING_MODEL", "false")
+
 from app.core.db import get_db
 from app.main import create_app
 
