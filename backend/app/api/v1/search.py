@@ -2,6 +2,7 @@ from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
+from pydantic import StringConstraints
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -17,7 +18,8 @@ _MAX_Q = get_settings().max_query_length
 _MAX_PAGE = get_settings().max_page_size
 MAX_RESULT_WINDOW = 1000  # deepest result reachable by pagination
 
-StrList = Annotated[list[str], Query(max_length=20)]
+# at most 20 values per filter, each at most 200 characters
+StrList = Annotated[list[Annotated[str, StringConstraints(max_length=200)]], Query(max_length=20)]
 
 
 def filters_dep(

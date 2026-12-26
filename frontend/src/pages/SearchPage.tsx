@@ -5,6 +5,7 @@ import type { Facets, QueryInterpretation, SearchResponse, SearchResult } from '
 import { ErrorState, ExternalLink, EntityChip, Pagination, PhaseBadges, Segmented, Spinner, StatusBadge, Toggle } from '../components/ui'
 import { fmtDate, fmtInt, humanize, phaseLabel, PHASES, STATUS_GROUPS, STUDY_TYPES, truncate } from '../lib/format'
 import { nodeTypeMeta } from '../lib/graph'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import {
   activeFilterCount,
   emptyFilters,
@@ -40,6 +41,7 @@ export function SearchPage() {
   const enabled = state.q.trim().length > 0 || activeFilterCount(state) > 0
   const search = useSearch(toApiParams(state), enabled)
   const set = (next: SearchState) => setParams(toParams(next))
+  useDocumentTitle(state.q.trim() ? `${truncate(state.q.trim(), 60)} – Search` : 'Search')
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-6">

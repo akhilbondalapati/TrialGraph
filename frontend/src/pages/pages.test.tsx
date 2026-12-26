@@ -125,3 +125,27 @@ describe('analytics', () => {
     expect(within(drugs).getByRole('link', { name: 'PEMBROLIZUMAB' })).toHaveAttribute('href', '/graph?node=drug%3ACHEMBL3137343')
   })
 })
+
+describe('page changes', () => {
+  it('a new page starts at the top with focus on its content; Back keeps the scroll position', async () => {
+    const scrollTo = vi.fn()
+    vi.stubGlobal('scrollTo', scrollTo)
+    mockApi({
+      '/api/v1/search': () => searchResponse,
+      '/api/v1/trials/NCT00000001': () => trialDetail,
+      '/api/v1/trials/NCT00000001/entities': () => trialEntities,
+    })
+    renderApp('/?q=pembrolizumab')
+    fireEvent.click(await screen.findByRole('link', { name: 'Pembrolizumab in advanced lung cancer' }))
+    await waitFor(() => expect(location()).toBe('/trials/NCT00000001'))
+    expect(scrollTo).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('main')).toHaveFocus()
+
+    // the Back button goes back in history only when there is history (jsdom reports none)
+    vi.spyOn(window.history, 'length', 'get').mockReturnValue(2)
+    fireEvent.click(await screen.findByRole('button', { name: '← Back' }))
+    await waitFor(() => expect(location()).toBe('/?q=pembrolizumab'))
+    expect(screen.getByRole('main')).toHaveFocus()
+    expect(scrollTo).toHaveBeenCalledTimes(1)
+  })
+})

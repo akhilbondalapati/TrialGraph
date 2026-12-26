@@ -10,6 +10,7 @@ import { EdgePanel, Legend, NodePanel } from '../components/GraphPanels'
 import { NodePicker } from '../components/NodePicker'
 import { Card, EntityChip, ErrorState, InferredBadge, Segmented, Spinner, Toggle, TypeDot } from '../components/ui'
 import { fmtInt } from '../lib/format'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import {
   describeEdge,
   fromResponse,
@@ -40,6 +41,7 @@ function intParam(p: URLSearchParams, k: string, def: number, min: number, max: 
 }
 
 export function GraphPage() {
+  useDocumentTitle('Knowledge graph')
   const [params, setParams] = useSearchParams()
   const view: View = params.get('view') === 'path' || (params.get('from') && !params.get('node')) ? 'path' : 'explore'
   const filters: GraphFilterParams = {
