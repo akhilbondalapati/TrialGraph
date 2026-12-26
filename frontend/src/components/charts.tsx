@@ -5,6 +5,7 @@
  */
 import { type ReactNode, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { yAxisWidth } from '../lib/axis'
 import { fmtInt, fmtPct } from '../lib/format'
 
 export const SERIES = '#2563eb' // validated with the inferred amber below (light surface)
@@ -156,7 +157,7 @@ export function VBars({ data, total, unit = 'trials', height = 220 }: { data: Da
       <BarChart data={data} margin={{ top: 4, right: 8, bottom: 0, left: 0 }} barCategoryGap={2}>
         <CartesianGrid vertical={false} stroke={GRID} />
         <XAxis dataKey="key" tick={tick} axisLine={{ stroke: GRID }} tickLine={false} minTickGap={8} />
-        <YAxis tick={tick} axisLine={false} tickLine={false} width={44} tickFormatter={fmtInt} />
+        <YAxis tick={tick} axisLine={false} tickLine={false} width={yAxisWidth(data.map((d) => d.count))} tickFormatter={fmtInt} />
         <Tooltip cursor={{ fill: '#f5f7fb' }} content={<TooltipBox total={total} unit={unit} />} isAnimationActive={false} />
         <Bar dataKey="count" radius={[4, 4, 0, 0]} maxBarSize={36} isAnimationActive={false}>
           {data.map((d) => (

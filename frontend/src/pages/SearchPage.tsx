@@ -52,7 +52,7 @@ export function SearchPage() {
           ) : search.isError ? (
             <ErrorState error={search.error} onRetry={() => search.refetch()} />
           ) : !search.data ? (
-            <Spinner label={state.mode === 'lexical' ? 'Searching…' : 'Searching… (the first semantic query also loads the embedding model)'} />
+            <Spinner label="Searching…" />
           ) : (
             <Results data={search.data} state={state} set={set} stale={search.isPlaceholderData} />
           )}
