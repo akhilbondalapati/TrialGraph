@@ -37,6 +37,7 @@ def engine() -> Iterator[Engine]:
     cfg = Config(os.path.join(BACKEND_DIR, "alembic.ini"))
     cfg.attributes["url"] = TEST_DATABASE_URL
     command.upgrade(cfg, "head")
+    eng.dispose()  # database-level settings (migration 0008) apply to new connections only
     yield eng
     eng.dispose()
 
