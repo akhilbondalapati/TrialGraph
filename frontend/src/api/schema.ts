@@ -385,6 +385,7 @@ export interface SponsorOut {
 export interface Statistics {
   counts: Record<string, number>
   coverage: Coverage
+  /** registry phase codes joined by '/'; NONE = no phase listed, NA = not applicable */
   phase_distribution: Bucket[]
   status_distribution: Bucket[]
   study_type_distribution: Bucket[]

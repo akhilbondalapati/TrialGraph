@@ -94,7 +94,7 @@ def facets_for(session: Session, ids: list[str]) -> Facets:
     return Facets(
         pool_size=len(ids),
         phase=agg(
-            "unnest(CASE WHEN cardinality(phases)=0 THEN ARRAY['NA']::varchar[] ELSE phases END)"
+            "unnest(CASE WHEN cardinality(phases)=0 THEN ARRAY['NONE']::varchar[] ELSE phases END)"
         ),
         status=agg("overall_status"),
         study_type=agg("study_type"),

@@ -39,10 +39,21 @@ class SearchFilters(BaseModel):
         return not any(v not in (None, []) for v in self.model_dump().values())
 
 
+# Phase filter value and facet key for trials that list no phase at all (observational and
+# expanded-access studies). Distinct from the registry's own NA ("not applicable").
+NO_PHASE = "NONE"
+
+
 def filter_clauses(f: SearchFilters, t: type[Trial] = Trial) -> list[ColumnElement[bool]]:
     clauses: list[ColumnElement[bool]] = []
     if f.phases:
-        clauses.append(t.phases.overlap(f.phases))
+        listed = [p for p in f.phases if p != NO_PHASE]
+        parts: list[ColumnElement[bool]] = []
+        if listed:
+            parts.append(t.phases.overlap(listed))
+        if NO_PHASE in f.phases:
+            parts.append(func.cardinality(t.phases) == 0)
+        clauses.append(or_(*parts))
     if f.statuses:
         clauses.append(t.overall_status.in_(f.statuses))
     if f.study_types:

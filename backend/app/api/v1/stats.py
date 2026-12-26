@@ -51,7 +51,7 @@ FROM trials t
 
 DISTRIBUTIONS: dict[str, str] = {
     "phase_distribution": (
-        "SELECT coalesce(nullif(array_to_string(phases, '/'), ''), 'N/A'), count(*), NULL "
+        "SELECT coalesce(nullif(array_to_string(phases, '/'), ''), 'NONE'), count(*), NULL "
         "FROM trials GROUP BY 1 ORDER BY 2 DESC"
     ),
     "status_distribution": (

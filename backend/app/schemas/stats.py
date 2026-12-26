@@ -36,7 +36,10 @@ class Coverage(BaseModel):
 class Statistics(BaseModel):
     counts: dict[str, int]
     coverage: Coverage
-    phase_distribution: list[Bucket]
+    phase_distribution: list[Bucket] = Field(
+        description="registry phase codes joined by '/'; "
+        "NONE = no phase listed, NA = not applicable"
+    )
     status_distribution: list[Bucket]
     study_type_distribution: list[Bucket]
     start_year_distribution: list[Bucket]

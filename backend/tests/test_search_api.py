@@ -147,3 +147,24 @@ def test_statistics_are_real_counts(client: TestClient, corpus) -> None:
     assert s["counts"]["trials"] == 6
     assert sum(d["count"] for d in s["status_distribution"]) == 6
     assert {src["key"] for src in s["sources"]} >= {"ctgov", "pubmed", "opentargets"}
+
+
+def test_no_phase_facet_and_filter_agree(client: TestClient, db: Session) -> None:
+    from tests.factories import study
+
+    observational = study("NCT00000091", "Registry of heart failure outcomes")
+    del observational["protocolSection"]["designModule"]["phases"]
+    load_page(
+        db,
+        [observational, study("NCT00000092", "Device for heart failure", phases=["NA"])],
+        run_id=None,
+        source_version=None,
+    )
+    refresh_lexeme_stats(db)
+    r = client.get("/api/v1/search", params={"q": "heart failure", "mode": "lexical"}).json()
+    assert r["facets"]["phase"] == {"NONE": 1, "NA": 1}
+    for value, expected in (("NONE", ["NCT00000091"]), ("NA", ["NCT00000092"])):
+        got = client.get(
+            "/api/v1/search", params={"q": "heart failure", "mode": "lexical", "phase": value}
+        )
+        assert ids(got) == expected
