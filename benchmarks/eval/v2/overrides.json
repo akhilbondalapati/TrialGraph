@@ -163,6 +163,1280 @@
    "nct_id": "NCT07362459",
    "grade": 1,
    "rationale": "First-line NSCLC with pembrolizumab; comparator is not chemotherapy."
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT00737191",
+   "grade": 0,
+   "rationale": "Olanzapine with opioids; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT00801398",
+   "grade": 0,
+   "rationale": "Oxymorphone; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT00839787",
+   "grade": 0,
+   "rationale": "Morphine; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT01170117",
+   "grade": 0,
+   "rationale": "Olanzapine; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT01389908",
+   "grade": 0,
+   "rationale": "Olanzapine depot; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT02643355",
+   "grade": 0,
+   "rationale": "Olanzapine/clonidine; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT02763761",
+   "grade": 0,
+   "rationale": "Infliximab for immune-related colitis; nivolumab not tested.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT03389750",
+   "grade": 0,
+   "rationale": "Oxymorphone abuse potential; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT04467840",
+   "grade": 0,
+   "rationale": "Opaganib; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT04979247",
+   "grade": 0,
+   "rationale": "Oliceridine; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT05053295",
+   "grade": 2,
+   "rationale": "Immuncell-LC in combination with nivolumab (Opdivo) in gastric cancer (title); nivolumab missing from the intervention list.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v01",
+   "nct_id": "NCT06200181",
+   "grade": 0,
+   "rationale": "Olanzapine; not nivolumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT02857530",
+   "grade": 0,
+   "rationale": "Thrombopoietin; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT03162588",
+   "grade": 0,
+   "rationale": "Erythropoietin in moyamoya; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT03829345",
+   "grade": 0,
+   "rationale": "Olaparib; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT04049851",
+   "grade": 0,
+   "rationale": "Moxidectin; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT05307614",
+   "grade": 0,
+   "rationale": "Moxifloxacin bioequivalence; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT05459532",
+   "grade": 0,
+   "rationale": "Molnupiravir; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT05558176",
+   "grade": 0,
+   "rationale": "Sildenafil; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT07065409",
+   "grade": 0,
+   "rationale": "Exosomes in moyamoya; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT07875335",
+   "grade": 0,
+   "rationale": "Herbal decoction in moyamoya; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v02",
+   "nct_id": "NCT07894640",
+   "grade": 0,
+   "rationale": "Herbal formula in moyamoya; not tirzepatide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT01139359",
+   "grade": 0,
+   "rationale": "Darinaparsin; not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT02239094",
+   "grade": 0,
+   "rationale": "Lurasidone (Latuda); not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT02974049",
+   "grade": 0,
+   "rationale": "Antifilarial drugs; not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT03158805",
+   "grade": 0,
+   "rationale": "Liraglutide (Saxenda); not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT03632213",
+   "grade": 0,
+   "rationale": "Losartan; not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT04243837",
+   "grade": 0,
+   "rationale": "LYT-100 in lymphoedema; not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT04567524",
+   "grade": 0,
+   "rationale": "LYN-005 (risperidone); not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT05640193",
+   "grade": 0,
+   "rationale": "Lifileucel; not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT06878833",
+   "grade": 0,
+   "rationale": "LYN-005 (risperidone); not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v03",
+   "nct_id": "NCT07178327",
+   "grade": 0,
+   "rationale": "LYN101; not olaparib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT01271998",
+   "grade": 0,
+   "rationale": "Tedizolid; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT01514526",
+   "grade": 0,
+   "rationale": "Dovitinib; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT02636036",
+   "grade": 0,
+   "rationale": "Enadenotucirev with nivolumab; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT02636283",
+   "grade": 0,
+   "rationale": "Entresto; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT04742491",
+   "grade": 0,
+   "rationale": "HIV pre-exposure prophylaxis; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT04869943",
+   "grade": 0,
+   "rationale": "Enobosarm in HER2-negative breast cancer; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT05014139",
+   "grade": 0,
+   "rationale": "Enfortumab vedotin; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT05237349",
+   "grade": 0,
+   "rationale": "Envafolimab; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v04",
+   "nct_id": "NCT05904015",
+   "grade": 0,
+   "rationale": "Envafolimab; not trastuzumab deruxtecan.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v05",
+   "nct_id": "NCT01534247",
+   "grade": 0,
+   "rationale": "Ceftazidime-avibactam; not liraglutide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v05",
+   "nct_id": "NCT06681805",
+   "grade": 0,
+   "rationale": "Mirtazapine/morphine; not liraglutide.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT02783729",
+   "grade": 0,
+   "rationale": "Lemborexant; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT03443024",
+   "grade": 0,
+   "rationale": "Lebrikizumab; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT03746652",
+   "grade": 0,
+   "rationale": "Daratumumab; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT04818086",
+   "grade": 0,
+   "rationale": "Lemborexant; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT05594589",
+   "grade": 0,
+   "rationale": "Lemborexant; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT06093126",
+   "grade": 0,
+   "rationale": "Lemborexant for insomnia in dementia; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT06262594",
+   "grade": 0,
+   "rationale": "Lemborexant; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT06906497",
+   "grade": 0,
+   "rationale": "Lebrikizumab; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT07695285",
+   "grade": 0,
+   "rationale": "Lemborexant; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v07",
+   "nct_id": "NCT07953218",
+   "grade": 0,
+   "rationale": "Lemborexant; not lecanemab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT00908076",
+   "grade": 0,
+   "rationale": "Lubiprostone; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT01777581",
+   "grade": 0,
+   "rationale": "Milnacipran; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT03743259",
+   "grade": 0,
+   "rationale": "LuminoMark marker; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT03972488",
+   "grade": 0,
+   "rationale": "Lutathera; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT04482829",
+   "grade": 0,
+   "rationale": "Traditional Chinese medicine in lung adenocarcinoma; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT04606329",
+   "grade": 0,
+   "rationale": "LuminoMark marker; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT06468228",
+   "grade": 0,
+   "rationale": "Lutikizumab; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT06721039",
+   "grade": 0,
+   "rationale": "Quadratus lumborum block; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT07611214",
+   "grade": 0,
+   "rationale": "Voclosporin (Lupkynis); not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v08",
+   "nct_id": "NCT07962604",
+   "grade": 0,
+   "rationale": "Lutikizumab; not sotorasib.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v09",
+   "nct_id": "NCT03743298",
+   "grade": 2,
+   "rationale": "AV-MEL-1 given with anti-PD-1 therapy in metastatic melanoma (title).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v09",
+   "nct_id": "NCT04663126",
+   "grade": 0,
+   "rationale": "Imaging agent in melanoma; no PD-1 inhibitor.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v09",
+   "nct_id": "NCT04756934",
+   "grade": 2,
+   "rationale": "HX008 (pucotenlimab, an anti-PD-1 antibody) in melanoma (antibody class from domain knowledge).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v09",
+   "nct_id": "NCT06415851",
+   "grade": 1,
+   "rationale": "Anti-PD-1 antibody in colorectal cancer, not melanoma.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v09",
+   "nct_id": "NCT06491355",
+   "grade": 1,
+   "rationale": "Serplulimab (anti-PD-1) in colorectal cancer, not melanoma.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT00922584",
+   "grade": 1,
+   "rationale": "Sorafenib after EGFR-TKI failure in NSCLC; no EGFR TKI tested.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT01059305",
+   "grade": 1,
+   "rationale": "Erlotinib in cutaneous squamous cell carcinoma, not lung cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT01204307",
+   "grade": 2,
+   "rationale": "Clinical benefit with erlotinib after chemotherapy in NSCLC (title); erlotinib missing from the intervention list.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT01359436",
+   "grade": 0,
+   "rationale": "Assay to detect EGFR mutations; no TKI treatment.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT01526928",
+   "grade": 2,
+   "rationale": "Rociletinib (third-generation EGFR TKI) in mutant NSCLC.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT01998061",
+   "grade": 2,
+   "rationale": "EGFR tyrosine kinase inhibitor continued with or without chemotherapy in NSCLC.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02206763",
+   "grade": 2,
+   "rationale": "Erlotinib in EGFR-mutated NSCLC (condition written 'NSCLC').",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02272127",
+   "grade": 2,
+   "rationale": "Icotinib with chemotherapy in EGFR-mutant NSCLC (condition written 'NSCLC').",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02350361",
+   "grade": 2,
+   "rationale": "Endostatin with chemotherapy and EGFR-TKI rechallenge in lung cancer (title); TKI not named.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02879994",
+   "grade": 1,
+   "rationale": "Pembrolizumab in EGFR-mutant, TKI-naive NSCLC; no EGFR TKI tested.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02886195",
+   "grade": 2,
+   "rationale": "Erlotinib plus chemotherapy, first line, EGFR-mutant NSCLC (title).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT02929693",
+   "grade": 2,
+   "rationale": "Gefitinib with herbal decoction in advanced pulmonary adenocarcinoma.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT03071705",
+   "grade": 2,
+   "rationale": "Metformin plus TKI in EGFR-mutant non-small cell adenocarcinoma.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT03428022",
+   "grade": 2,
+   "rationale": "Apatinib combined with continued EGFR-TKI in NSCLC.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT03647956",
+   "grade": 1,
+   "rationale": "Atezolizumab/bevacizumab/chemotherapy in EGFR-mutant NSCLC; no EGFR TKI tested.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT04007835",
+   "grade": 2,
+   "rationale": "Anlotinib combined with EGFR-TKI in advanced NSCLC (title).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT04147351",
+   "grade": 1,
+   "rationale": "Atezolizumab regimen after EGFR-TKI failure in EGFR-mutant NSCLC; no EGFR TKI tested.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT05445791",
+   "grade": 2,
+   "rationale": "Metformin plus EGFR tyrosine kinase inhibitors in EGFR-mutant NSCLC (title).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v10",
+   "nct_id": "NCT06305754",
+   "grade": 1,
+   "rationale": "Sacituzumab tirumotecan versus chemotherapy in EGFR-mutant NSCLC after TKI; no EGFR TKI tested.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v11",
+   "nct_id": "NCT06614751",
+   "grade": 0,
+   "rationale": "PARG inhibitor (a different enzyme), not a PARP inhibitor.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v12",
+   "nct_id": "NCT01744236",
+   "grade": 1,
+   "rationale": "Exenatide/liraglutide in type 2 diabetes; not obesity.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v12",
+   "nct_id": "NCT02501850",
+   "grade": 1,
+   "rationale": "Liraglutide in type 2 diabetes; not obesity.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v12",
+   "nct_id": "NCT06660134",
+   "grade": 2,
+   "rationale": "GLP-1 RA-based weight management in overweight or obese patients with T2DM and AF.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT03525678",
+   "grade": 0,
+   "rationale": "Belantamab mafodotin (BCMA), not a CD38 antibody.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT04309981",
+   "grade": 0,
+   "rationale": "BCMA CAR-T, not a CD38 antibody.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT04649359",
+   "grade": 0,
+   "rationale": "Elranatamab (BCMA x CD3), not a CD38 antibody.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT04758767",
+   "grade": 2,
+   "rationale": "CID-103, an anti-CD38 antibody, in multiple myeloma.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT05239689",
+   "grade": 0,
+   "rationale": "CD38 CAR-T cells (not an antibody) in AML.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT05308225",
+   "grade": 2,
+   "rationale": "Anti-CD38 antibody-drug conjugate (STI-6129) in multiple myeloma.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT05565807",
+   "grade": 2,
+   "rationale": "Anti-CD38 antibody-drug conjugate (STI-6129) in multiple myeloma.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT06014775",
+   "grade": 1,
+   "rationale": "Anti-CD38 antibody in Evans syndrome, not myeloma.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v15",
+   "nct_id": "NCT06152575",
+   "grade": 0,
+   "rationale": "Elranatamab versus non-CD38 regimens in myeloma; no CD38 antibody listed.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v16",
+   "nct_id": "NCT01250548",
+   "grade": 0,
+   "rationale": "Apremilast in rheumatoid arthritis; not an IL-6 inhibitor.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v16",
+   "nct_id": "NCT02043548",
+   "grade": 1,
+   "rationale": "Tocilizumab (IL-6 inhibitor) in myositis, not rheumatoid arthritis.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v16",
+   "nct_id": "NCT02467504",
+   "grade": 0,
+   "rationale": "Low-dose IL-2 in rheumatoid arthritis; not an IL-6 inhibitor.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v16",
+   "nct_id": "NCT03601611",
+   "grade": 1,
+   "rationale": "Tocilizumab for checkpoint-inhibitor colitis and arthritis, not rheumatoid arthritis.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v16",
+   "nct_id": "NCT07534332",
+   "grade": 0,
+   "rationale": "Disulfiram in rheumatoid arthritis; not an IL-6 inhibitor.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT01590459",
+   "grade": 2,
+   "rationale": "VX-509 (decernotinib), an oral JAK3 inhibitor, in rheumatoid arthritis.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT01754935",
+   "grade": 2,
+   "rationale": "VX-509 (decernotinib), a JAK3 inhibitor, in rheumatoid arthritis.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT01830985",
+   "grade": 2,
+   "rationale": "VX-509 (decernotinib), a JAK3 inhibitor, in rheumatoid arthritis.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT04134728",
+   "grade": 0,
+   "rationale": "Otilimab (GM-CSF) and sarilumab (IL-6); no JAK inhibitor.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT05374785",
+   "grade": 2,
+   "rationale": "CPL409116 (a JAK/ROCK inhibitor) in rheumatoid arthritis.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT05451615",
+   "grade": 2,
+   "rationale": "Abatacept combined with a JAK inhibitor in refractory rheumatoid arthritis.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT07137598",
+   "grade": 0,
+   "rationale": "Afimkibart (anti-TL1A); not a JAK inhibitor.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v17",
+   "nct_id": "NCT07160231",
+   "grade": 2,
+   "rationale": "JAK inhibitor dose reduction in rheumatoid arthritis and related diseases.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT04899479",
+   "grade": 2,
+   "rationale": "SGLT2 inhibitor in acute myocardial infarction with heart failure listed as a condition.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT05346653",
+   "grade": 2,
+   "rationale": "SGLT2 inhibitor in acute decompensated heart failure.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT05737186",
+   "grade": 2,
+   "rationale": "SGLT2 inhibitor in HFrEF with severe renal insufficiency.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT06147271",
+   "grade": 1,
+   "rationale": "SGLT2 inhibitor in heart transplant recipients (allograft vasculopathy), not heart failure treatment.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT06350487",
+   "grade": 2,
+   "rationale": "Enavogliflozin (SGLT2 inhibitor) in HFpEF.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT06804161",
+   "grade": 1,
+   "rationale": "SGLT2 inhibitor in hypertension, not heart failure.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT07482020",
+   "grade": 1,
+   "rationale": "SGLT2 inhibitor in atrial fibrillation and hypertension, not heart failure.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v19",
+   "nct_id": "NCT04505410",
+   "grade": 0,
+   "rationale": "Fasting-mimicking diet with unspecified advanced therapy in ulcerative colitis; no TNF inhibitor named.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v19",
+   "nct_id": "NCT05684861",
+   "grade": 0,
+   "rationale": "TWEAK levels and isotretinoin in acne; not a TNF inhibitor.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v21",
+   "nct_id": "NCT01538901",
+   "grade": 1,
+   "rationale": "Actinic keratoses (precancerous skin lesions) in transplant recipients; not skin cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v21",
+   "nct_id": "NCT02534129",
+   "grade": 0,
+   "rationale": "Radiation dermatitis; not skin cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v22",
+   "nct_id": "NCT03107884",
+   "grade": 0,
+   "rationale": "Metformin and muscle health; not memory loss.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT00670748",
+   "grade": 0,
+   "rationale": "Melanoma/renal cancer T-cell therapy; 'plasma' not involved.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT00979212",
+   "grade": 0,
+   "rationale": "Lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT01041781",
+   "grade": 0,
+   "rationale": "Lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT01089998",
+   "grade": 0,
+   "rationale": "PET imaging in healthy volunteers ('plasma pharmacokinetics').",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT01282333",
+   "grade": 0,
+   "rationale": "Biliary/pancreatic/urothelial cancers; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT01356368",
+   "grade": 0,
+   "rationale": "Lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT01556347",
+   "grade": 0,
+   "rationale": "Desensitisation (bortezomib, plasmapheresis) before heart transplant; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT01647711",
+   "grade": 0,
+   "rationale": "Lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT01776684",
+   "grade": 0,
+   "rationale": "Plasma DNA analysis in lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT01997775",
+   "grade": 0,
+   "rationale": "Lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT02811354",
+   "grade": 0,
+   "rationale": "Plasma ctDNA in lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT03835520",
+   "grade": 0,
+   "rationale": "Tumour and plasma sampling in cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT04427475",
+   "grade": 0,
+   "rationale": "Lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT04603365",
+   "grade": 0,
+   "rationale": "Renal cell cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT05542485",
+   "grade": 0,
+   "rationale": "Plasma genomic testing in lung cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT05764044",
+   "grade": 0,
+   "rationale": "Plasma HPV DNA in cervical cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v23",
+   "nct_id": "NCT07272603",
+   "grade": 0,
+   "rationale": "Plasma-activated saline in bladder cancer; not plasma cell cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v24",
+   "nct_id": "NCT02866435",
+   "grade": 1,
+   "rationale": "Type 1 diabetes population, but the study concerns hypoglycaemia (low blood sugar).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v24",
+   "nct_id": "NCT03145350",
+   "grade": 0,
+   "rationale": "Diet and liver fat; not high blood sugar.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v24",
+   "nct_id": "NCT04507061",
+   "grade": 1,
+   "rationale": "Runcaciguat in CKD with high blood sugar and/or high blood pressure; diabetes not required.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v24",
+   "nct_id": "NCT04852510",
+   "grade": 0,
+   "rationale": "Polycystic ovary syndrome; not high blood sugar.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v24",
+   "nct_id": "NCT05090358",
+   "grade": 2,
+   "rationale": "Preventing high blood sugar (alpelisib-induced hyperglycaemia) in metastatic breast cancer (title).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v24",
+   "nct_id": "NCT06168812",
+   "grade": 2,
+   "rationale": "Glipizide to treat high blood sugar in pancreatic cancer (title).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v25",
+   "nct_id": "NCT02997878",
+   "grade": 0,
+   "rationale": "Sclerosing cholangitis and autoimmune hepatitis; not joint inflammation.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v25",
+   "nct_id": "NCT03552705",
+   "grade": 0,
+   "rationale": "Tranexamic acid after ACL injury; not autoimmune.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v25",
+   "nct_id": "NCT03606707",
+   "grade": 2,
+   "rationale": "Atlantoaxial joint injection for pain in rheumatoid arthritis patients (title).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v25",
+   "nct_id": "NCT04670757",
+   "grade": 0,
+   "rationale": "JAK/ROCK inhibitor in healthy volunteers.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v25",
+   "nct_id": "NCT07281456",
+   "grade": 1,
+   "rationale": "Tofacitinib in primary Sjogren disease (autoimmune, not primarily a joint disease).",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v25",
+   "nct_id": "NCT07571681",
+   "grade": 0,
+   "rationale": "Thyroiditis; not joint inflammation.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v26",
+   "nct_id": "NCT05300880",
+   "grade": 1,
+   "rationale": "Health coaching (education) in chronic heart failure; not exercise training.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v26",
+   "nct_id": "NCT06588231",
+   "grade": 1,
+   "rationale": "Exercise training in coronary heart disease, not heart failure.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v27",
+   "nct_id": "NCT03701828",
+   "grade": 1,
+   "rationale": "Weight-loss surgery in NAFLD; not a diet or lifestyle intervention.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v27",
+   "nct_id": "NCT04496895",
+   "grade": 1,
+   "rationale": "Fermented orange-peel supplement in fatty liver; a supplement, not a diet or lifestyle programme.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v28",
+   "nct_id": "NCT01569997",
+   "grade": 0,
+   "rationale": "Multidisciplinary meetings for nursing-home dementia cases; not caregiver support.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v28",
+   "nct_id": "NCT02686216",
+   "grade": 0,
+   "rationale": "PET imaging in Alzheimer disease; not caregiver support.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT00070278",
+   "grade": 0,
+   "rationale": "Neoadjuvant chemotherapy; no quality-of-life focus.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT00963729",
+   "grade": 0,
+   "rationale": "Neoadjuvant chemotherapy or letrozole; no quality-of-life focus.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT01204801",
+   "grade": 0,
+   "rationale": "Neoadjuvant chemotherapy with thermotherapy; no quality-of-life focus.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT01548209",
+   "grade": 1,
+   "rationale": "Quality of recovery (QoR-40) after breast cancer surgery: a post-surgery outcome, not quality of life itself.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT01580800",
+   "grade": 0,
+   "rationale": "Breast cancer lymphoedema registry; no quality-of-life focus.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT01945476",
+   "grade": 1,
+   "rationale": "Functional recovery after anaesthesia for breast surgery; not quality of life itself.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT01991080",
+   "grade": 0,
+   "rationale": "Colon cancer; not breast cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT02240199",
+   "grade": 1,
+   "rationale": "Persistent post-mastectomy pain in breast cancer: a post-surgery outcome, not quality of life itself.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT03240224",
+   "grade": 0,
+   "rationale": "Ablation in unresectable breast cancer; no surgery or quality-of-life focus.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT05104866",
+   "grade": 0,
+   "rationale": "Dato-DXd versus chemotherapy; no surgery or quality-of-life focus.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT05490433",
+   "grade": 1,
+   "rationale": "Robot-assisted versus open mastectomy; quality of life not among registered outcomes.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT06120595",
+   "grade": 1,
+   "rationale": "Quality of life (SF-36) after breast cancer treatment; surgery not specified.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT06215027",
+   "grade": 2,
+   "rationale": "Dance in breast cancer patients undergoing surgery, with quality of life as a registered outcome.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v29",
+   "nct_id": "NCT07957287",
+   "grade": 0,
+   "rationale": "Wisdom tooth removal; not breast cancer.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT02500121",
+   "grade": 1,
+   "rationale": "Pembrolizumab maintenance after first-line chemotherapy; not pembrolizumab versus chemotherapy.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT03083808",
+   "grade": 1,
+   "rationale": "Continuation pembrolizumab after prior PD-(L)1 benefit; not versus chemotherapy.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT03515629",
+   "grade": 1,
+   "rationale": "Pembrolizumab as comparator to cemiplimab regimens in NSCLC; not pembrolizumab versus chemotherapy.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT03898180",
+   "grade": 1,
+   "rationale": "First-line pembrolizumab plus lenvatinib in urothelial carcinoma; no chemotherapy comparator.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT05075122",
+   "grade": 1,
+   "rationale": "Pembrolizumab with UV1 vaccine in head and neck cancer; no chemotherapy comparator.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT05118724",
+   "grade": 0,
+   "rationale": "Atezolizumab in colorectal cancer; not pembrolizumab.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT05899608",
+   "grade": 1,
+   "rationale": "First-line NSCLC with pembrolizumab as comparator to ivonescimab; comparator is not chemotherapy.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v30",
+   "nct_id": "NCT06045195",
+   "grade": 1,
+   "rationale": "First-line pembrolizumab followed by chemo-immunotherapy in Hodgkin lymphoma; not versus chemotherapy.",
+   "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
   }
  ]
 }
