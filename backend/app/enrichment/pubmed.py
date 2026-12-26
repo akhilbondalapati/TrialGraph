@@ -293,7 +293,9 @@ def enrich_publications(
             )
     except Exception as exc:
         session.rollback()
-        run.status, run.error = "failed", f"{type(exc).__name__}: {exc}"[:2000]
+        body = getattr(exc, "body", None)  # SourceHTTPError: keep NCBI's explanation
+        detail = f"{type(exc).__name__}: {exc}" + (f" | body: {body}" if body else "")
+        run.status, run.error = "failed", detail[:2000]
         run.finished_at = datetime.now(UTC)
         session.commit()
         raise
