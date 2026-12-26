@@ -310,6 +310,21 @@ Per category (nDCG@10):
   held-out set of abbreviation queries (M10).
 - Natural-language queries remain the weakest category (nDCG@10 0.60–0.71).
 
+### Re-run after gene-synonym validation (enrichment run 14) — 2026-12-26
+
+Same command, labels and systems; metrics hidden until the pool was checked.
+- Every system returned the same top 10, in the same order, for all 72 queries.
+- So the pooled pairs were identical to M9 and needed no review. The rebuilt
+  `qrels-full.json` files are byte-identical to M9's.
+- Every metric in the two tables above is unchanged.
+- The query sets do not exercise the change. The gene-named queries (HER2, KRAS, BRCA1,
+  EGFR, CD38, IL-6, PD-1, GLP-1) use mappings that survived validation, and no query names a
+  dropped synonym. This shows no regression; the recall cost is measured in
+  docs/ENTITY_LINK_AUDIT.md (audit 4) instead.
+- The result files were not re-committed: apart from per-query timings, which were taken
+  without warm-up right after the enrichment and graph rebuild, they match
+  `eval-full-v1.json` and `eval-full-v2.json`.
+
 ## 2. API latency (end to end, HTTP)
 
 `benchmarks/run_latency.py`, 35 queries (`benchmarks/queries/latency.txt`) × 5 repeats,
@@ -503,6 +518,8 @@ stops it. All endpoints stay under 500 ms.
 | embed re-run, nothing to do | 17 s (reads and hashes every trial's chunks) |
 | `enrich entities` (Open Targets 26.09) | 5,824 s, 11,184 GraphQL requests at the client's 2 req/s limit. Queried 264,540 drug, 61,605 target and 21,814 disease terms; 506,642 trial–entity links; 188,258 relations kept (692,081 text-mining-only or trial-only associations dropped). Most of the time is target–disease associations, fetched per target |
 | `graph build` | 35.0 s: 421,227 nodes, 1,417,389 edges (dev corpus: 1.3 s) |
+| `enrich entities`, run 14 (gene-synonym validation, 2026-12-26) | 4,034 s, 7,704 GraphQL requests (fewer than run 13 because resolutions are cached per release). 505,238 trial–entity links (18,522 gene mentions; 1,405 unconfirmed synonym mentions dropped); 173,020 relations kept (692,198 dropped); 1,534 unlinked targets pruned |
+| `graph build` after run 14 | 70.1 s wall, 67.0 s in the build: 420,958 nodes, 1,400,747 edges. Twice build 2's time; it ran right after enrichment, and the cause was not investigated |
 
 Index maintenance for bulk loads, one run each (PubMed enrichment was running alongside):
 

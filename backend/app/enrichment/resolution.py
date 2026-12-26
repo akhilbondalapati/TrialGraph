@@ -20,8 +20,11 @@ mesh_entity        0.90  no Open Targets match: entity keyed by the MeSH id itse
 name_unique        0.80  registered name or synonym maps to exactly one entity
 name_split_unique  0.70  a combination name ("A + B") split into parts, each part
                          mapping to exactly one entity
-symbol_exact       0.60  gene symbol token in title/keywords equals a target's
-                         approved symbol or symbol synonym, not on the stop list
+symbol_exact       0.60  token with a digit that equals a target's approved symbol
+                         (hyphens ignored: IL-2 is IL2), not on the stop list
+symbol_synonym     0.50  token with a digit that equals a symbol synonym, kept only when
+                         drug-mechanism evidence confirms the same synonym -> target
+                         mapping in other trials
 =================  ====  ===========================================================
 """
 
@@ -44,9 +47,20 @@ CONFIDENCE = {
     "symbol_synonym": 0.5,
 }
 
-# Provisional symbol methods: resolved to symbol_corroborated or deleted after relations are
-# known. They are never left in the links table.
-PROVISIONAL_SYMBOL_METHODS = ("symbol_letters_approved", "symbol_letters_synonym")
+# Provisional symbol methods: resolved to symbol_corroborated (or, for a synonym, to
+# symbol_synonym) or deleted after relations are known. They are never left in the links table.
+PROVISIONAL_SYMBOL_METHODS = (
+    "symbol_letters_approved",
+    "symbol_letters_synonym",
+    "symbol_synonym_pending",
+)
+
+# A synonym that has a digit (HER2, PD-L1, CT120) becomes symbol_synonym when ChEMBL
+# mechanism evidence confirms the same synonym -> target mapping in at least this many
+# trials: a drug linked to the trial has the target as its mechanism target. Product
+# codes, trial acronyms and stages that happen to be gene synonyms (CT120, CISS2, FIGO IB2)
+# never get that evidence. Chosen before the audit as "more than one trial", not tuned.
+SYNONYM_VALIDATION_MIN_TRIALS = 2
 
 # Interventions that are never a drug entity, whatever a resolver says.
 NON_DRUG_TERMS = frozenset(
@@ -369,7 +383,11 @@ def decide_symbol(
     ``approved`` maps target id -> approved symbol. Letters-only tokens (MCI, FDG, CPAP, BET)
     collide with clinical abbreviations far more often than tokens with a digit (HER2,
     PD-L1, IL-6), so they only get a provisional method that the pipeline confirms or drops
-    once mechanism and association evidence for the same trial is known.
+    once mechanism and association evidence for the same trial is known. Synonyms with a
+    digit are provisional too: at full scale they collided with product codes and trial
+    acronyms (CT120, CISS2), so the pipeline keeps them only when drug-mechanism evidence
+    confirms the mapping (``SYNONYM_VALIDATION_MIN_TRIALS``). A hyphenated spelling of the
+    approved symbol (IL-2, IGF-1) is the approved symbol.
     """
     approved = approved or {}
     ids = [i for i in _ids(hits, "target") if token in symbols.get(i, set())]
@@ -378,7 +396,7 @@ def decide_symbol(
     if len(ids) > 1:
         return Decision(None, None, f"ambiguous: symbol of {len(ids)} targets")
     tid = ids[0]
-    is_approved = token == approved.get(tid, "").upper()
+    is_approved = _bare(token) == _bare(approved.get(tid, ""))
     if not any(ch.isdigit() for ch in token):
         method = "symbol_letters_approved" if is_approved else "symbol_letters_synonym"
         return Decision(tid, method, "letters-only token: needs corroboration")
@@ -386,4 +404,8 @@ def decide_symbol(
         return Decision(tid, "symbol_exact", "token equals the approved symbol")
     if sum(ch.isalpha() for ch in token) < 2:
         return Decision(None, None, "synonym too short to be specific")  # A14, Q10, U100
-    return Decision(tid, "symbol_synonym", "token equals a symbol synonym")
+    return Decision(tid, "symbol_synonym_pending", "symbol synonym: needs mechanism evidence")
+
+
+def _bare(symbol: str) -> str:
+    return symbol.replace("-", "").upper()

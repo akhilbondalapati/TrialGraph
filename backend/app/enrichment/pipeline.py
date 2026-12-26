@@ -35,6 +35,7 @@ from app.enrichment.opentargets import OpenTargetsClient, chunks
 from app.enrichment.resolution import (
     CONFIDENCE,
     PROVISIONAL_SYMBOL_METHODS,
+    SYNONYM_VALIDATION_MIN_TRIALS,
     Decision,
     collapse_to_parent,
     decide_disease,
@@ -696,8 +697,10 @@ def _corroborate_symbol_mentions(session: Session, stats: EnrichStats) -> None:
 
     A mention is corroborated if the target is a mechanism-of-action target of a drug linked
     to the same trial, or if the token is the target's approved symbol and the target has a
-    stored association with a condition of the same trial. Letters-only mentions without
-    corroboration are deleted.
+    stored association with a condition of the same trial. A synonym with a digit that is
+    not corroborated is kept as ``symbol_synonym`` if the same synonym -> target mapping
+    (hyphens ignored) is mechanism-corroborated in at least
+    ``SYNONYM_VALIDATION_MIN_TRIALS`` trials. Every other provisional mention is deleted.
     """
     upgraded = session.execute(
         text("""
@@ -714,15 +717,38 @@ def _corroborate_symbol_mentions(session: Session, stats: EnrichStats) -> None:
                   WHERE d.nct_id = l.nct_id AND d.role = 'condition')))"""),
         {"c": CONFIDENCE["symbol_corroborated"]},
     ).rowcount  # type: ignore[attr-defined]
-    dropped = session.execute(
-        text("""DELETE FROM trial_entity_links
-                WHERE role = 'mentioned_target' AND method = ANY(:m)"""),
-        {"m": list(PROVISIONAL_SYMBOL_METHODS)},
+    validated = session.execute(
+        text("""
+        WITH v AS (  -- synonym -> target mappings confirmed by a linked drug's mechanism
+          SELECT replace(upper(l.source_value), '-', '') AS tok, l.entity_id
+          FROM trial_entity_links l
+          WHERE l.role = 'mentioned_target' AND l.method = 'symbol_corroborated'
+            AND EXISTS (SELECT 1 FROM trial_entity_links d
+                        JOIN entity_relations r ON r.subject_id = d.entity_id
+                         AND r.predicate = 'targets' AND r.object_id = l.entity_id
+                        WHERE d.nct_id = l.nct_id AND d.role = 'intervention')
+          GROUP BY 1, 2 HAVING count(DISTINCT l.nct_id) >= :k)
+        UPDATE trial_entity_links l SET method = 'symbol_synonym', confidence = :c
+        FROM v
+        WHERE l.role = 'mentioned_target' AND l.method = 'symbol_synonym_pending'
+          AND v.entity_id = l.entity_id AND v.tok = replace(upper(l.source_value), '-', '')"""),
+        {"k": SYNONYM_VALIDATION_MIN_TRIALS, "c": CONFIDENCE["symbol_synonym"]},
     ).rowcount  # type: ignore[attr-defined]
+    dropped = Counter(
+        session.scalars(
+            text("""DELETE FROM trial_entity_links
+                    WHERE role = 'mentioned_target' AND method = ANY(:m) RETURNING method"""),
+            {"m": list(PROVISIONAL_SYMBOL_METHODS)},
+        )
+    )
     key = "mentioned_target:title/keywords"
     stats.decisions.setdefault(key, {})
     stats.decisions[key]["corroborated_after_relations"] = upgraded
-    stats.decisions[key]["dropped_letters_only_uncorroborated"] = dropped
+    stats.decisions[key]["synonym_validated_by_other_trials"] = validated
+    stats.decisions[key]["dropped_letters_only_uncorroborated"] = (
+        dropped["symbol_letters_approved"] + dropped["symbol_letters_synonym"]
+    )
+    stats.decisions[key]["dropped_synonym_unvalidated"] = dropped["symbol_synonym_pending"]
 
 
 def _prune_unlinked_entities(session: Session, stats: EnrichStats) -> None:

@@ -18,6 +18,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-method", type=int, default=25)
     ap.add_argument("--seed", type=float, default=0.42)
+    ap.add_argument(
+        "--method", action="append", help="only these link methods (repeatable); default all"
+    )
     args = ap.parse_args()
     with session_scope() as s:
         s.execute(text("SELECT setseed(:x)"), {"x": args.seed})
@@ -31,8 +34,9 @@ def main() -> None:
             SELECT r.role, r.method, r.nct_id, r.source_value, r.canonical_id, r.name,
                    t.brief_title
             FROM ranked r JOIN trials t USING (nct_id)
-            WHERE rn <= :n ORDER BY r.role, r.method, r.nct_id"""),
-            {"n": args.per_method},
+            WHERE rn <= :n AND (CAST(:m AS text[]) IS NULL OR r.method = ANY(:m))
+            ORDER BY r.role, r.method, r.nct_id"""),
+            {"n": args.per_method, "m": args.method},
         ).all()
     current = None
     for r in rows:

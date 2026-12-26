@@ -212,6 +212,42 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
   preload and preload failure); ruff, ruff format, mypy and `alembic check` → clean.
   Frontend lint and `tsc -b` → clean; `npm test` → 21 passed; `npm run build` → clean.
 
+### M9 follow-up — Gene-synonym validation (verified 2026-12-26)
+- **Why:** audit 3 found `symbol_synonym` at 21/25. Gene synonyms that look like codes were
+  linked without corroboration: product codes (CT120), trial acronyms (CISS2), enzyme
+  names (CPG2).
+- **Rule** (`decide_symbol`, `_corroborate_symbol_mentions`, ADR 0005):
+  - A hyphenated spelling of the approved symbol (IL-2, IGF-1) counts as the approved
+    symbol.
+  - Any other synonym with a digit is provisional. It is kept as `symbol_synonym` only when
+    a linked drug's ChEMBL mechanism confirms the same synonym → target mapping in at least
+    2 trials; in the trial itself, that evidence makes it `symbol_corroborated`.
+  - The threshold was set before the audit and not tuned.
+- **Enrichment run 14** (67 min, 7,704 requests):
+  - Gene-mention links: 18,522 (was 19,926). `symbol_synonym` 3,266 (was 5,630),
+    `symbol_exact` 4,895 (was 4,182), `symbol_corroborated` 10,361 (was 10,114).
+  - 1,405 unconfirmed synonym mentions were dropped.
+  - 269 fewer targets are linked, so their associations went too: entity relations fell to
+    173,020.
+  - Graph rebuilt: 420,958 nodes, 1,400,747 edges, 70 s. `ENGLISH_COLLISIONS` was
+    regenerated: 271 → 240 words.
+- **Audit 4** (blind, 150 links, AI reviewer; docs/ENTITY_LINK_AUDIT.md):
+  - Kept `symbol_synonym`: 47/50 (0.94 [0.84, 0.98]). All three errors are the CYP3A
+    subfamily.
+  - `symbol_exact`: 47/50. Approved symbols collide with codes (PEX10, CR1, PI3); that
+    error rate already existed before this change.
+  - Dropped links: 37/50 were correct. The rule removes about 370 wrong links at the cost
+    of about 1,050 correct ones: CD markers, PD-L2, NKG2D, C1-INH, and disease names that
+    are also gene aliases.
+- **Retrieval:** both full-corpus query sets were re-run with metrics hidden.
+  - Every system returned identical top-10 rankings, with no new pairs to review.
+  - All metrics are unchanged from M9.
+  - The eval cannot see this change: no query names a dropped synonym, so it shows no
+    regression but does not measure the recall loss.
+- **Checks:** backend `uv run pytest` → 164 passed (new: hyphenated approved symbol,
+  provisional digit synonyms; the pipeline fixture now covers validated, single-trial and
+  never-confirmed synonyms); ruff, ruff format and mypy → clean.
+
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
 |---|---|---|
@@ -233,20 +269,21 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 The roadmap targets (50k+ trials, 100k+ entities, 250k+ relationships, P@10 ≥ 0.80 and
 P95 < 500 ms at that scale) are **not yet met or measured**.
 
-## Measured results (full corpus, 188,028 trials, M9)
+## Measured results (full corpus, 188,028 trials, M9; entities from run 14)
 | metric | value | source |
 |---|---|---|
 | trials / publications | 188,028 / 218,513 | `/statistics` |
-| entities: diseases / drugs / targets | 4,842 / 7,431 / 2,413 (14,686) | enrichment run 13 |
-| trial–entity links / entity relations | 506,642 / 188,258 | same |
-| graph: nodes / direct edges / inferred edges | 421,227 / 1,307,199 / 110,190 | graph build 2 |
+| entities: diseases / drugs / targets | 4,842 / 7,431 / 2,144 (14,417) | enrichment run 14 |
+| trial–entity links / entity relations | 505,238 / 173,020 | same |
+| graph: nodes / direct edges / inferred edges | 420,958 / 1,290,557 / 110,190 | graph build after run 14 |
 | hybrid_minilm+ent P@10 / nDCG@10, v1 (42 q) | 0.969 / 0.910 | benchmarks/results/eval-full-v1.json |
 | hybrid_minilm+ent P@10 / nDCG@10, v2 (30 q) | 0.967 / 0.898 | benchmarks/results/eval-full-v2.json |
 | HTTP warm p95, hybrid + entities, concurrency 1 / 4 | 292 ms / 438 ms | benchmarks/results/latency-full-entities-c*.json |
 | HTTP warm p95, lexical / semantic, concurrency 1 | 233 ms / 28 ms | benchmarks/results/latency-full-c1.json |
 | graph endpoints warm p95 (neighbours / subgraph / paths) | 10 / 83 / ≤ 302 ms | benchmarks/results/latency-graph-full-c1.json |
 | first hybrid request after API start | 0.53 s (model preloaded) | manual, 2026-12-25 |
-| entity link precision, audit 3 | 220/225 (Wilson 95%: 0.95–0.99) | docs/ENTITY_LINK_AUDIT.md |
+| entity link precision, audit 3 (run 13, all methods) | 220/225 (Wilson 95%: 0.95–0.99) | docs/ENTITY_LINK_AUDIT.md |
+| `symbol_synonym` / `symbol_exact` precision, audit 4 (run 14) | 47/50 / 47/50 (Wilson 95%: 0.84–0.98 each) | same |
 
 **Roadmap targets**, as measured:
 - **50k+ trials: met** (188,028).
@@ -255,13 +292,13 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   P@10 is easy at this scale (BENCHMARKS section 1c).
 - **P95 < 500 ms: met** for every search mode at concurrency 1 and 4, and for the graph
   endpoints, on one machine with one API worker.
-- **100k+ entities: not met.** 14,686 biomedical entities are stored. Only entities that
+- **100k+ entities: not met.** 14,417 biomedical entities are stored. Only entities that
   trials link to are kept (ADR 0005); the resolver knows far more terms (273k drug names
   cached) but storing them would add entities nothing uses. Counting trials and
-  publications as graph nodes gives 421,227, which is not what the target means.
+  publications as graph nodes gives 420,958, which is not what the target means.
 - **250k+ relationships: met for graph edges, not for entity–entity relations.** There are
-  1.31M direct edges: trial–entity links, citations, publication–disease and entity
-  relations. Source-asserted entity–entity relations number 188,258, after dropping 692k
+  1.29M direct edges: trial–entity links, citations, publication–disease and entity
+  relations. Source-asserted entity–entity relations number 173,020, after dropping 692k
   text-mining-only or trial-only associations, which was deliberate.
 
 ## Technical decisions
@@ -296,7 +333,7 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   - Drug classes without a gene alias ("anti-amyloid", "tyrosine kinase") are not
     recognized.
   - "SGLT2 inhibitor heart failure" got worse (lexical nDCG@10 0.49 → 0.37).
-  - The list of target aliases that are also English words (`ENGLISH_COLLISIONS`, 271
+  - The list of target aliases that are also English words (`ENGLISH_COLLISIONS`, 240
     words) must be regenerated after each `enrich entities`
     (`scripts/english_collisions.py --write`).
 - Knowledge graph:
@@ -319,9 +356,12 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
 - **Found at full scale (M9), not fixed:**
   - The query "AD" scores 0 for every system: "AD-221"-style product codes tokenize to
     "ad". It is a used test query, so a fix needs new held-out abbreviation queries.
-  - Gene synonyms that look like codes (CPG2, CISS2, CT120) are linked without
-    corroboration. `symbol_synonym` precision is 21/25 (audit 3); the likely fix is to
-    require corroboration for non-approved synonyms, which needs an enrichment re-run.
+  - Gene synonyms: fixed after M9 by mechanism validation (see "M9 follow-up"). That fix
+    drops correct synonyms that no drug's mechanism confirms: about 1,050 links, such as
+    CD8, PD-L2 and NKG2D.
+  - Approved gene symbols that are short or code-like are linked without corroboration and
+    collide with product codes and abbreviations (PEX10, CR1, PI3; audit 4,
+    `symbol_exact` 47/50).
   - Graph path search p95 ≈ 300 ms (hub expansion).
   - `/statistics` takes about 5 s on the first request after any database write.
   - BGE-small and PubMedBERT embeddings cover only the 9,869 dev chunks.
@@ -342,6 +382,9 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
 ## Next actions
 - M10 (docs/ROADMAP.md): Playwright end-to-end tests, accessibility pass, security review,
   deployment docs, architecture diagrams, final analysis.
+- Gene-mention recall: decide whether CD-marker tokens (CD8, CD138) may skip mechanism
+  validation, and whether short approved symbols need corroboration. Either change needs
+  a fresh audit seed, because audit 4 suggested both.
 - Before further retrieval changes: write a new held-out query set (including
   abbreviations such as "AD") and, ideally, have labels checked by a person with domain
   knowledge.
