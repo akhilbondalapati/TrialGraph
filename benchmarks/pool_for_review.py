@@ -20,11 +20,16 @@ def main() -> None:
     ap.add_argument("--split", default="dev")
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--set", dest="query_set", default="v1", choices=["v1", "v2"])
+    ap.add_argument(
+        "--qrels",
+        default="qrels.json",
+        help="labels file in the query-set folder; qrels-*.json files are git-ignored (regenerable)",
+    )
     ap.add_argument("--results", default=None, help="results file (default: per set/split)")
     args = ap.parse_args()
     base = HERE / "eval" if args.query_set == "v1" else HERE / "eval" / "v2"
     queries = {q["id"]: q for q in json.loads((base / "queries.json").read_text())["queries"]}
-    qrels = json.loads((base / "qrels.json").read_text())["qrels"]
+    qrels = json.loads((base / args.qrels).read_text())["qrels"]
     name = f"eval-{args.split}.json" if args.query_set == "v1" else f"eval-v2-{args.split}.json"
     rpath = Path(args.results) if args.results else HERE / "results" / name
     results = json.loads(rpath.read_text())["results"]

@@ -33,3 +33,6 @@ benchmarks/results/raw/
 .DS_Store
 .idea/
 .vscode/
+
+# full-corpus relevance labels: regenerable with benchmarks/build_qrels.py --qrels qrels-full.json
+benchmarks/eval/**/qrels-*.json
