@@ -92,5 +92,9 @@ search.
 - **Relations are source-asserted** (`targets` from ChEMBL mechanisms, `associated_with`
   from Open Targets direct scores), with per-datasource scores and evidence references in
   JSONB. Each run rebuilds links and relations and prunes entities nothing needs.
+- **Planner costs for SSD storage.** Migration 0008 sets `random_page_cost = 1.1` on the
+  database. With the default of 4, broad full-text queries fell back to sequential scans
+  that read every tsvector from TOAST, 2–13× slower than the GIN bitmap plan at 188k trials
+  (ADR 0008, docs/BENCHMARKS.md section 5). Reset it on spinning disks.
 - **Graph as a derived edge table**, not a graph database (ADR 0006). Inferred edges are
   stored with `inferred = true`, and traversal excludes them unless asked.

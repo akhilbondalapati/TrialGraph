@@ -15,15 +15,15 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | # | Milestone | Status |
 |---|---|---|
 | 1 | Foundation | ✅ done |
-| 2 | ClinicalTrials.gov ingestion | ✅ done (dev profile; full profile implemented, not yet run) |
+| 2 | ClinicalTrials.gov ingestion | ✅ done (dev profile; full profile run in M9) |
 | 3 | Lexical search + API | ✅ done |
 | 4 | Embeddings + semantic search | ✅ done |
 | 5 | Hybrid search + evaluation | ✅ done, except entity-aware boosts (moved to M6, which needs entity resolution) |
 | 6 | PubMed / Open Targets enrichment, entity resolution | ✅ done (entity-aware search boosts deferred to M7, see below) |
 | 7 | Knowledge graph + API | ✅ done (graph-enhanced retrieval measured on a new held-out set) |
 | 8 | Frontend | ✅ done |
-| 9 | Scaling and optimization | ⏳ next |
-| 10 | see docs/ROADMAP.md | not started |
+| 9 | Scaling and optimization | ✅ done |
+| 10 | Production readiness (docs/ROADMAP.md) | ⏳ next |
 
 ### M1 — Foundation (verified 2026-12-25)
 - `uv run pytest` → 4 passed (includes `/ready` against a migrated Postgres).
@@ -164,6 +164,54 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
   - a duplicated "N/A" phase bar;
   - the fan-out and phase-facet bugs above.
 
+### M9 — Scaling and optimization (verified 2026-12-25)
+- **Full corpus:** `ingest full` loaded every interventional drug or biological study that
+  started in 2008 or later: 185,786 records, 0 rejected, 583 s. The corpus is now 188,028
+  trials (7 GB database).
+  - PubMed: 218,513 publications stored. One run stopped on a transient NCBI HTTP 400 and
+    the next resumed from the stored set; failed runs now keep the response body.
+  - MiniLM embeddings: 385,638 chunks.
+  - Open Targets enrichment (run 13, 1.6 h): 14,686 entities, 506,642 trial–entity links,
+    188,258 relations.
+  - Graph build 2: 421,227 nodes, 1,417,389 edges, 35 s.
+  - BGE-small and PubMedBERT were not re-embedded; they still cover only the dev chunks.
+- **Profiling and tuning** (docs/BENCHMARKS.md section 5, ADR 0008):
+  - `EXPLAIN ANALYZE` showed broad lexical queries switching to sequential scans over
+    TOAST. Migration 0008 sets `random_page_cost = 1.1`, which keeps them on the GIN
+    index: "cancer" ranks in 91 ms instead of 223 ms, and counts in 26 ms instead of 347 ms.
+  - `/statistics` (5.1 s at full scale) is cached until any table's write counters change.
+  - The API loads the default model at startup: the first hybrid request takes 0.53 s,
+    down from 6.1 s.
+  - `embed --rebuild-index` drops and rebuilds HNSW for bulk loads; the alternative,
+    inserting into the live index, costs 1.14 ms per chunk against 0.19 ms.
+  - `ENGLISH_COLLISIONS` was regenerated from the full entity set by a new script
+    (97 → 271 words).
+- **Cold vs. warm latency**, HTTP, 35 queries, one API worker:
+  - Warm p95 at concurrency 1: lexical 233 ms, semantic 28 ms, hybrid with entities
+    292 ms. At concurrency 4: 326, 61 and 438 ms.
+  - Process-cold passes (no cached query embedding) and a pass right after a PostgreSQL
+    restart are in BENCHMARKS section 2; hybrid's first pass after the restart had
+    p95 395 ms.
+  - Graph endpoints: p95 ≤ 302 ms.
+- **Retrieval at full scale** (BENCHMARKS section 1c):
+  - Every system was run blind, then 325 newly pooled rule-0 results were reviewed
+    (Claude, AI reviewer), then all systems were scored once.
+  - API default P@10: 0.969 (v1), 0.967 (v2). P@10 is inflated at this scale because
+    queries have thousands of relevant trials. Both test splits had been used before.
+  - The entity signal still helps the v2 query types (+0.12 nDCG@10, p = 0.003).
+  - New failure: the query "AD" scores 0 because of "AD-nnn" product codes.
+- **Entity link audit 3** (fresh seed, all methods): 220/225 correct. `symbol_synonym`
+  fell to 21/25: gene synonyms that look like codes collide with trial acronyms and
+  product codes.
+- **Frontend at scale:** search (395 ms in the browser), analytics and the pembrolizumab
+  graph hub were checked in a browser against the full corpus. One bug found and fixed:
+  the enrollment chart clipped its "100,000" tick. The spinner's model-load hint was
+  removed.
+- **Checks at the end of M9:** backend `uv run pytest` → 162 passed (new: index drop and
+  rebuild, SSD planner setting, statistics cache and fingerprint, PubMed error body, model
+  preload and preload failure); ruff, ruff format, mypy and `alembic check` → clean.
+  Frontend lint and `tsc -b` → clean; `npm test` → 21 passed; `npm run build` → clean.
+
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
 |---|---|---|
@@ -185,6 +233,37 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 The roadmap targets (50k+ trials, 100k+ entities, 250k+ relationships, P@10 ≥ 0.80 and
 P95 < 500 ms at that scale) are **not yet met or measured**.
 
+## Measured results (full corpus, 188,028 trials, M9)
+| metric | value | source |
+|---|---|---|
+| trials / publications | 188,028 / 218,513 | `/statistics` |
+| entities: diseases / drugs / targets | 4,842 / 7,431 / 2,413 (14,686) | enrichment run 13 |
+| trial–entity links / entity relations | 506,642 / 188,258 | same |
+| graph: nodes / direct edges / inferred edges | 421,227 / 1,307,199 / 110,190 | graph build 2 |
+| hybrid_minilm+ent P@10 / nDCG@10, v1 (42 q) | 0.969 / 0.910 | benchmarks/results/eval-full-v1.json |
+| hybrid_minilm+ent P@10 / nDCG@10, v2 (30 q) | 0.967 / 0.898 | benchmarks/results/eval-full-v2.json |
+| HTTP warm p95, hybrid + entities, concurrency 1 / 4 | 292 ms / 438 ms | benchmarks/results/latency-full-entities-c*.json |
+| HTTP warm p95, lexical / semantic, concurrency 1 | 233 ms / 28 ms | benchmarks/results/latency-full-c1.json |
+| graph endpoints warm p95 (neighbours / subgraph / paths) | 10 / 83 / ≤ 302 ms | benchmarks/results/latency-graph-full-c1.json |
+| first hybrid request after API start | 0.53 s (model preloaded) | manual, 2026-12-25 |
+| entity link precision, audit 3 | 220/225 (Wilson 95%: 0.95–0.99) | docs/ENTITY_LINK_AUDIT.md |
+
+**Roadmap targets**, as measured:
+- **50k+ trials: met** (188,028).
+- **P@10 ≥ 0.80: met** by every system except semantic-only on v2. This rests on
+  rule-based labels plus AI review, on queries whose test splits were already used, and
+  P@10 is easy at this scale (BENCHMARKS section 1c).
+- **P95 < 500 ms: met** for every search mode at concurrency 1 and 4, and for the graph
+  endpoints, on one machine with one API worker.
+- **100k+ entities: not met.** 14,686 biomedical entities are stored. Only entities that
+  trials link to are kept (ADR 0005); the resolver knows far more terms (273k drug names
+  cached) but storing them would add entities nothing uses. Counting trials and
+  publications as graph nodes gives 421,227, which is not what the target means.
+- **250k+ relationships: met for graph edges, not for entity–entity relations.** There are
+  1.31M direct edges: trial–entity links, citations, publication–disease and entity
+  relations. Source-asserted entity–entity relations number 188,258, after dropping 692k
+  text-mining-only or trial-only associations, which was deliberate.
+
 ## Technical decisions
 - ADR 0001: sync SQLAlchemy + psycopg 3.
 - ADR 0002: weighted tsvector + IDF-weighted `ts_rank` instead of an external engine.
@@ -198,6 +277,8 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   with batched SQL per level; inferred edges are stored, flagged, and off by default.
 - ADR 0007: entity-aware ranking as one more rank-fused list, scaled by query coverage;
   default on after the held-out v2 test.
+- ADR 0008: SSD planner costs, `/statistics` cache keyed on write counters, model preload,
+  opt-in HNSW rebuild for bulk loads; two-stage lexical ranking deferred.
 - ADR 0005: identifier-first entity resolution, exact matches only and verified locally;
   gene mentions need specificity or corroboration; associations need non-text-mining
   evidence; only entities that trials need are stored.
@@ -215,8 +296,9 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   - Drug classes without a gene alias ("anti-amyloid", "tyrosine kinase") are not
     recognized.
   - "SGLT2 inhibitor heart failure" got worse (lexical nDCG@10 0.49 → 0.37).
-  - The list of target aliases that are also English words (`ENGLISH_COLLISIONS`, 97
-    words) comes from the dev entity set and must be regenerated when the corpus grows.
+  - The list of target aliases that are also English words (`ENGLISH_COLLISIONS`, 271
+    words) must be regenerated after each `enrich entities`
+    (`scripts/english_collisions.py --write`).
 - Knowledge graph:
   - Publication `about` edges reach only diseases: drugs and targets have no MeSH xrefs.
   - `graph build` must be re-run after every `enrich entities` (`/graph/stats` shows the
@@ -234,15 +316,23 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   adding weak edges.
 - `.env.example` NCBI variables are Compose-level names (mapped to `TRIALGRAPH_NCBI_*` in
   docker-compose.yml). Local runs need the prefixed names; the file now says so.
-- The model loads on the first semantic request (6.1 s). Preloading at startup is planned
-  for M9.
+- **Found at full scale (M9), not fixed:**
+  - The query "AD" scores 0 for every system: "AD-221"-style product codes tokenize to
+    "ad". It is a used test query, so a fix needs new held-out abbreviation queries.
+  - Gene synonyms that look like codes (CPG2, CISS2, CT120) are linked without
+    corroboration. `symbol_synonym` precision is 21/25 (audit 3); the likely fix is to
+    require corroboration for non-approved synonyms, which needs an enrichment re-run.
+  - Graph path search p95 ≈ 300 ms (hub expansion).
+  - `/statistics` takes about 5 s on the first request after any database write.
+  - BGE-small and PubMedBERT embeddings cover only the 9,869 dev chunks.
+  - Corpus selection: trials that started before 2008 come only from the dev profile, so
+    the start-year chart jumps at 2008. That reflects the selection, not the registry.
 - **Frontend gaps:**
   - No Playwright end-to-end tests yet (M10); page tests mock the API.
   - The accessibility pass (M10) has not been done. The graph canvas has text
     alternatives, but the explorer is not fully usable by keyboard alone (no
     keyboard-driven expansion).
   - Light mode only.
-  - `/statistics` is uncached (87 ms).
   - "Most studied genes" counts trials via drug mechanisms, so drugs acting on gene
     families (taxanes on tubulins) fill much of the top 15. This is accurate, but less
     informative than it could be.
@@ -250,6 +340,8 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   before any redistribution of data (docs/DATA_SOURCES.md).
 
 ## Next actions
-- M9: scale to ≥50k trials (`ingest full`), then re-run enrichment, the graph build and
-  every benchmark. That includes regenerating `ENGLISH_COLLISIONS` and checking the
-  frontend at that size (facets, `/statistics` latency, graph hub limits).
+- M10 (docs/ROADMAP.md): Playwright end-to-end tests, accessibility pass, security review,
+  deployment docs, architecture diagrams, final analysis.
+- Before further retrieval changes: write a new held-out query set (including
+  abbreviations such as "AD") and, ideally, have labels checked by a person with domain
+  knowledge.
