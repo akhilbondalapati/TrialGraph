@@ -4,7 +4,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 UV_LINK_M
 COPY --from=ghcr.io/astral-sh/uv:0.14 /uv /usr/local/bin/uv
 WORKDIR /app
 
-# Dependencies first (cached layer). INSTALL_ML=1 adds sentence-transformers (CPU torch).
+# Dependencies first (cached layer). INSTALL_ML=1 adds sentence-transformers and CPU-only torch
+# (pyproject.toml pins Linux torch to the PyTorch CPU index).
 ARG INSTALL_ML=0
 COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
