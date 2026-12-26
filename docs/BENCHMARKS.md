@@ -274,6 +274,32 @@ Search with and without the entity signal (`run_latency.py --entities both`, 35 
 The "on" passes ran after the "off" passes, so their cold numbers (in the JSON) reuse cached
 query embeddings and are not comparable. Use the warm columns.
 
+**Re-measured after the M8 fan-out change** (relationship types interleaved, one extra
+window function), same workload and seed (`latency-graph-m8-c1.json`):
+
+| endpoint | warm p50 ms | warm p95 ms | warm p99 ms | warm max ms |
+|---|---|---|---|---|
+| `/graph/neighbors` | 2.4 | 4.3 | 7.2 | 22.8 |
+| `/graph/subgraph` | 7.4 | 36.9 | 44.1 | 47.8 |
+| `/graph/path` drug → disease | 7.0 | 32.3 | 53.8 | 53.8 |
+| `/graph/path` target → disease | 5.4 | 35.9 | 48.7 | 48.7 |
+| `/graph/path` trial → trial | 8.2 | 12.5 | 29.6 | 29.6 |
+| `/entities?q=` | 9.2 | 13.0 | 14.7 | 14.7 |
+
+Path outcomes were identical to the M7 run (same paths found, all exhaustive). The p95
+values moved by +2 to +11 ms; with 60 warm samples per row, this single run cannot separate
+the change from run-to-run variation. `/statistics` (the analytics page) takes 87 ms warm
+(6 sequential calls, 86–88 ms); it is uncached.
+
+## 2c. Frontend bundle (M8, `npm run build`)
+
+| chunk | size | gzip |
+|---|---|---|
+| main (search, trial detail, layout) | 330 kB | 103 kB |
+| graph explorer (Cytoscape.js), loaded on demand | 466 kB | 147 kB |
+| analytics (Recharts), loaded on demand | 425 kB | 120 kB |
+| CSS | 26 kB | 6 kB |
+
 ## 3. Indexes and storage (dev corpus)
 
 | object | size |

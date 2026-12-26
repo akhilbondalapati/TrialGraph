@@ -60,7 +60,11 @@ Option 4.
   uses a derived edge.
 - **Traversal runs in Python over batched SQL**, one query per BFS level, with:
   - a visited set (no cycles);
-  - a per-node fan-out limit for expansion (hubs such as "breast neoplasm", 598 trials);
+  - a per-node fan-out limit for expansion (hubs such as "breast neoplasm", 598 trials).
+    Since M8 the limit interleaves relationship types: the best edge of each predicate,
+    then the second best of each, and so on. Ranking purely by strength let 32k scored
+    disease associations crowd out a gene's drugs and trials (found in the explorer on
+    KRAS);
   - node and scanned-edge budgets;
   - flags in the response whenever a limit was hit (`truncated`, `capped`).
   A path search that hit a limit reports `exhaustive: false`, so "no path found" is never

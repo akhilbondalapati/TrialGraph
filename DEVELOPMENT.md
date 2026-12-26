@@ -21,8 +21,9 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | 5 | Hybrid search + evaluation | ✅ done, except entity-aware boosts (moved to M6, which needs entity resolution) |
 | 6 | PubMed / Open Targets enrichment, entity resolution | ✅ done (entity-aware search boosts deferred to M7, see below) |
 | 7 | Knowledge graph + API | ✅ done (graph-enhanced retrieval measured on a new held-out set) |
-| 8 | Frontend | ⏳ next |
-| 9–10 | see docs/ROADMAP.md | not started |
+| 8 | Frontend | ✅ done |
+| 9 | Scaling and optimization | ⏳ next |
+| 10 | see docs/ROADMAP.md | not started |
 
 ### M1 — Foundation (verified 2026-12-25)
 - `uv run pytest` → 4 passed (includes `/ready` against a migrated Postgres).
@@ -111,6 +112,58 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
   - neighbours 4.1 ms, subgraph 34 ms, paths 11–28 ms, entity search 13 ms;
   - the search entity signal adds 1–2 ms.
 
+### M8 — Frontend (verified 2026-12-25)
+- **Search workspace** (`/`): the whole state lives in the URL (query, mode, filters, page,
+  entity ranking, query parsing), so a result list can be shared and the back button works.
+  - The query interpretation is shown: filters read from the query (shown checked and
+    locked in the sidebar, with "search the words literally" to undo them), recognized
+    entities linking to the graph, and an entity-ranking switch with its query coverage.
+  - Each result has a "Why this result" panel: per-retriever ranks, matched terms by
+    field, entity links and signals.
+  - Facet counts are labelled with the number of ranked candidates they cover.
+- **Trial detail** (`/trials/:nct`): registry facts, design, eligibility, outcomes, sites
+  and publications. Linked entities show the registry text, resolution method and
+  confidence of each link.
+- **Graph explorer** (`/graph`), with Cytoscape.js:
+  - neighbourhood and connection (shortest-path) modes, with filters for inferred edges,
+    node types, relationships and minimum confidence;
+  - truncation notices from the API's limits; double-click to expand a node;
+  - node and edge panels with provenance and evidence links;
+  - inferred edges dashed and labelled, with a note that they say nothing about efficacy;
+  - a text alternative to the canvas: a node list, plus each selected node's connections
+    as buttons.
+  - Node identity uses colour and shape. The five colours were run through the dataviz
+    palette validator: the earlier trial-blue/gene-violet pair was indistinguishable
+    under deuteranopia (ΔE 0.4). The new set passes all-pairs (CVD ΔE 8.3, normal 17.2).
+- **Analytics** (`/analytics`), with Recharts:
+  - totals, enrichment coverage, graph edges (direct vs inferred), phase, status, start
+    year, enrollment, top conditions, countries, sponsors, drugs and genes;
+  - link methods and source freshness;
+  - every chart has a table view and per-bar tooltips; drug and gene bars open the graph.
+- **Backend changes made for the frontend**, each with tests:
+  - typed `/statistics` (coverage, entity, link and graph aggregates; drops a count of a
+    table that no longer existed);
+  - `facets.pool_size`;
+  - `trialgraph api-types`, which writes `frontend/src/api/schema.ts` from the OpenAPI
+    schema; a test fails when it is stale (openapi-typescript needs TypeScript 5);
+  - two bugs found while building the UI, both fixed with regression tests:
+    - per-node fan-out let one relationship type crowd out the others (KRAS showed only
+      diseases);
+    - the phase facet counted no-phase trials as `NA` while the `NA` filter excluded
+      them; there is now a separate `NONE` key.
+- **Checks**: backend `uv run pytest` → 155 passed; ruff, ruff format and mypy → clean.
+  Frontend `npm run lint`, `tsc -b` → clean; `npm test` → 19 passed (URL state, graph
+  helpers, formatting, page tests with a mocked API). Two mutations (locked query filter,
+  inferred-edge flag) were each caught by a test. `npm run build` → clean.
+- **Manual check** of every page in a browser against the running API on the dev corpus:
+  search ("Keytruda phase 3 lung cancer in Spain"), trial NCT06793215, the KRAS
+  neighbourhood with provenance of "SOTORASIB targets KRAS", the SEMAGLUTIDE →
+  Alzheimer disease connection, and analytics. Problems seen there were fixed:
+  - interventions rendered as `[object Object]`;
+  - the lead sponsor was listed again as a collaborator;
+  - a duplicated "N/A" phase bar;
+  - the fan-out and phase-facet bugs above.
+
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
 |---|---|---|
@@ -183,12 +236,20 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   docker-compose.yml). Local runs need the prefixed names; the file now says so.
 - The model loads on the first semantic request (6.1 s). Preloading at startup is planned
   for M9.
+- **Frontend gaps:**
+  - No Playwright end-to-end tests yet (M10); page tests mock the API.
+  - The accessibility pass (M10) has not been done. The graph canvas has text
+    alternatives, but the explorer is not fully usable by keyboard alone (no
+    keyboard-driven expansion).
+  - Light mode only.
+  - `/statistics` is uncached (87 ms).
+  - "Most studied genes" counts trials via drug mechanisms, so drugs acting on gene
+    families (taxanes on tubulins) fill much of the top 15. This is accurate, but less
+    informative than it could be.
 - ClinicalTrials.gov terms page is JS-rendered and was not machine-verified. Re-read it
   before any redistribution of data (docs/DATA_SOURCES.md).
 
 ## Next actions
-- M8: frontend. Search workspace (with the entity interpretation and explanations), trial
-  detail, graph explorer (Cytoscape.js over `/graph/subgraph` and `/graph/path`, inferred
-  edges styled distinctly), analytics (Recharts).
-- M9: scale to ≥50k trials, then re-measure everything, including regenerating
-  `ENGLISH_COLLISIONS`.
+- M9: scale to ≥50k trials (`ingest full`), then re-run enrichment, the graph build and
+  every benchmark. That includes regenerating `ENGLISH_COLLISIONS` and checking the
+  frontend at that size (facets, `/statistics` latency, graph hub limits).
