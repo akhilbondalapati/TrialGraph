@@ -1,5 +1,6 @@
 from app.enrichment.pipeline import uninvert_mesh
 from app.enrichment.resolution import (
+    PROVISIONAL_SYMBOL_METHODS,
     Decision,
     collapse_to_parent,
     decide_disease,
@@ -98,10 +99,26 @@ def test_symbol_must_be_an_approved_or_synonym_symbol() -> None:
     symbols = {"ENSG_PDCD1": {"PDCD1", "PD-1", "PD1"}, "ENSG_OTHER": {"OTHER1"}}
     approved = {"ENSG_PDCD1": "PDCD1", "ENSG_OTHER": "OTHER1"}
     d = decide_symbol("PD-1", hits, symbols, approved)
-    assert (d.entity_id, d.method) == ("ENSG_PDCD1", "symbol_synonym")
+    assert (d.entity_id, d.method) == ("ENSG_PDCD1", "symbol_synonym_pending")
     d = decide_symbol("OTHER1", hits, symbols, approved)
     assert (d.entity_id, d.method) == ("ENSG_OTHER", "symbol_exact")
     assert decide_symbol("G12C", [hit("ENSG_X", "target")], {"ENSG_X": {"X"}}).entity_id is None
+
+
+def test_hyphenated_approved_symbol_is_the_approved_symbol() -> None:
+    t = [hit("ENSG_IL2", "target")]
+    symbols, approved = {"ENSG_IL2": {"IL2", "IL-2", "TCGF"}}, {"ENSG_IL2": "IL2"}
+    assert decide_symbol("IL-2", t, symbols, approved).method == "symbol_exact"
+    assert decide_symbol("IL2", t, symbols, approved).method == "symbol_exact"
+
+
+def test_digit_synonyms_are_provisional() -> None:
+    t = [hit("ENSG_TLCD3A", "target")]
+    symbols, approved = {"ENSG_TLCD3A": {"TLCD3A", "CT120"}}, {"ENSG_TLCD3A": "TLCD3A"}
+    d = decide_symbol("CT120", t, symbols, approved)
+    assert d.method == "symbol_synonym_pending"
+    assert d.method in PROVISIONAL_SYMBOL_METHODS
+    assert d.confidence == 0.0
 
 
 def test_letters_only_and_letter_digit_codes_are_not_trusted_alone() -> None:

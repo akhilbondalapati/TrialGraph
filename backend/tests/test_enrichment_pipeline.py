@@ -56,6 +56,20 @@ EXTRA = [
         "HER2 combination study",
         interventions=[("DRUG", "HER2 + sotorasib")],
     ),
+    # synonym validation: HER2 -> ERBB2 is mechanism-confirmed in two trastuzumab trials, so
+    # it is kept elsewhere (also spelt HER-2); CD30 -> TNFRSF8 is confirmed in one trial only;
+    # the product code CT120 is a synonym of an unrelated gene and is never confirmed
+    study(
+        "NCT00000015",
+        "Trastuzumab in HER2-positive cancer",
+        interventions=[("DRUG", "Trastuzumab")],
+    ),
+    study("NCT00000016", "Trastuzumab for HER2 tumours", interventions=[("DRUG", "Trastuzumab")]),
+    study("NCT00000017", "A Study of CT120 in Lymphoma"),
+    # IL-2 is the approved symbol IL2 written with a hyphen
+    study("NCT00000018", "IL-2 and HER-2 study"),
+    study("NCT00000019", "Brentuximab in CD30 lymphoma", interventions=[("DRUG", "Brentuximab")]),
+    study("NCT00000020", "CD30 expression study"),
     study(
         "NCT00000009",
         "Unmapped name study",
@@ -86,11 +100,17 @@ class FakeOT:
             "gemzar": [h("CHEMBL_GEM_HCL", "drug")],
             "pd-l1": [h("CHEMBL_PDL1", "drug")],
             "her2": [h("CHEMBL_PDL1", "drug")],  # stand-in for a protein-named ChEMBL entry
+            "trastuzumab": [h("CHEMBL_TRAS", "drug")],
+            "brentuximab": [h("CHEMBL_BREN", "drug")],
         },
         "target": {
             "kras": [h("ENSG_KRAS", "target"), h("ENSG_DECOY", "target")],
             "cpap": [h("ENSG_CPAP", "target")],
             "her2": [h("ENSG_ERBB2", "target")],
+            "her-2": [h("ENSG_ERBB2", "target")],
+            "ct120": [h("ENSG_TLCD3A", "target")],
+            "il-2": [h("ENSG_IL2", "target")],
+            "cd30": [h("ENSG_TNFRSF8", "target")],
         },
     }
     DISEASES = {
@@ -126,6 +146,34 @@ class FakeOT:
         },
     }
     DRUGS = {
+        "CHEMBL_TRAS": {
+            "id": "CHEMBL_TRAS",
+            "name": "TRASTUZUMAB",
+            "mechanismsOfAction": {
+                "rows": [
+                    {
+                        "mechanismOfAction": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                        "actionType": "INHIBITOR",
+                        "targets": [{"id": "ENSG_ERBB2", "approvedSymbol": "ERBB2"}],
+                        "references": [],
+                    }
+                ]
+            },
+        },
+        "CHEMBL_BREN": {
+            "id": "CHEMBL_BREN",
+            "name": "BRENTUXIMAB",
+            "mechanismsOfAction": {
+                "rows": [
+                    {
+                        "mechanismOfAction": "Tumor necrosis factor receptor superfamily 8 binder",
+                        "actionType": "BINDING AGENT",
+                        "targets": [{"id": "ENSG_TNFRSF8", "approvedSymbol": "TNFRSF8"}],
+                        "references": [],
+                    }
+                ]
+            },
+        },
         "CHEMBL_SOTO": {
             "id": "CHEMBL_SOTO",
             "name": "SOTORASIB",
@@ -188,6 +236,24 @@ class FakeOT:
         },
     }
     TARGETS = {
+        "ENSG_TLCD3A": {
+            "id": "ENSG_TLCD3A",
+            "approvedSymbol": "TLCD3A",
+            "symbolSynonyms": [{"label": "CT120", "source": "HGNC"}],
+            "dbXrefs": [],
+        },
+        "ENSG_IL2": {
+            "id": "ENSG_IL2",
+            "approvedSymbol": "IL2",
+            "symbolSynonyms": [{"label": "IL-2", "source": "HGNC"}],
+            "dbXrefs": [],
+        },
+        "ENSG_TNFRSF8": {
+            "id": "ENSG_TNFRSF8",
+            "approvedSymbol": "TNFRSF8",
+            "symbolSynonyms": [{"label": "CD30", "source": "HGNC"}],
+            "dbXrefs": [],
+        },
         "ENSG_KRAS": {
             "id": "ENSG_KRAS",
             "approvedSymbol": "KRAS",
@@ -206,7 +272,10 @@ class FakeOT:
         "ENSG_ERBB2": {
             "id": "ENSG_ERBB2",
             "approvedSymbol": "ERBB2",
-            "symbolSynonyms": [{"label": "HER2", "source": "HGNC"}],
+            "symbolSynonyms": [
+                {"label": "HER2", "source": "HGNC"},
+                {"label": "HER-2", "source": "HGNC"},
+            ],
             "dbXrefs": [],
         },
         "ENSG_DECOY": {
@@ -303,10 +372,22 @@ def test_entities_are_only_what_trials_link_to(enriched: tuple[Session, FakeOT])
         "MESH:D009103",
     }
     # the stale entity from an earlier run is pruned
-    assert ent(db, "drug") == {"CHEMBL_SOTO", "CHEMBL_GEM", "CHEMBL_PEMBRO"}
+    assert ent(db, "drug") == {
+        "CHEMBL_SOTO",
+        "CHEMBL_GEM",
+        "CHEMBL_PEMBRO",
+        "CHEMBL_TRAS",
+        "CHEMBL_BREN",
+    }
     # mechanism targets plus surviving symbol mentions; the decoy resolver candidate and
-    # the target whose only mention (CPAP) was dropped are not stored
-    assert ent(db, "target") == {"ENSG_KRAS", "ENSG_PDCD1", "ENSG_ERBB2"}
+    # the targets whose only mentions (CPAP, CT120) were dropped are not stored
+    assert ent(db, "target") == {
+        "ENSG_KRAS",
+        "ENSG_PDCD1",
+        "ENSG_ERBB2",
+        "ENSG_IL2",
+        "ENSG_TNFRSF8",
+    }
 
 
 @pytest.mark.db
@@ -320,6 +401,18 @@ def test_link_methods(enriched: tuple[Session, FakeOT]) -> None:
     }
     assert links(db, "NCT00000011") == {("ENSG_ERBB2", "mentioned_target"): "symbol_synonym"}
     assert links(db, "NCT00000012") == {("MESH:D009103", "condition"): "mesh_entity"}
+    for nct in ("NCT00000015", "NCT00000016"):
+        assert links(db, nct) == {
+            ("CHEMBL_TRAS", "intervention"): "name_unique",
+            ("ENSG_ERBB2", "mentioned_target"): "symbol_corroborated",
+        }
+    assert links(db, "NCT00000017") == {}  # CT120: never confirmed by mechanism evidence
+    assert links(db, "NCT00000018") == {
+        ("ENSG_IL2", "mentioned_target"): "symbol_exact",
+        ("ENSG_ERBB2", "mentioned_target"): "symbol_synonym",  # HER-2, hyphen ignored
+    }
+    assert links(db, "NCT00000019")[("ENSG_TNFRSF8", "mentioned_target")] == ("symbol_corroborated")
+    assert links(db, "NCT00000020") == {}  # CD30 is confirmed in one trial only
     assert links(db, "NCT00000013") == {}
     assert links(db, "NCT00000014") == {
         ("CHEMBL_SOTO", "intervention"): "name_split_unique",
@@ -367,7 +460,9 @@ def test_relations_carry_source_attributes(enriched: tuple[Session, FakeOT]) -> 
     assert assoc["score"] == 0.41
     assert assoc["datasource_scores"] == {"cancer_gene_census": 0.6}
     assert ("CHEMBL_PEMBRO", "targets", "ENSG_PDCD1") in rels
-    assert len(rels) == 3  # the europepmc-only association was not stored
+    assert ("CHEMBL_TRAS", "targets", "ENSG_ERBB2") in rels
+    assert ("CHEMBL_BREN", "targets", "ENSG_TNFRSF8") in rels
+    assert len(rels) == 5  # the europepmc-only association was not stored
 
 
 @pytest.mark.db
