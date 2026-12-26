@@ -18,7 +18,11 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev $EXTRA
 
 ENV PATH="/app/.venv/bin:$PATH"
-RUN useradd --create-home --uid 10001 app && chown -R app /app
+# The code and virtualenv stay root-owned: the API only reads them (and `chown -R /app` would
+# copy the whole virtualenv into another layer). /models is the embedding model cache (HF_HOME,
+# a named volume in docker-compose.yml); a new volume takes the ownership of the image directory
+# it mounts over, so it is created owned by app, or the API could not download the model.
+RUN useradd --create-home --uid 10001 app && mkdir -p /models && chown app /models
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --retries=5 \

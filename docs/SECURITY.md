@@ -30,7 +30,7 @@ by Claude, an AI model, with automated tests; this is not a third-party audit or
 | Client retries | Code review | **Fixed:** React Query retried every failed request three times, including 404/422 (slow error pages, needless load). Now only 429, 5xx and network errors are retried |
 | Dependencies | `pip-audit` on the 163 locked Python packages (`uv export`); `npm audit` | No known vulnerabilities on 2026-12-26 |
 | Secrets | `git log --all -p` searched for token, key and private-key patterns; file names | None found. Passwords in the repo are placeholders (`.env.example`), the throwaway CI database, or the development default, which the production override replaces with a required value |
-| Containers | Dockerfiles | The API runs as an unprivileged user (uid 10001). The web image is the stock nginx image serving static files |
+| Containers | Dockerfiles; `docker run` checks of the built image (2026-12-26) | The API runs as an unprivileged user (uid 10001). **Hardened:** its code and virtualenv are root-owned, so the API process cannot modify them; it can write only the model cache (`/models`). The web image is the stock nginx image serving static files |
 
 Tests: `backend/tests/test_security.py` (20 tests), `frontend/e2e/security.spec.ts`,
 `frontend/src/securityHeaders.test.ts` (nginx and the e2e server serve identical headers),
