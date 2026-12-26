@@ -1437,6 +1437,20 @@
    "grade": 1,
    "rationale": "First-line pembrolizumab followed by chemo-immunotherapy in Hodgkin lymphoma; not versus chemotherapy.",
    "round": "M9 full corpus (188,028 trials), blind pool of top-10 rule-0 results; grade 0 decisions are recorded too"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT03560323",
+   "grade": 1,
+   "rationale": "Studies the ketone mechanism of SGLT2 inhibitors in heart failure; protocol 1 gives ketones, not an SGLT2 inhibitor.",
+   "round": "M9 full corpus, entity systems: blind pool of top-10 rule-0 results not reviewed in the baseline round"
+  },
+  {
+   "query_id": "v18",
+   "nct_id": "NCT07572032",
+   "grade": 2,
+   "rationale": "SGLT2 inhibitor (with ARNI) initiation timing in heart failure; drug named by class only.",
+   "round": "M9 full corpus, entity systems: blind pool of top-10 rule-0 results not reviewed in the baseline round"
   }
  ]
 }
