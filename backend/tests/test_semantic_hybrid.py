@@ -132,3 +132,18 @@ def test_model_param_selects_and_validates(client: TestClient, hashing) -> None:
     assert unknown.status_code == 422
     missing = client.get("/api/v1/search", params={"q": "x", "mode": "semantic", "model": "minilm"})
     assert missing.status_code == 503  # known model, but no embeddings in the test DB
+
+
+@pytest.mark.db
+def test_index_can_be_dropped_for_bulk_load_and_rebuilt(
+    db: Session, hashing: HashingEncoder
+) -> None:
+    from app.embeddings.pipeline import drop_hnsw_index, ensure_model, index_name
+
+    model_id = ensure_model(db, hashing.spec)
+    exists = text("SELECT to_regclass(:n) IS NOT NULL")
+    assert drop_hnsw_index(db, model_id) is True
+    assert db.execute(exists, {"n": index_name(model_id)}).scalar_one() is False
+    assert drop_hnsw_index(db, model_id) is False  # idempotent
+    ensure_hnsw_index(db, model_id, hashing.spec.dimension)
+    assert db.execute(exists, {"n": index_name(model_id)}).scalar_one() is True
