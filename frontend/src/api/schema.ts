@@ -383,6 +383,8 @@ export interface SponsorOut {
 }
 
 export interface Statistics {
+  /** when these aggregates were computed; reused until the database is written to */
+  generated_at: string
   counts: Record<string, number>
   coverage: Coverage
   /** registry phase codes joined by '/'; NONE = no phase listed, NA = not applicable */

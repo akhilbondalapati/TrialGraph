@@ -113,6 +113,7 @@ describe('analytics', () => {
     mockApi({ '/api/v1/statistics': () => statistics, '/api/v1/graph/stats': () => ({ build_id: 1, built_at: null, nodes: {}, edges: {}, inferred_edges: 0, isolated_nodes: {} }) })
     renderApp('/analytics')
     expect(await screen.findByText('Enrichment coverage')).toBeInTheDocument()
+    expect(screen.getByText(/Computed .*2026.*recomputed after the data changes/)).toBeInTheDocument()
     expect(screen.getByText('32,101 direct · 7,224 inferred')).toBeInTheDocument()
     expect(screen.getByRole('meter', { name: 'Any linked entity' })).toHaveAttribute('aria-valuenow', '4505')
     const card = screen.getByRole('heading', { name: 'Phase' }).closest('section')!

@@ -185,6 +185,7 @@ export const pathResponse: PathResponse = {
 }
 
 export const statistics: Statistics = {
+  generated_at: '2026-12-25T18:00:00Z',
   counts: { trials: 4653, entities: 3140, diseases: 1200, drugs: 1119, targets: 821, trial_entity_links: 15768, entity_relations: 34336, publications: 7371, trial_references: 7640, graph_edges: 75806 },
   coverage: { trials: 4653, with_condition_entity: 4284, with_intervention_entity: 2385, with_any_entity: 4505, with_pubmed_reference: 1677, with_stored_publication: 1677, with_results: 835 },
   phase_distribution: [{ key: 'PHASE2', count: 1000, ref: null }, { key: 'NONE', count: 974, ref: null }],

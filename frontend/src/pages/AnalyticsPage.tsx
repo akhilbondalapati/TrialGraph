@@ -15,8 +15,9 @@ export function AnalyticsPage() {
     <div className="mx-auto max-w-7xl px-6 py-6">
       <h1 className="text-lg font-semibold text-ink-950">Corpus analytics</h1>
       <p className="mt-1 max-w-3xl text-sm text-ink-500">
-        Live aggregates over the loaded corpus: what is in it, how much of it the enrichment reaches, and where each source
+        Aggregates over the loaded corpus: what is in it, how much of it the enrichment reaches, and where each source
         stands. These describe the data TrialGraph holds, not the whole registry.
+        {stats.data && <> Computed {fmtDateTime(stats.data.generated_at)}; recomputed after the data changes.</>}
       </p>
       <div className="mt-5">
         {stats.isError ? <ErrorState error={stats.error} onRetry={() => stats.refetch()} /> : !stats.data ? <Spinner /> : <Dashboard s={stats.data} />}

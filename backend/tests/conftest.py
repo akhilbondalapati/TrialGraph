@@ -66,3 +66,13 @@ def client(db: Session) -> Iterator[TestClient]:
     app.dependency_overrides[get_db] = lambda: db
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture(autouse=True)
+def _fresh_statistics_cache() -> Iterator[None]:
+    """Each test sees its own data, not statistics cached by an earlier test."""
+    from app.api.v1 import stats
+
+    stats._cache.clear()
+    yield
+    stats._cache.clear()

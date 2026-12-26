@@ -489,3 +489,31 @@ def test_fan_out_interleaves_relationship_types(client: TestClient, graph: Sessi
     # by strength alone the three 0.9 associations would fill all three slots
     assert kinds == {"associated_with", "targets", "mentions"}
     assert j["limits"]["capped"] == {G1: 6}
+
+
+def test_statistics_are_reused_until_the_database_changes(
+    client: TestClient, graph: Session, monkeypatch
+) -> None:
+    from app.api.v1 import stats
+
+    fingerprint = ["a"]
+    computed: list[int] = []
+    real = stats.compute_statistics
+    monkeypatch.setattr(stats, "write_fingerprint", lambda db: fingerprint[0])
+    monkeypatch.setattr(stats, "compute_statistics", lambda db: computed.append(1) or real(db))
+    first = client.get("/api/v1/statistics").json()
+    second = client.get("/api/v1/statistics").json()
+    assert len(computed) == 1
+    assert first == second
+    fingerprint[0] = "b"
+    third = client.get("/api/v1/statistics").json()
+    assert len(computed) == 2
+    assert third["generated_at"] > first["generated_at"]
+
+
+def test_write_fingerprint_reads_table_counters(graph: Session) -> None:
+    from app.api.v1.stats import write_fingerprint
+
+    total, tables = write_fingerprint(graph).split("/")
+    assert int(total) >= 0
+    assert int(tables) > 10
