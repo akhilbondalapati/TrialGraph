@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { apiGet } from '../api/client'
 
 interface Readiness {
@@ -22,16 +22,20 @@ export function Layout() {
   })
   const ok = ready.data?.status === 'ok'
   // On a page change (not a query or filter change), move focus to the new page's content so
-  // keyboard and screen-reader users start there instead of at the old focus position.
+  // keyboard and screen-reader users start there instead of at the old focus position. A new
+  // page starts at the top; Back/Forward (POP) keep the browser's restored scroll position.
   const { pathname } = useLocation()
+  const navigationType = useNavigationType()
   const main = useRef<HTMLElement>(null)
   const firstPath = useRef(pathname)
   useEffect(() => {
     if (pathname !== firstPath.current) {
       firstPath.current = ''
       main.current?.focus({ preventScroll: true })
-      window.scrollTo(0, 0)
+      if (navigationType !== 'POP') window.scrollTo(0, 0)
     }
+    // only a path change moves focus; navigationType is read with it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
   return (
     <div className="min-h-screen flex flex-col">
