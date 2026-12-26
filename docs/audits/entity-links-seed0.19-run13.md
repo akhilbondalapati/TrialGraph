@@ -1,0 +1,248 @@
+# Entity link audit sample: seed 0.19, enrichment run 13 (full corpus)
+
+Drawn with `benchmarks/audit_links.py --per-method 25 --seed 0.19` after the M9 full-corpus
+enrichment (188,028 trials). All nine (role, method) groups were reviewed. Wrong links are
+marked WRONG.
+
+### condition / mesh_entity
+- NCT00788125 | value: D018241 Neuroectodermal Tumors, Primitive, Peripheral -> MESH:D018241 Neuroectodermal Tumors, Primitive, Peripheral | title: Dasatinib, Ifosfamide, Carboplatin, and Etoposide in Treating Young Patients With Metastat
+- NCT00856388 | value: D018442 Lymphoma, B-Cell, Marginal Zone -> MESH:D018442 Lymphoma, B-Cell, Marginal Zone | title: Fludarabine Phosphate, Melphalan, Total-Body Irradiation, Donor Stem Cell Transplant in Tr
+- NCT00932724 | value: D015179 Colorectal Neoplasms -> MESH:D015179 Colorectal Neoplasms | title: CY-503 for the Treatment of Chemotherapy-refractory Metastatic Colorectal Cancer
+- NCT01306253 | value: D014777 Virus Diseases -> MESH:D014777 Virus Diseases | title: A Re-licensing Study to Assess the Efficacy of Inflexal V Formulated With WHO Recommended 
+- NCT01553747 | value: D003109 Colonic Diseases, Functional -> MESH:D003109 Colonic Diseases, Functional | title: Efficacy, Safety, and Tolerability of Eluxadoline in the Treatment of Participants With Di
+- NCT02095522 | value: D000072658 Non-ST Elevated Myocardial Infarction -> MESH:D000072658 Non-ST Elevated Myocardial Infarction | title: COlchicine Improve EnDothElial Function in Non ST Elevation Myocardial Infarction Patients
+- NCT02756611 | value: D009369 Neoplasms -> MESH:D009369 Neoplasms | title: A Study to Evaluate the Efficacy of Venetoclax Monotherapy in Relapsed/Refractory Particip
+- NCT02909400 | value: D017237 Mitochondrial Encephalomyopathies -> MESH:D017237 Mitochondrial Encephalomyopathies | title: The KHENERGY Study
+- NCT02973958 | value: D010149 Pain, Postoperative -> MESH:D010149 Pain, Postoperative | title: Evaluating Pain Outcomes of Ketorolac Administration in Children Undergoing Circumcision
+- NCT03564678 | value: D054198 Precursor Cell Lymphoblastic Leukemia-Lymphoma -> MESH:D054198 Precursor Cell Lymphoblastic Leukemia-Lymphoma | title: Levocarnitine and Vitamin B Complex in Treating PEG-Asparaginase or Inotuzumab Ozogamicin-
+- NCT03598608 | value: C565324 Parkinson Disease 4, Autosomal Dominant Lewy Body -> MESH:C565324 Parkinson Disease 4, Autosomal Dominant Lewy Body | title: Study to Evaluate the Safety and Efficacy of a Combination of Favezelimab (MK-4280) and Pe
+- NCT03650205 | value: D009369 Neoplasms -> MESH:D009369 Neoplasms | title: Ivabradine to Prevent Anthracycline-induced Cardiotoxicity
+- NCT03965195 | value: D007251 Influenza, Human -> MESH:D007251 Influenza, Human | title: Recombinant Influenza Vaccination in U.S. Nursing Homes
+- NCT04265781 | value: D053201 Urinary Bladder, Overactive -> MESH:D053201 Urinary Bladder, Overactive | title: Study on the Safety of Drug BAY1817080 at Different Doses and the Way the Body Absorbs and
+- NCT04433546 | value: D000080424 Cytokine Release Syndrome -> MESH:D000080424 Cytokine Release Syndrome | title: Pemziviptadil (PB1046), a Long-acting, Sustained Release Human VIP Analogue, Intended to P
+- NCT05348915 | value: D000098644 Vaso-Occlusive Crises -> MESH:D000098644 Vaso-Occlusive Crises | title: A Study to Evaluate the Long-term Safety of Inclacumab Administered to Participants With S
+- NCT05413421 | value: D011471 Prostatic Neoplasms -> MESH:D011471 Prostatic Neoplasms | title: Study of ORIC-944 in Patients With Metastatic Prostate Cancer
+- NCT05785039 | value: D014571 Urologic Neoplasms -> MESH:D014571 Urologic Neoplasms | title: A Study of BL-B01D1 in Patients With Multiple Solid Tumors, Including Locally Advanced or 
+- NCT05831995 | value: D015179 Colorectal Neoplasms -> MESH:D015179 Colorectal Neoplasms | title: Safety and Effectiveness of ABM-168 in Adults with Advanced Solid Tumors.
+- NCT05881980 | value: D000084002 Tinea Cruris -> MESH:D000084002 Tinea Cruris | title: Efficacy and Safety of Terbinafine and Itraconazole
+- NCT06451900 | value: D007567 Jaundice, Neonatal -> MESH:D007567 Jaundice, Neonatal | title: Role of Fenofibrate in Neonatal Jaundice
+- NCT06630962 | value: D011471 Prostatic Neoplasms -> MESH:D011471 Prostatic Neoplasms | title: Evaluating the Impact of Financial Navigation on Financial Catastrophe and Distress for Ca
+- NCT07078357 | value: D012216 Rheumatic Diseases -> MESH:D012216 Rheumatic Diseases | title: Clinical Trial Phase I/IIa to Evaluate the Safety and Immunogenicity of StreptInCor
+- NCT07596810 | value: D010149 Pain, Postoperative -> MESH:D010149 Pain, Postoperative | title: Ketamine Added to Quadratus Lumborum Block for Pain Relief After Infant Pyeloplasty
+- NCT07603518 | value: D002189 Marijuana Abuse -> MESH:D002189 Marijuana Abuse | title: The Pharmacokinetics of a Hemp-Based Topical Product
+
+### condition / mesh_name_unique
+- NCT00957996 | value: D063806 Myalgia -> HP_0003326 Myalgia | title: Safety Study of IV Peramivir in Hospitalized Subjects With Confirmed or Suspected Influenz
+- NCT01294306 | value: D000077192 Adenocarcinoma of Lung -> MONDO_0005061 lung adenocarcinoma | title: MK2206 and Erlotinib Hydrochloride in Treating Patients With Advanced Non-Small Cell Lung 
+- NCT01652703 | value: D006937 Hypercholesterolemia -> HP_0003124 Hypercholesterolemia | title: A Study to Evaluate Tolerability and Efficacy of Evolocumab (AMG 145) in Japanese Subjects
+- NCT01738880 | value: D001932 Brain Neoplasms -> MONDO_0021211 brain neoplasm | title: Effect of Goal-directed Fluid Therapy Based on Stroke Volume Variation on Metabolic Acidos
+- NCT01739504 | value: D018771 Arthralgia -> HP_0002829 Arthralgia | title: Autologous Adipose-Derived Stromal Cells Delivered Intra-articularly in Patients With Oste
+- NCT02075411 | value: D010146 Pain -> HP_0012531 Pain | title: Opioid Use in Single Shot Nerve Block vs Continuous Peripheral Nerve Infusion in Anterior 
+- NCT02242084 | value: D016055 Urinary Retention -> HP_0000016 Urinary retention | title: Thrombolysis in Ischemic Spinal Cord Stroke
+- NCT02429050 | value: D004417 Dyspnea -> HP_0002094 Dyspnea | title: Morphine for Treatment of Dyspnea in Patients With COPD
+- NCT02946216 | value: D000077192 Adenocarcinoma of Lung -> MONDO_0005061 lung adenocarcinoma | title: ALK/ROS1/MET Mutations on Plasma ctDNA in Patients With NSCLC
+- NCT03151434 | value: D010146 Pain -> HP_0012531 Pain | title: Comparison of Three Different Pain Blocks for Subjects Undergoing VATS (Video Assisted Tho
+- NCT03159585 | value: D010051 Ovarian Neoplasms -> MONDO_0021068 ovarian neoplasm | title: To Evaluate the Efficacy of NY-ESO-1-specific T Cell Receptor Affinity Enhancing Specific 
+- NCT03678090 | value: D010996 Pleural Effusion -> HP_0002202 Pleural effusion | title: The Safety and Efficacy of Fibrinolysis in Patients With an Indwelling Pleural Catheter fo
+- NCT03844191 | value: D003327 Coronary Disease -> MONDO_0005010 coronary artery disorder | title: A Randomized Phase 1 Dose-Escalation Study of Subcutaneously(SC) Administered RUC-4
+- NCT03976687 | value: D065626 Non-alcoholic Fatty Liver Disease -> EFO_1001248 non-alcoholic fatty liver | title: Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of EYP001a in Healthy Voluntee
+- NCT04775082 | value: D009765 Obesity -> MONDO_0011122 obesity disorder | title: SCALE KIDS: Research Study to Look at How Well a New Medicine is at Lowering Weight in Chi
+- NCT04900415 | value: D000086582 Anosmia -> HP_0000458 Anosmia | title: Olfactory and Neurosensory Rehabilitation in COVID-19-related Olfactory Dysfunction
+- NCT04910620 | value: D015431 Weight Loss -> HP_0001824 Weight loss | title: The Evaluation of TCI378 and TCI507 Probiotics on Weight-lowering Efficacy in Adults
+- NCT04999618 | value: D019043 Vascular Neoplasms -> MONDO_0024296 vascular neoplasm | title: A New Approach in Laser Surgery Using the Regenerative Solution in Children Diagnosed With
+- NCT05892042 | value: D000072657 ST Elevation Myocardial Infarction -> EFO_0008585 ST Elevation Myocardial Infarction | title: Anti-CoagulaTion on Left Ventricular Thrombus After ST Segment Elevation Myocardial Infarc
+- NCT06218784 | value: D010146 Pain -> HP_0012531 Pain | title: A MAD Study to Evaluate the Safety, Tolerability and PK/PD of iN1011-N17 in Healthy Volunt
+- NCT06427577 | value: D065631 Rhinitis, Allergic -> MONDO_0011786 allergic rhinitis | title: Study on the Mechanism of ZhenQiFuZheng in the Treatment of Allergic Rhinitis Based on Int
+- NCT06668961 | value: D000077195 Squamous Cell Carcinoma of Head and Neck -> MONDO_0010150 head and neck squamous cell carcinoma | title: A Study of SI-B001+SI-B003 Combined With Platinum-based Chemotherapy as First-line Treatme
+- NCT06854640 | value: D004211 Disseminated Intravascular Coagulation -> HP_0005521 Disseminated intravascular coagulation | title: A Study to Learn About How Safe BAY 3389934 is, Its Suitable Dose, and How it Affects the 
+- NCT06987968 | value: D065290 Acute-On-Chronic Liver Failure -> EFO_0007949 acute-on-chronic liver failure | title: A Study to See if an Investigational Medicine Called VS-01 Can Help and How Safe it is in 
+- NCT07038369 | value: D014594 Uterine Neoplasms -> MONDO_0021353 tumor of uterus | title: A Phase 1 Study of ATV-1601 in Patients With Advanced Cancer That Have AKT1 E17K Mutations
+
+### condition / mesh_xref
+- NCT01052116 | value: D001249 Asthma -> MONDO_0004979 asthma | title: The Study of Soy Isoflavones in Asthma
+- NCT01063439 | value: D008228 Lymphoma, Non-Hodgkin -> MONDO_0018908 non-Hodgkin lymphoma | title: BuEAM Conditioning for Autologous Stem Cell Transplantation (ASCT) to Treat Diffuse Large 
+- NCT01380691 | value: D003865 Depressive Disorder, Major -> MONDO_0002009 major depressive disorder | title: A Study of LY2216684 in Healthy Participants
+- NCT01598948 | value: D002561 Cerebrovascular Disorders -> MONDO_0011057 cerebrovascular disorder | title: Effect of Mipomersen on LDL-Cholesterol Levels in Patients Treated by Regular Apheresis
+- NCT02168907 | value: D007943 Leukemia, Hairy Cell -> MONDO_0018935 hairy cell leukemia | title: CPI-613, Bendamustine Hydrochloride, and Rituximab in Treating Patients With Relapsed or R
+- NCT02207387 | value: D010300 Parkinson Disease -> MONDO_0005180 Parkinson disease | title: Ambulosono Rasagiline Musical Walking Study
+- NCT02240121 | value: D015212 Inflammatory Bowel Diseases -> MONDO_0005265 inflammatory bowel disease | title: One Year Study of Rifaximin Delayed Release (DR) Tablets in Crohn's Disease
+- NCT02651441 | value: D008175 Lung Neoplasms -> MONDO_0021117 lung neoplasm | title: D-CIK Combined With Chemotherapy for Non-Small Cell Lung Cancer(NSCLC)
+- NCT02930551 | value: D009437 Neuralgia -> MONDO_0021667 neuralgia | title: Neuromas as the Cause of Pain
+- NCT03576443 | value: D016403 Lymphoma, Large B-Cell, Diffuse -> MONDO_0018905 diffuse large B-cell lymphoma | title: Trial of Idelalisib in Patients With Relapsed Diffuse Large B-cell Lymphoma
+- NCT03613558 | value: D020181 Sleep Apnea, Obstructive -> MONDO_0007147 obstructive sleep apnea syndrome | title: Dex as Analgesic Adjuvant in OSA Patients
+- NCT03755310 | value: D012148 Restless Legs Syndrome -> MONDO_0005391 restless legs syndrome | title: Treatment of Restless Legs Syndrome With the Hypocretin Antagonist Suvorexant
+- NCT03926195 | value: D001172 Arthritis, Rheumatoid -> MONDO_0008383 rheumatoid arthritis | title: Study to Evaluate the Effect of Filgotinib on Semen Parameters in Adult Males With Active 
+- NCT04343768 | value: D000086382 COVID-19 -> MONDO_0100096 COVID-19 | title: An Investigation Into Beneficial Effects of Interferon Beta 1a, Compared to Interferon Bet
+- NCT04508023 | value: D000086382 COVID-19 -> MONDO_0100096 COVID-19 | title: A Study of Rivaroxaban to Reduce the Risk of Major Venous and Arterial Thrombotic Events, 
+- NCT04562090 | value: D053202 Urinary Incontinence, Urge -> EFO_0006865 urgency urinary incontinence | title: A Study With Mirabegron 50 mg and 25 mg in Chinese Participants With Overactive Bladder
+- NCT04627246 | value: D000230 Adenocarcinoma -> MONDO_0004970 adenocarcinoma | title: Personalized Vaccine With SOC Chemo Followed by Nivo in Pancreatic Cancer
+- NCT04942015 | value: D004715 Endometriosis -> MONDO_0005133 endometriosis | title: Honghuaruyi Wan for Endometriosis Dysmenorrhea
+- NCT05049083 | value: D008223 Lymphoma -> MONDO_0005062 lymphoma | title: A Relative Bioavailability Study of Different Processes of SHR2554 Tablets in Healthy Adul
+- NCT05110196 | value: D008175 Lung Neoplasms -> MONDO_0021117 lung neoplasm | title: Study of Capmatinib in Indian Patients With MET Exon 14 Skipping Mutation Positive Advance
+- NCT05345990 | value: D019694 Hepatitis B, Chronic -> MONDO_0005366 chronic hepatitis B virus infection | title: Treatment of Patients With Chronic Hepatitis B With Hepatitis B Immunoglobulins
+- NCT05459532 | value: D000086382 COVID-19 -> MONDO_0100096 COVID-19 | title: A Randomised, Multi-centre, Double-blind, Phase 3 Study to Observe the Effectiveness, Safe
+- NCT06729853 | value: D006073 Gout -> MONDO_0005393 gout | title: PK and Safety Evaluation Study of SAP-001 in Adult Subjects With Normal and Impaired Renal
+- NCT07603505 | value: D008659 Metabolic Diseases -> MONDO_0005066 metabolic disease | title: Effect of NAE on Polycystic Ovarian Syndrome (PCOS)
+- NCT07893275 | value: D001281 Atrial Fibrillation -> MONDO_0004981 atrial fibrillation | title: SGB for Prevention of Postop A-Fib After Cardiac SurgeryTrial
+
+### condition / name_unique
+- NCT00881062 | value: EXCRETION -> GO_0007588 excretion | title: Investigate Absorption, Metabolism and Excretion of [14C}-Proellex Following Single Oral D
+- NCT01255904 | value: Sedation -> EFO_0009868 sedation | title: A Trial Of Oral Chloral Hydrate Versus Intranasal Dexmedetomidine For Sedated Abr Exams
+- NCT01887171 | value: Liver Transplantation -> EFO_0010682 liver transplant | title: Evaluation of Preimplantation Portal Vein and Hepatic Artery Flushing With Tacrolimus
+- NCT02221453 | value: Diabetic Macular Edema -> MONDO_0004728 diabetic macular edema | title: Cytokine Levels in Patients With Persistent Diabetic Macular Edema Treated With Triamcinol
+- NCT02531321 | value: Contraception -> EFO_0009520 contraception | title: Protease Inhibitors and Combined Oral Contraceptive Pharmacokinetics and Pharmacodynamics
+- NCT02641769 | value: Non-obstructive Azoospermia -> HP_0011961 Non-obstructive azoospermia | title: Intra-Testicular Transplantation of Autologous Stem Cells for Treatment of Non-Obstructive
+- NCT02817841 | value: Contraception -> EFO_0009520 contraception | title: E4 FREEDOM (Female Response Concerning Efficacy and Safety of Estetrol/Drospirenone as Ora
+- NCT03181503 | value: Prurigo Nodularis -> MONDO_0026045 prurigo nodularis | title: Safety and Efficacy of Nemolizumab in PN
+- NCT03645499 | value: Plaque Psoriasis -> EFO_1001494 psoriasis vulgaris | title: An Open-Label Study to Assess Safety
+- NCT03792035 | value: Acute Myocardial Infarction -> MONDO_0004781 acute myocardial infarction | title: China Tongxinluo Study for Myocardial Protection in Patients With Acute Myocardial Infarct
+- NCT04318379 | value: Chronic Hepatitis C Infection -> MONDO_0005354 chronic hepatitis C virus infection | title: Therapeutic Hepatitis C Virus Vaccine
+- NCT04471480 | value: ESCC -> MONDO_0005580 esophageal squamous cell carcinoma | title: TC Plus PD-1 Inhibitors Combined With Anlotinib for Advanced Advanced Esophageal Cancer
+- NCT04646330 | value: NSCLC -> MONDO_0005233 non-small cell lung carcinoma | title: A Trial of AK104 Plus Anlotinib in NSCLC
+- NCT04727632 | value: Estrogen Receptor Positive Breast Cancer -> MONDO_0006512 estrogen-receptor positive breast cancer | title: [18F]Fluoroestradiol-PET/CT Companion Imaging Study to the FORESEE Trial
+- NCT04858334 | value: Pancreatic Adenosquamous Carcinoma -> MONDO_0005614 pancreatic adenosquamous carcinoma | title: APOLLO: A Randomized Phase II Double-Blind Study of Olaparib Versus Placebo Following Cura
+- NCT05775471 | value: Renal Pelvis and Ureter Urothelial Carcinoma -> MONDO_0020654 renal pelvis/ureter urothelial carcinoma | title: Pembrolizumab and Enfortumab Vedotin With Pembrolizumab Prior to and After Radical Nephrou
+- NCT05825066 | value: Pancreas Adenocarcinoma -> MONDO_0006047 pancreatic adenocarcinoma | title: Neoadjuvant Chemotherapy for Borderline Resectable and Locally Advanced Pancreatic Adenoca
+- NCT06075225 | value: GVHD -> MONDO_0013730 graft versus host disease | title: MAP-guided Preemptive Therapy of aGvHD by Ruxolitinib
+- NCT06328049 | value: NSCLC -> MONDO_0005233 non-small cell lung carcinoma | title: A Study of Trilaciclib Combined With Chemotherapy in the Treatment of NSCLC
+- NCT06720337 | value: Hysterectomy -> EFO_0003881 hysterectomy | title: Comparative Study Between the Analgesic Effect of Dexmedetomidine and Magnesium Sulfate as
+- NCT07136805 | value: Non-infectious Anterior Uveitis -> MONDO_0017634 non-infectious anterior uveitis | title: A Phase 3 Study of VVN461 Ophthalmic Solution for Noninfectious Anterior Uveitis
+- NCT07156604 | value: NSCLC -> MONDO_0005233 non-small cell lung carcinoma | title: Vebreltinib for Neoadjuvant in METex 14 Skipping Mutant Stage IIA-IIIB (N2) Non-small Cell
+- NCT07498907 | value: Upper Tract Urothelial Carcinoma -> MONDO_0020654 renal pelvis/ureter urothelial carcinoma | title: Disitamab Vedotin Plus Radiotherapy for Adjuvant Treatment of HER2-Expressing Cisplatin-In
+- NCT07754630 | value: Menopause -> GO_0042697 menopause | title: Analysis of the Hormonal Implant and Transdermal Estradiol Gel in Climacteric Women
+- NCT07791251 | value: Influenza Infection -> EFO_0007411 Orthomyxoviridae infectious disease | title: Efficacy and Safety of Inhaled Peramivir Solution for the Treatment of Adults With Uncompl
+
+### intervention / name_split_unique
+- NCT00982657 | value: CVX-060 -> CHEMBL4594470 CVX-060 | title: A Trial Of CVX-060, An Anti-Angiogenic COVX-Body, In Combination With Sunitinib In Patient
+- NCT00994851 | value: SENNA -> CHEMBL2108558 SENNA | title: Evaluation of Cassia Fistula + Senna Alexandrina Miller in the Chronic Functional Constipa
+- NCT01210339 | value: Esomeprazole -> CHEMBL1201320 ESOMEPRAZOLE | title: An Interaction Study to Evaluate the Effect of Esomeprazole/Acetylsalicylic Acid on the Me
+- NCT01546896 | value: buspirone -> CHEMBL49 BUSPIRONE | title: Effects of Buspar on Depressive Symptom Improvement and Neuroprotection in Patients With A
+- NCT01978015 | value: hypromellose -> CHEMBL2108956 HYPROMELLOSE | title: Blood-aqueous Barrier Changes After the Use of Timolol and Prostaglandin Analogues Fixed C
+- NCT02098616 | value: BMS-791325 -> CHEMBL4105584 BECLABUVIR | title: Rapid Hepatitis C Elimination Trial- A Pilot Study of Daclatasvir/Asunaprevir/BMS-791325 W
+- NCT02301416 | value: topiramate -> CHEMBL220492 TOPIRAMATE | title: Qsymia as an Adjunct to Surgical Therapy in the Superobese
+- NCT02431247 | value: Emtricitabine -> CHEMBL885 EMTRICITABINE | title: A Study to Evaluate Efficacy and Safety of Darunavir/Cobicistat/Emtricitabine/Tenofovir Al
+- NCT02644616 | value: tolvaptan -> CHEMBL344159 TOLVAPTAN | title: The Safety and Efficacy of Tolvaptan for Patients With Tricuspid Regurgitation and Right H
+- NCT02755311 | value: hydroxycamptothecin -> CHEMBL273862 HYDROXYCAMPTOTHECIN | title: Liver Resection Versus Transarterial Chemoembolization for the Treatment of Intermediate-s
+- NCT02933099 | value: palonosetron -> CHEMBL1189679 PALONOSETRON | title: Aprepitant for the Prevention of Chemotherapy-induced Nausea and Vomiting
+- NCT03002506 | value: tazobactam -> CHEMBL404 TAZOBACTAM | title: Pharmacokinetics of Ceftolozane/Tazobactam in Patients With Burns
+- NCT04305054 | value: Quavonlimab -> CHEMBL4650419 QUAVONLIMAB | title: Substudy 02B: Safety and Efficacy of Pembrolizumab in Combination With Investigational Age
+- NCT04420351 | value: Aspirin -> CHEMBL25 ASPIRIN | title: Thrombolysis of Urokinase for Minor Stroke
+- NCT04498936 | value: Sofosbuvir -> CHEMBL1259059 SOFOSBUVIR | title: Sofosbuvir/Ledipasvir and Nitazoxanide for Treatment of COVID-19
+- NCT05254847 | value: Capecitabine -> CHEMBL1773 CAPECITABINE | title: Capecitabine Combined With Lenvatinib and Tislelizumab as Adjuvant Treatment After Resecti
+- NCT05579249 | value: Phentermine -> CHEMBL1574 PHENTERMINE | title: A Research Study Comparing Wegovy to Other Weight Management Drugs in People Living With O
+- NCT05805800 | value: Olanzapine -> CHEMBL715 OLANZAPINE | title: Olanzapine and 5-HT3 With or Without Dexamethasone to Prevent CINV
+- NCT06255210 | value: Cisplatin -> CHEMBL11359 CISPLATIN | title: Efficacy and Safety of Induction Chemotherapy for Olfactory Neuroblastoma (ESICON)
+- NCT06623162 | value: cisplatine -> CHEMBL11359 CISPLATIN | title: Sasanlimab As Maintenance Treatment Based on Clinical Response to Neoadjuvant Treatment in
+- NCT06637163 | value: Benmelstobart -> CHEMBL5315042 BENMELSTOBART | title: Benmelstobart Combined With Radiochemotherapy as Neoadjuvant Treatment Iin ESCC
+- NCT07012954 | value: trifluridine -> CHEMBL1129 TRIFLURIDINE | title: ctDNA-Guided Cetuximab or Bevacizumab Plus Trifluridine/Tipiracil in RAS/BRAF Wild-Type mC
+- NCT07191431 | value: Thiotepa -> CHEMBL671 THIOTEPA | title: A Clinical Study on the Efficacy and Safety of Methotrexate (MTX) or Thiotepa (for MTX Int
+- NCT07233850 | value: Bevacizumab -> CHEMBL1201583 BEVACIZUMAB | title: A Phase II Clinical Study Evaluating SSGJ-706 in Combination Therapy for Advanced Gastroin
+- NCT07919899 | value: berahyaluronidase alfa -> CHEMBL5314725 BERAHYALURONIDASE ALFA | title: Pharmacokinetics, Immunogenicity and Safety of Subcutaneous Dupilumab and Berahyaluronidas
+
+### intervention / name_unique
+- NCT00698945 | value: Alphagan -> CHEMBL844 BRIMONIDINE | title: Comparison of Istalol™ 0.5% QD (Timolol Maleate/Sorbitol Complex, ISTA Pharmaceutical) to 
+- NCT00753792 | value: methylprednisolone | Group A | Group B -> CHEMBL650 METHYLPREDNISOLONE | title: Oral Corticotherapy in Megadoses to Treat Multiple Sclerosis During Relapse
+- NCT00993031 | value: D061466 Lopinavir -> CHEMBL729 LOPINAVIR | title: Protease Inhibitors to Reduce Malaria Morbidity in HIV-Infected Pregnant Women
+- NCT01001897 | value: Misoprostol -> CHEMBL606 MISOPROSTOL | title: Use of Misoprostol for Intrauterine Device (IUD) Insertion in Nulliparous Women
+- NCT01243957 | value: LY2216684 -> CHEMBL2103857 EDIVOXETINE | title: A Study to Measure if There is Any Difference in How the Body Breaks Down or Inactivates E
+- NCT01497873 | value: Belotecan | Camtobell Injection -> CHEMBL2111084 BELOTECAN | title: A Randomized Study to Compare the Efficacy and Safety of Belotecan and Topotecan as Monoth
+- NCT01536223 | value: D000077143 Docetaxel -> CHEMBL92 DOCETAXEL ANHYDROUS | title: Efficacy Study of Neoadjuvant Chemotherapy With Chemoradiation Therapy for Nasopharyngeal 
+- NCT01556932 | value: D008140 Lorazepam -> CHEMBL580 LORAZEPAM | title: Randomized Trial of the Effectiveness of Topical "ABH Gel" vs. Placebo in Cancer Patients 
+- NCT02625168 | value: Erlotinib | Tarceva -> CHEMBL553 ERLOTINIB | title: Afatinib vs Erlotinib as 2nd TKI After Failure to 1st TKI and Chemotherapy for Metastatic 
+- NCT02784535 | value: Atomoxetine | strattera -> CHEMBL641 ATOMOXETINE | title: Norepinephrine Transporter Blockade, Autonomic Failure (NETAF)
+- NCT02844426 | value: D010368 Pectins -> CHEMBL2108751 PECTIN | title: Effect of a Synbiotic on Symptoms of Patients With STC
+- NCT03085394 | value: tranexamic acid | Hexakapron -> CHEMBL877 TRANEXAMIC ACID | title: Preoperative Hexakapron Reduces Bleeding in Bariatric Surgery
+- NCT03093116 | value: Oral repotrectinib (TPX-0005) | repotrectinib -> CHEMBL4298138 REPOTRECTINIB | title: A Study of Repotrectinib (TPX-0005) in Patients With Advanced Solid Tumors Harboring ALK, 
+- NCT03412474 | value: Bupivacaine -> CHEMBL1098 BUPIVACAINE | title: Suprazygomatic Block in Cleft Palate Surgery in Children
+- NCT03805789 | value: AAT | Alpha-1 proteinase inhibitor | Respreeza -> CHEMBL4297879 .ALPHA.1-PROTEINASE INHIBITOR HUMAN | title: The Safety and Efficacy of Alpha-1 Antitrypsin (AAT) for the Prevention of Graft-versus-ho
+- NCT04335071 | value: Tocilizumab (TCZ) | Actemra -> CHEMBL1237022 TOCILIZUMAB | title: Tocilizumab in the Treatment of Coronavirus Induced Disease (COVID-19)
+- NCT04521686 | value: Durvalumab -> CHEMBL3301587 DURVALUMAB | title: Study of LY3410738 Administered to Patients With Advanced Solid Tumors With IDH1 or IDH2 M
+- NCT04552353 | value: Vaway | Vfend -> CHEMBL638 VORICONAZOLE | title: Evaluate Bioequivalence of Voriconazole(200mg/Vial) .
+- NCT04858633 | value: Hydroxychloroquine (HCQ) -> CHEMBL1535 HYDROXYCHLOROQUINE | title: Hydroxychloroquine (HCQ) as Post Exposure Prophylaxis (PEP) for Prevention of COVID-19
+- NCT05387603 | value: Capecitabine -> CHEMBL1773 CAPECITABINE | title: Systemic Targeted Adaptive RadioTherapy of NeuroEndocrine Tumors.
+- NCT06365398 | value: Heparin | Regular-dose heparinization -> CHEMBL4650299 HEPARIN | title: Safety and Efficacy of Low-dose hEparinization in Cerebral Angiography sTudy
+- NCT06584032 | value: paclitaxel -> CHEMBL428647 PACLITAXEL | title: Study of Fruquintinib Plus Sintilimab for Treatment of Advanced Endometrial Cancer
+- NCT06606899 | value: Chloral Hydrate | Cloral hydrate -> CHEMBL455917 CHLORAL HYDRATE | title: A Comparison Between Oral Melatonin With Nasal Sevoflurane Versus Oral Chloral Hydrate Wit
+- NCT06749899 | value: Gemcitabine -> CHEMBL888 GEMCITABINE | title: QL1706 (PD-1/CTLA-4 Bi-specific Antibody) and Chemoradiotherapy in Locoregionally-advanced
+- NCT07816510 | value: D017964 Itraconazole -> CHEMBL64391 ITRACONAZOLE | title: Combination of Oral Antifungal Treatment for Refractory Dermatophytosis
+
+### mentioned_target / symbol_corroborated
+- NCT00768859 | value: HER2 -> ENSG00000141736 ERBB2 | title: Trastuzumab in a Neo-adjuvant Regimen for HER2+ Breast Cancer - the TRAIN Study
+- NCT01461057 | value: HER2 -> ENSG00000141736 ERBB2 | title: A Study of Pertuzumab in Combination With Trastuzumab and Chemotherapy in Patients With HE
+- NCT01647711 | value: EGFR -> ENSG00000146648 EGFR | title: A Study of Intermittent, High-dose Afatinib to Determine the Maximal Tolerated Dose and As
+- NCT01714739 | value: CTLA-4 -> ENSG00000163599 CTLA4 | title: A Study of an Anti-KIR Antibody Lirilumab in Combination With an Anti-PD1 Antibody Nivolum
+- NCT01738867 | value: OPRM1 -> ENSG00000112038 OPRM1 | title: To Evaluate the Influence of the A118G Polymorphism in the mu Opioid Receptor Gene (OPRM1)
+- NCT01951469 | value: EGFR -> ENSG00000146648 EGFR | title: Gefitinib With or Without Chemotherapy in Brain Metastases From Non-small Cell Lung Cancer
+- NCT02252146 | value: MYD88 -> ENSG00000172936 MYD88 | title: Dose Escalation Study in Patients With Relapsed or Refractory DLBCL and MyD88 L265P Mutati
+- NCT02487979 | value: GPNMB -> ENSG00000136235 GPNMB | title: Glembatumumab Vedotin in Treating Patients With Recurrent or Refractory Osteosarcoma
+- NCT02931071 | value: FANCA -> ENSG00000187741 FANCA | title: Clinical Phase II Trial to Evaluate CD34+ Cells Mobilization and Collection in Patients Wi
+- NCT03452137 | value: PD-L1 -> ENSG00000120217 CD274 | title: A Study of Atezolizumab (Anti-PD-L1 Antibody) as Adjuvant Therapy After Definitive Local T
+- NCT03989115 | value: NF1 -> ENSG00000196712 NF1 | title: Dose-Esc/Exp RMC4630 & Cobi in Relapsed/Refractory Solid Tumors & RMC4630& Osi in EGFR+ Lo
+- NCT04007588 | value: CTLA-4 -> ENSG00000163599 CTLA4 | title: A Phase II Trial of Neoadjuvant Treatment With PD-1 Inhibition (Nivolumab) With or Without
+- NCT04017546 | value: CDK2 -> ENSG00000123374 CDK2 | title: CYC065 CDK Inhibitor and Venetoclax Study in Relapsed/Refractory AML or MDS
+- NCT04192292 | value: DPP4 -> ENSG00000197635 DPP4 | title: Study of Sulphonylurea Synergy With DPP4 Inhibitors
+- NCT04194944 | value: RET -> ENSG00000165731 RET | title: A Study of Selpercatinib (LY3527723) in Participants With Advanced or Metastatic RET Fusio
+- NCT04396067 | value: ACE2 -> ENSG00000130234 ACE2 | title: Aerosol Combination Therapy of All-trans Retinoic Acid and Isotretinoin as A Novel Treatme
+- WRONG NCT04787263 | value: PML -> ENSG00000140464 PML | title: CD19-CAR_Lenti T Cells in Pediatric Patients Affected by Relapsed/Refractory CD19+ ALL and
+- NCT05251038 | value: KRAS -> ENSG00000133703 KRAS | title: Study of Sotorasib Combined With Chemotherapy for Second Line Treatment of Pancreas Cancer
+- NCT05267626 | value: PD-L1 -> ENSG00000120217 CD274 | title: Study of AU-007, A Monoclonal Antibody That Binds to IL-2 and Inhibits IL-2Rα Binding, in 
+- NCT05366218 | value: CD19 -> ENSG00000177455 CD19 | title: Tafasitamab (MOR00208) in Pediatric Patients With Relapsed or Refractory Acute B Lineage L
+- NCT05668949 | value: STAT3 -> ENSG00000168610 STAT3 | title: Phase I/II Open Label Study Evaluating the Safety and Efficacy of Combining STAT3 Inhibiti
+- NCT06185400 | value: HER2 -> ENSG00000141736 ERBB2 | title: RC48 Combined With EGFR or HER2 TKI for Locally Advanced or Metastatic NSCLC Patients With
+- NCT06720987 | value: KRAS -> ENSG00000133703 KRAS | title: A Study to Investigate the Safety and Efficacy of KQB365 as Monotherapy and in Combination
+- NCT07174583 | value: DLL3 -> ENSG00000090932 DLL3 | title: A Study of IDE849 in Patients With DLL3 Expressing Tumors Including Small Cell Lung Cancer
+- NCT07766889 | value: EGFR -> ENSG00000146648 EGFR | title: Neoadjuvant Presurgical Becotatug Vedotin (MRG003) Plus Pucotenlimab (HX008) in Oral Cavit
+
+### mentioned_target / symbol_exact
+- NCT01683279 | value: CD19 -> ENSG00000177455 CD19 | title: A Pediatric Trial of Genetically Modified Autologous T Cells Directed Against CD19 for Rel
+- NCT01950585 | value: CD34 -> ENSG00000174059 CD34 | title: Hydroxyurea in Pulmonary Arterial Hypertension
+- NCT02093819 | value: CYP2C9 -> ENSG00000138109 CYP2C9 | title: To Assess Safety, Tolerability and Pharmacokinetics of BI 416970 in Healthy Male Volunteer
+- NCT02156804 | value: CTLA4 -> ENSG00000163599 CTLA4 | title: A Single-Arm, Open-Label, Multicenter Clinical Trial With Nivolumab (BMS-936558) for Subje
+- NCT02186821 | value: ROS1 -> ENSG00000047936 ROS1 | title: Ceritinib (LDK378) for Patients Whose Tumors Have Aberrations in ALK or ROS1 (SIGNATURE)
+- NCT02522117 | value: IL2 -> ENSG00000109471 IL2 | title: Atorvastatin in the Recipient's Kidney Graft From a Living Donor
+- NCT02685670 | value: CD19 -> ENSG00000177455 CD19 | title: Competitive Transfer of αCD19-TCRz-CD28 and αCD19-TCRz-CD137 CAR-T Cells for B-cell Leukem
+- NCT02807051 | value: CYP3A4 -> ENSG00000160868 CYP3A4 | title: To Evaluate the Effect of Clarithromycin on the Systemic Exposure of Pacritinib in Healthy
+- NCT02898662 | value: TLR9 -> ENSG00000239732 TLR9 | title: AZD1419 Ph2a Study
+- NCT03226236 | value: IL2 -> ENSG00000109471 IL2 | title: Vaccination With Dendritic Cells Pulsed With Autologous Tumor Homogenate in Combination Wi
+- NCT03300817 | value: MUC1 -> ENSG00000185499 MUC1 | title: MUC1 Vaccine in Preventing Lung Cancer in Current and Former Smokers at High Risk for Lung
+- NCT03593187 | value: CD34 -> ENSG00000174059 CD34 | title: A Study Evaluating the Safety of Cal-1 (LVsh5/C46) Drug Product in HIV-1 Infected Patient 
+- NCT04173793 | value: PCSK9 -> ENSG00000169174 PCSK9 | title: A Study of PCSK9 Inhibitor AK102 in Patients With Heterozygous Familial Hypercholesterolem
+- NCT04316624 | value: CD19 -> ENSG00000177455 CD19 | title: A Study of C-CAR066 in Subjects With r/r Diffuse Large B Cell Lymphoma Who Received CD19 C
+- NCT05260957 | value: CD19 -> ENSG00000177455 CD19 | title: CAR-T Cell Therapy, Mosunetuzumab and Polatuzumab for Treatment of Refractory/Relapsed Agg
+- NCT05436093 | value: CLDN18 -> ENSG00000066405 CLDN18 | title: CLDN18.2 Targeting Nanobody Probe for PET Imaging in Solid Tumors
+- NCT06047262 | value: NLRP3 -> ENSG00000162711 NLRP3 | title: Dapansutrile in Diabetes and Diabetes-Related Complications - Dapan-Dia
+- NCT06128148 | value: ROS1 -> ENSG00000047936 ROS1 | title: Phase I Study of JYP0322 in ROS1 Fusion-Positive Solid Tumors
+- NCT06152172 | value: CD19 -> ENSG00000177455 CD19 | title: CARTIMMUNE: Study of Patients With Autoimmune Diseases Receiving KYV-101
+- NCT06716853 | value: CD34 -> ENSG00000174059 CD34 | title: A Clinical Gene Therapy Study With Hematopoietic Stem Cells for the Treatment, With Single
+- NCT06973356 | value: CD19 -> ENSG00000177455 CD19 | title: Anti CD19/BCMA CAR Gene Therapy for Relapsed/Refractory Immune Thrombocytopenia
+- NCT07164469 | value: CD70 -> ENSG00000125726 CD70 | title: Phase 2 Trial of CD70.CAR NK Cells for Patients With Primary Refractory or Early Relapsed 
+- NCT07256197 | value: PCSK9 -> ENSG00000169174 PCSK9 | title: PCSK9 Inhibitors in the Treatment of Calcific Aortic Stenosis
+- NCT07412821 | value: ADSS1 -> ENSG00000185100 ADSS1 | title: A Phase 1b Study of Adenylosuccinic Acid (ASA-001) for Adenylosuccinate Synthase 1 (ADSS1)
+- NCT07545356 | value: CEACAM5 -> ENSG00000105388 CEACAM5 | title: A Study of KIVU-305 in Participants With Locally Advanced or Metastatic Solid Tumors
+
+### mentioned_target / symbol_synonym
+- NCT00674557 | value: HER2 -> ENSG00000141736 ERBB2 | title: Exemestane With or Without ATN-224 in Treating Postmenopausal Women With Recurrent or Adva
+- NCT00773695 | value: HER2 -> ENSG00000141736 ERBB2 | title: A Study of Bevacizumab (Avastin) in Combination With Neoadjuvant Treatment Regimens in Par
+- NCT01167491 | value: NKG2D -> ENSG00000213809 KLRK1 | title: Study of One Protein Implicated in Wegener Disease
+- WRONG NCT01305655 | value: CPG2 -> ENSG00000131018 SYNE1 | title: Glucarpidase Effect on Severe Delayed HDM-clearance in Children Treated With High-dose Mtx
+- NCT02560376 | value: GLP-1R -> ENSG00000112164 GLP1R | title: 68Ga-NOTA-exendin-4 PET/CT for the Localization of Insulinoma and Diagnosis of Nesidioblas
+- WRONG NCT03204578 | value: CYP3A -> ENSG00000160868 CYP3A4 | title: Physiological Study of the Human CYP3A Activity (PiSA)
+- NCT03222089 | value: IL-2 -> ENSG00000109471 IL2 | title: Phase II Trial of FOLFOXIGIL Versus FOLFOXIRI as First-line Therapy in Patients With mCRC
+- WRONG NCT03369275 | value: CISS2 -> ENSG00000175505 CLCF1 | title: Cellular Immunotherapy for Septic Shock
+- NCT03941626 | value: DR5 -> ENSG00000120889 TNFRSF10B | title: Autologous CAR-T/TCR-T Cell Immunotherapy for Solid Malignancies
+- NCT04492488 | value: HER2 -> ENSG00000141736 ERBB2 | title: A Study of MRG002 in Patients with HER2-Positive Advanced Solid Tumors and Locally Advance
+- NCT04777162 | value: PD-L1 -> ENSG00000120217 CD274 | title: Tislelizumab Plus Anlotinib for Immunotherapy Resistant Gastrointestinal Cancer
+- NCT04960657 | value: PACAP38 -> ENSG00000141433 ADCYAP1 | title: The Hemodynamic Effects of PACAP38 After Glibenclamide Administration in Healthy Volunteer
+- WRONG NCT05091541 | value: CT120 -> ENSG00000167695 TLCD3A | title: A Phase 1/2 Study of CT120 in Patient With Relapsed/Refractory B-cell Non-Hodgkin's Lympho
+- NCT05263180 | value: PD-L1 -> ENSG00000120217 CD274 | title: A Study of EMB-09 in Participants With Advanced or Metastatic Solid Tumors.
+- NCT05392608 | value: HER2 -> ENSG00000141736 ERBB2 | title: SEQUence of Endocrine Therapy in Advanced Luminal Breast Cancer (SEQUEL-Breast)
+- NCT05528679 | value: IL-5 -> ENSG00000113525 IL5 | title: A Phase II Study of 610 in Participants With Severe Eosinophilic Asthma
+- NCT05805956 | value: HER2 -> ENSG00000141736 ERBB2 | title: IMM2902 in Patients With Advanced Solid Tumors Expressing HER2
+- NCT06029127 | value: PD-L1 -> ENSG00000120217 CD274 | title: A Study of Gimistotug (BGB-A445) in Combination With Other Investigational Agents in Parti
+- NCT06340230 | value: HER2 -> ENSG00000141736 ERBB2 | title: SHR-A1811 Alone or in Combination With Adebrelimab as Neoadjuvant Treatment in HR Positive
+- NCT06501378 | value: PD-L1 -> ENSG00000120217 CD274 | title: Cranial Radiotherapy Plus Chemoimmunotherapy in Untreated Driver-mutation Negative NSCLC W
+- NCT06840483 | value: HER2 -> ENSG00000141736 ERBB2 | title: Study of Zelenectide Pevedotin in Participants With Advanced Breast Cancer
+- NCT07163611 | value: PLA2R -> ENSG00000153246 PLA2R1 | title: Obinutuzumab Induced Decreases of PLA2R Antibodies in Membranous Nephropathy: a Pilot Stud
+- NCT07333573 | value: CD73 -> ENSG00000135318 NT5E | title: A Hypoxia-Inducible CAR-T Cell Targeting AXL and CD73 for Advanced Gastric Cancer
+- NCT07570316 | value: PH20 -> ENSG00000106304 SPAM1 | title: A Study to Assess Efficacy and Safety of Efgartigimod PH20 SC PFS in Adult Participants Wi
+- NCT07796763 | value: HER2 -> ENSG00000141736 ERBB2 | title: A Global Trial of Trastuzumab Rezetecan (SHR-A1811) in Combination With Chemotherapy and B
