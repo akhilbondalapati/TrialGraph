@@ -10,7 +10,8 @@ each with the command that produced it. The corpus counts and the check results 
 re-run on 2026-12-26 for this document.
 
 **How this was built and judged.** The code was written with Claude Code (Claude Opus 5.5),
-and every commit says so. The relevance labels and the entity-link audits were reviewed by
+and every commit made with it says so in a `Co-Authored-By` trailer (merge commits made on
+GitHub's website do not carry one). The relevance labels and the entity-link audits were reviewed by
 Claude as well, not by a person with domain knowledge. That is the largest caveat on the
 quality numbers below.
 
@@ -53,7 +54,7 @@ in this analysis, is medical advice.
 | Knowledge graph | Derived node and edge tables with evidence on every edge; neighbourhood, bounded subgraph and shortest-path endpoints; entity-aware ranking | M7 |
 | Web app | Search workspace, trial detail, graph explorer, analytics dashboard; all state in the URL; a text view beside every canvas and chart | M8 |
 | Scale | Full corpus (188k trials), query-plan tuning, caches, cold and warm latency | M9 |
-| Production readiness | End-to-end and accessibility tests, security review, deployment guide verified in Docker, architecture diagrams, this analysis | M10 |
+| Production readiness | End-to-end and accessibility tests, security review, deployment guide verified in Docker with the dev corpus, architecture diagrams, this analysis | M10 |
 
 The design is one PostgreSQL database with pgvector ([`ARCHITECTURE.md`](ARCHITECTURE.md),
 eight ADRs in [`adr/`](adr/)). Full-text search, vectors and the graph live in the same
@@ -210,7 +211,10 @@ Checks on 2026-12-26 (`main` plus this document):
   volumes found four bugs a real deployment would have hit, all fixed. Among them: a
   7.24 GB image with unused GPU libraries (now 2.22 GB), and an index build that failed on
   Docker's default shared memory. Backup and restore were exercised, including a failed
-  restore and its rollback. No public host, TLS or x86-64 build was tested.
+  restore and its rollback. Only the 4,653-trial dev corpus was loaded into the Docker
+  stack: the 188k-trial corpus and every full-scale number above ran on PostgreSQL
+  installed natively. The images were run on arm64 only; CI builds them on x86-64 but
+  does not run them. No public host or TLS setup was tested.
 
 ## Decisions, in hindsight
 
