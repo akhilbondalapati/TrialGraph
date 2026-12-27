@@ -21,7 +21,8 @@ dependencies = [
 
 [project.optional-dependencies]
 # Local embedding models. Optional so the API/test image can run lexical search without torch.
-ml = ["sentence-transformers>=3.0"]
+# torch is listed so that Linux (the Docker image) takes the CPU-only build; see tool.uv.sources.
+ml = ["sentence-transformers>=3.0", "torch>=2.4"]
 
 [dependency-groups]
 dev = [
@@ -32,6 +33,16 @@ dev = [
     "pandas-stubs",
     "types-defusedxml>=0.7.0.20260504",
 ]
+
+# On Linux, PyPI's torch wheel bundles CUDA and NVIDIA libraries (several GB) that a CPU-only
+# container never uses. macOS keeps the PyPI wheel, which has MPS support.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [project.scripts]
 trialgraph = "app.cli:app"

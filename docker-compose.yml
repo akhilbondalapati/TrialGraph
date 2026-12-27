@@ -10,6 +10,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trialgraph}
       POSTGRES_DB: ${POSTGRES_DB:-trialgraph}
     command: ["postgres", "-c", "shared_buffers=512MB", "-c", "maintenance_work_mem=512MB", "-c", "work_mem=32MB"]
+    # Parallel index builds (HNSW, GIN) allocate maintenance_work_mem in /dev/shm; Docker's
+    # default of 64 MB makes `trialgraph embed` fail with "could not resize shared memory segment".
+    shm_size: 1gb
     ports: ["${DB_PORT:-5432}:5432"]
     volumes: [pgdata:/var/lib/postgresql]
     healthcheck:
@@ -29,6 +32,8 @@ services:
       TRIALGRAPH_NCBI_EMAIL: ${NCBI_EMAIL:-}
       TRIALGRAPH_EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
       HF_HOME: /models
+      # 1 = never contact Hugging Face; set it once the model is in the models volume.
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
     volumes: [models:/models]
     depends_on: { db: { condition: service_healthy } }
 

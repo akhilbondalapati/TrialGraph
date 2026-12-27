@@ -23,7 +23,7 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | 7 | Knowledge graph + API | ✅ done (graph-enhanced retrieval measured on a new held-out set) |
 | 8 | Frontend | ✅ done |
 | 9 | Scaling and optimization | ✅ done |
-| 10 | Production readiness (docs/ROADMAP.md) | 🟡 in progress: e2e tests, accessibility, security review done; deployment docs, diagrams, final analysis remain |
+| 10 | Production readiness (docs/ROADMAP.md) | 🟡 in progress: e2e tests, accessibility, security review, deployment guide and architecture diagrams done; final analysis remains |
 
 ### M1 — Foundation (verified 2026-12-25)
 - `uv run pytest` → 4 passed (includes `/ready` against a migrated Postgres).
@@ -297,6 +297,43 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
     clean;
   - frontend: lint and typecheck → clean; vitest → 27 passed; build → ok; e2e → 26 passed.
 
+### M10 — Production readiness, part 2 (verified 2026-12-26; branch `docs/deployment`)
+- **Deployment guide** (docs/DEPLOYMENT.md): one host with Docker Compose and the production
+  override. It covers topology, requirements, configuration, loading data, TLS and proxy
+  guidance, updates, upgrades, backup and restore, logs, a configuration reference,
+  troubleshooting, and what was not verified. Nothing was provisioned.
+- **Verified by following it** in a separate Compose project (`-p tgdeploy`, port 8090) from
+  empty volumes, on Colima (Linux arm64 VM, 4 CPUs, 6 GB):
+  - `ingest dev` 4,653 trials in 23 s; `enrich publications` 7,371 records in 63 s;
+    `embed --model minilm` 9,869 chunks in about 200 s on CPU; `enrich entities` in 654 s
+    (1,200 diseases, 1,118 drugs, 801 targets); `graph build` 15,143 nodes and 75,061
+    edges in 3 s. Database 291 MB.
+  - Through nginx: `/ready` ok; hybrid search for "KRAS G12C lung cancer" returned 893
+    trials in 29 ms (API time); trial, subgraph and path endpoints returned 200; the web
+    app was checked in a browser. The API and database ports were closed from the host.
+  - Backup with `pg_dump -Fc --create` (5 s, 80 MB), then `dropdb` and `pg_restore
+    --create`: all rows back and `random_page_cost = 1.1` kept. A dump without `--create`
+    loses that setting; the guide says so.
+- **Deployment bugs found by that run, all fixed:**
+  - The ML image installed CUDA torch and 15 NVIDIA packages: 7.24 GB, and the build ran
+    the 40 GB Docker disk out of space. Linux now takes CPU-only torch from the PyTorch
+    index (macOS unchanged). With the next fix, the image is 2.22 GB.
+  - The models volume was root-owned, so the API (uid 10001) could not download the model.
+    The image now creates `/models` owned by the API user. `chown -R /app` duplicated the
+    1.55 GB virtualenv in another layer; the code now stays root-owned and read-only to
+    the API.
+  - `embed` failed building the HNSW index: Docker's 64 MB `/dev/shm` is too small for
+    `maintenance_work_mem=512MB`. The database container now has `shm_size: 1gb`.
+  - The API contacted Hugging Face on every start (metadata checks), not only the first.
+    `HF_HUB_OFFLINE` can now be set in `.env`; with 1, a restart made no such request and
+    loaded the model from the volume in 2.3 s.
+- **Architecture diagrams** (docs/ARCHITECTURE.md): data pipeline (what each command
+  writes), ingestion run lifecycle, entity resolution, API request path and graph
+  traversal, plus the deployment topology in docs/DEPLOYMENT.md. Every Mermaid block in
+  docs/ parses with mermaid 11, and each was checked rendered in a browser.
+- **Checks:** backend `uv run pytest` → 184 passed; ruff, ruff format, mypy, `alembic check`
+  and `uv lock --check` → clean.
+
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
 |---|---|---|
@@ -370,9 +407,9 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   evidence; only entities that trials need are stored.
 
 ## Known issues / blockers
-- **No GitHub remote:** all commits are local. Creating a repository and pushing needs the
-  owner's decision (visibility, account), and commits carry the author's email.
-- CI workflow has not run on GitHub yet.
+- **CI has never run on GitHub.** The repository is on GitHub and pushed, Actions is enabled
+  and the workflow is registered, but the API listed 0 workflow runs on 2026-12-26 after
+  several pushes to `main`. The cause has not been investigated.
 - Relevance labels (v1 and v2) are rule-based plus AI review, not expert-reviewed. Both
   test splits have now been used: the v1 test twice (M5, and the M7 no-regression check),
   and the v2 test once. Further retrieval changes need another held-out set.
@@ -422,7 +459,8 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
     screen-reader testing has been done. Double-click expansion on the canvas has a
     keyboard equivalent (node list, then Expand), but the canvas itself is not focusable.
 - **Deployment gaps** (docs/SECURITY.md):
-  - There is no TLS in the shipped nginx config.
+  - There is no TLS in the shipped nginx config, and no public deployment has been made
+    (docs/DEPLOYMENT.md lists what was not verified).
   - Rate limiting lives in nginx only; the development compose file publishes the API
     port without it.
   - CI does not run the dependency audits.
@@ -434,9 +472,7 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   before any redistribution of data (docs/DATA_SOURCES.md).
 
 ## Next actions
-- M10, remaining (docs/ROADMAP.md): deployment docs, architecture diagrams, final
-  analysis. The e2e, accessibility and security work is on `feat/production-readiness`,
-  not yet merged into main.
+- M10, remaining (docs/ROADMAP.md): final analysis.
 - Gene-mention recall: decide whether CD-marker tokens (CD8, CD138) may skip mechanism
   validation, and whether short approved symbols need corroboration. Either change needs
   a fresh audit seed, because audit 4 suggested both.
