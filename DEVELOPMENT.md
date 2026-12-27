@@ -23,7 +23,7 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
 | 7 | Knowledge graph + API | ✅ done (graph-enhanced retrieval measured on a new held-out set) |
 | 8 | Frontend | ✅ done |
 | 9 | Scaling and optimization | ✅ done |
-| 10 | Production readiness (docs/ROADMAP.md) | 🟡 in progress: e2e tests, accessibility, security review, deployment guide and architecture diagrams done; final analysis remains |
+| 10 | Production readiness (docs/ROADMAP.md) | ✅ done (no public deployment; see docs/DEPLOYMENT.md) |
 
 ### M1 — Foundation (verified 2026-12-25)
 - `uv run pytest` → 4 passed (includes `/ready` against a migrated Postgres).
@@ -338,6 +338,20 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
   enable button in the repository's Actions tab. The first run (PR #1) passed the backend,
   frontend and docker jobs.
 
+### M10 — Production readiness, part 3: final analysis (2026-12-26)
+- docs/FINAL_ANALYSIS.md: what was built, the targets scorecard, what the retrieval,
+  latency, data-quality and engineering results show and how far to trust them, decisions in
+  hindsight, and prioritized next steps. It introduces no new measurements beyond the
+  checks below; every other number is cited from BENCHMARKS.md, ENTITY_LINK_AUDIT.md,
+  DEPLOYMENT.md, SECURITY.md or this log.
+- Re-checked for it: live corpus counts on the local full-corpus database match the M9 and
+  run-14 numbers (188,028 trials, 218,513 publications, 14,417 entities, 505,238 links,
+  173,020 relations, 420,958 nodes, 1,290,557 direct and 110,190 inferred edges). The
+  database is now 9.4 GB (7.0 GB in BENCHMARKS section 3, measured before the entity rebuild).
+- **Checks:** backend `uv run pytest` → 184 passed; ruff, ruff format, mypy, `alembic check`
+  → clean. Frontend lint and typecheck → clean; vitest → 29 passed; build → ok; Playwright
+  → 26 passed. CI on GitHub passing on `main`.
+
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
 |---|---|---|
@@ -473,7 +487,7 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   before any redistribution of data (docs/DATA_SOURCES.md).
 
 ## Next actions
-- M10, remaining (docs/ROADMAP.md): final analysis.
+- The prioritized list is in docs/FINAL_ANALYSIS.md ("Recommended next steps"). In short:
 - Gene-mention recall: decide whether CD-marker tokens (CD8, CD138) may skip mechanism
   validation, and whether short approved symbols need corroboration. Either change needs
   a fresh audit seed, because audit 4 suggested both.
