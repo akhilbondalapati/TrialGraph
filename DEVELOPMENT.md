@@ -333,6 +333,10 @@ codebase is being built with Claude Code (Claude Opus 5.5), and commits carry a
   docs/ parses with mermaid 11, and each was checked rendered in a browser.
 - **Checks:** backend `uv run pytest` → 184 passed; ruff, ruff format, mypy, `alembic check`
   and `uv lock --check` → clean.
+- **CI on GitHub runs now.** Until 2026-12-26 GitHub had never started a workflow run, though
+  the workflow was registered and repository settings allowed Actions. The owner pressed the
+  enable button in the repository's Actions tab. The first run (PR #1) passed the backend,
+  frontend and docker jobs.
 
 ## Measured results (dev corpus, 4,653 trials)
 | metric | value | source |
@@ -407,9 +411,6 @@ P95 < 500 ms at that scale) are **not yet met or measured**.
   evidence; only entities that trials need are stored.
 
 ## Known issues / blockers
-- **CI has never run on GitHub.** The repository is on GitHub and pushed, Actions is enabled
-  and the workflow is registered, but the API listed 0 workflow runs on 2026-12-26 after
-  several pushes to `main`. The cause has not been investigated.
 - Relevance labels (v1 and v2) are rule-based plus AI review, not expert-reviewed. Both
   test splits have now been used: the v1 test twice (M5, and the M7 no-regression check),
   and the v2 test once. Further retrieval changes need another held-out set.
