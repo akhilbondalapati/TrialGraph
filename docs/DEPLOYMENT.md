@@ -79,6 +79,15 @@ Edit `.env`:
 `.env` is git-ignored. Never commit it. `DB_PORT` and `API_PORT` have no effect with the
 production override, because those ports are not published.
 
+Set `POSTGRES_PASSWORD` before the first `docker compose up`. PostgreSQL reads it only when
+it initializes an empty data volume; afterwards, changing it in `.env` makes `migrate` fail
+with "password authentication failed". Compose names the project `trialgraph`, so on a
+machine that has already run the development stack the production stack reuses that stack's
+`trialgraph_pgdata` volume and its old password. Either start with a fresh volume (a
+different project name with `docker compose -p <name>`, or remove the old volume once you
+no longer need its data), or change the role's password inside the database to match
+(`ALTER ROLE trialgraph PASSWORD '…'`).
+
 ## 2. Build and start
 
 ```bash
@@ -206,14 +215,34 @@ docker compose exec -T db pg_dump -U trialgraph -Fc --create trialgraph > trialg
 `random_page_cost = 1.1` that migration 0008 sets. A dump without it restores fine but
 loses that setting, and at full-corpus scale broad searches become 2–13× slower (ADR 0008).
 
-To restore, stop the services that use the database, replace it, and start them again:
+To restore, first check that the dump is readable; this must list the tables and exit
+without an error (an empty or truncated file fails here):
+
+```bash
+docker compose exec -T db pg_restore --list < trialgraph-2026-12-26.dump | grep "TABLE DATA"
+```
+
+Then stop the services that use the database, move the current database aside, restore,
+and start them again:
 
 ```bash
 docker compose stop api web
-docker compose exec -T db dropdb -U trialgraph trialgraph
+docker compose exec -T db psql -U trialgraph -d postgres -c "ALTER DATABASE trialgraph RENAME TO trialgraph_previous"
 docker compose exec -T db pg_restore -U trialgraph --create -d postgres < trialgraph-2026-12-26.dump
 docker compose up -d
 ```
+
+If `pg_restore` fails, drop any partly restored `trialgraph` database
+(`docker compose exec -T db dropdb -U trialgraph --if-exists trialgraph`), rename
+`trialgraph_previous` back to `trialgraph` the same way, and run `docker compose up -d`.
+Once `/ready` and a search work, drop the old copy:
+
+```bash
+docker compose exec -T db dropdb -U trialgraph trialgraph_previous
+```
+
+Both paths (a good dump, and an empty file followed by the rollback) were run on the test
+stack.
 
 The models volume needs no backup: with `HF_HUB_OFFLINE=0` the API downloads the model
 again if the volume is empty. The
@@ -259,6 +288,7 @@ PostgreSQL runs with `shared_buffers=512MB`, `work_mem=32MB` and
 | Symptom | Cause and fix |
 |---|---|
 | `POSTGRES_PASSWORD must be set` | The production override requires it. Set it in `.env` |
+| `migrate` exits with `password authentication failed` | The data volume was initialized with another password, which PostgreSQL keeps. See the note under step 1 |
 | Search returns 503 `semantic_index_missing` | No embeddings yet for the configured model. Run `trialgraph embed --model minilm` (step 3) |
 | `embed` fails with `could not resize shared memory segment` | The database container has Docker's default 64 MB `/dev/shm`. `docker-compose.yml` sets `shm_size: 1gb`; keep it if you change the file |
 | API log shows `embedding_model_preload` with `"ok": false` | The model could not be loaded. Check that `HF_HUB_OFFLINE` is `0` until the model has been downloaded, that huggingface.co is reachable on that first start, and that `INSTALL_ML=1` was set when the image was built (`docker compose build api`) |
